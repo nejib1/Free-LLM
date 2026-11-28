@@ -203,7 +203,7 @@ Unknown names (`claude-sonnet-4-5`, `gpt-5-codex`…) are mapped to a sensible p
 - Retries with simpler parameters when a provider rejects an optional one; adapts `max_tokens` to each model's real limit.
 - Provider quirks handled: Mistral's tool-call ids, Gemini's JSON-schema subset, Cloudflare account ids, OpenRouter attribution…
 
-**Dashboard** at `http://localhost:4000` — add and test keys, see which models are ready, chat playground, live activity with every switch the router made, copy-paste recipes for each tool, settings.
+**Dashboard** at `http://localhost:4000` — add and test keys, see which models are ready, chat playground, live activity with every switch the router made, copy-paste recipes for each tool, settings. Available in English, French, Spanish, Chinese (simplified and traditional), Japanese and Korean ([add yours](public/i18n/README.md)).
 
 **Command line** — `free-llm help`:
 
@@ -256,6 +256,7 @@ router/
   src/catalog.js          live catalog + quality priors
   src/setup.js            agent configuration
   public/dashboard.html   the dashboard (no build step)
+  public/i18n/            dashboard translations, one JSON file per language
   test/                   npm test (router, filters and completion tests)
 ```
 

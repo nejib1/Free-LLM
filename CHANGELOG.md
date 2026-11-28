@@ -16,6 +16,7 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 - `free-llm doctor`, `free-llm status`, and the dashboard *Connect your tools* page now show the `ssh -L` tunnel tip (and `--host 0.0.0.0` alternative) when running on localhost (#46).
 - `free-llm completion bash|zsh|fish` prints a tab-completion script, including provider names after `free-llm keys add` (#41).
 - Unit tests for the think-tag stripper and the tool-call rescue in `router/src/filters.js` (#42).
+- The dashboard is translated into French, Spanish, Simplified and Traditional Chinese, Japanese and Korean. It follows the browser language, and a selector in the sidebar switches instantly. Adding a language is one JSON file in `router/public/i18n/` (#44).
 
 ## [1.2.1] - 2026-11-26
 

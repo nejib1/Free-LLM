@@ -45,6 +45,7 @@ nav .sp{flex:1;min-height:16px}
 .iconbtn:hover{background:var(--hover);text-decoration:none}
 .navfoot .grow{display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid var(--line);border-radius:9px;color:var(--text2);font-weight:550;font-size:13px}
 .navfoot .grow:hover{background:var(--hover);text-decoration:none}
+.langsel{width:100%;margin-top:6px;height:32px;padding:0 6px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text2);font-size:12.5px;cursor:pointer}
 
 /* layout */
 main{padding:30px clamp(16px,3.4vw,44px) 60px;max-width:1200px;width:100%;min-width:0}
@@ -168,31 +169,32 @@ td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}t
 @media (max-width:1050px){.hero .in{grid-template-columns:minmax(0,1fr)}.g32{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}.field .xs{display:none}.hero .in{padding:20px 18px}}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}nav{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);gap:4px}
-  nav .logo{padding:0 8px 0 2px}nav .logo div,nav .navlabel,nav .sp,nav .status,nav .navfoot .grow{display:none}nav a.nl{white-space:nowrap}nav a.nl.on:before{display:none}nav .navfoot{margin:0}
+  nav .logo{padding:0 8px 0 2px}nav .logo div,nav .navlabel,nav .sp,nav .status,nav .navfoot .grow{display:none}nav .langsel{width:auto;margin:0 0 0 6px;flex:none}nav a.nl{white-space:nowrap}nav a.nl.on:before{display:none}nav .navfoot{margin:0}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2,.how{grid-template-columns:minmax(0,1fr)}.prov{grid-template-columns:auto minmax(0,1fr)}.prov .acts{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}.chatwrap{height:70vh}}
 </style>
 </head>
 <body>
 <div class="app">
 <nav>
-  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z"/></svg></span><div><b>Free-LLM Router</b><small>Runs on this computer</small></div></div>
-  <div class="navlabel">Get started</div>
-  <a class="nl" href="#home" data-p="home" data-i="home">Overview</a>
-  <a class="nl" href="#keys" data-p="keys" data-i="key">Free keys<span class="count hide" id="nkeys"></span></a>
-  <a class="nl" href="#connect" data-p="connect" data-i="plug">Connect your tools</a>
-  <div class="navlabel">Use</div>
-  <a class="nl" href="#playground" data-p="playground" data-i="chat">Playground</a>
-  <a class="nl" href="#models" data-p="models" data-i="layers">Models<span class="count hide" id="nmodels"></span></a>
-  <a class="nl" href="#activity" data-p="activity" data-i="activity">Activity</a>
-  <div class="navlabel">Configure</div>
-  <a class="nl" href="#settings" data-p="settings" data-i="sliders">Settings</a>
+  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z"/></svg></span><div><b>Free-LLM Router</b><small data-t="Runs on this computer">Runs on this computer</small></div></div>
+  <div class="navlabel" data-t="Get started">Get started</div>
+  <a class="nl" href="#home" data-p="home" data-i="home"><span data-t="Overview">Overview</span></a>
+  <a class="nl" href="#keys" data-p="keys" data-i="key"><span data-t="Free keys">Free keys</span><span class="count hide" id="nkeys"></span></a>
+  <a class="nl" href="#connect" data-p="connect" data-i="plug"><span data-t="Connect your tools">Connect your tools</span></a>
+  <div class="navlabel" data-t="Use">Use</div>
+  <a class="nl" href="#playground" data-p="playground" data-i="chat"><span data-t="Playground">Playground</span></a>
+  <a class="nl" href="#models" data-p="models" data-i="layers"><span data-t="Models">Models</span><span class="count hide" id="nmodels"></span></a>
+  <a class="nl" href="#activity" data-p="activity" data-i="activity"><span data-t="Activity">Activity</span></a>
+  <div class="navlabel" data-t="Configure">Configure</div>
+  <a class="nl" href="#settings" data-p="settings" data-i="sliders"><span data-t="Settings">Settings</span></a>
   <div class="sp"></div>
-  <div class="status" id="navstatus"><div class="top"><span class="pulse"></span>Router running</div><div class="addr" id="navaddr">—</div></div>
+  <div class="status" id="navstatus"><div class="top"><span class="pulse"></span><span data-t="Router running">Router running</span></div><div class="addr" id="navaddr">—</div></div>
   <div class="navfoot">
     <a class="grow" href="https://free-llm.com" target="_blank" rel="noopener" data-i="globe">free-llm.com</a>
-    <a class="iconbtn" href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener" title="Source code on GitHub" data-i="code"></a>
-    <a class="iconbtn" href="#" id="theme" title="Light / dark theme" data-i="moon"></a>
+    <a class="iconbtn" href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener" title="Source code on GitHub" data-tt="Source code on GitHub" data-i="code"></a>
+    <a class="iconbtn" href="#" id="theme" title="Light / dark theme" data-tt="Light / dark theme" data-i="moon"></a>
   </div>
+  <select id="lang" class="langsel" title="Language" data-tt="Language" aria-label="Language"></select>
 </nav>
 <main id="main"></main>
 </div>
@@ -201,9 +203,35 @@ td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}t
 window.BOOT = __BOOT__;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = (n) => Number(n || 0).toLocaleString();
-const ms = (v) => v == null ? '—' : v < 1000 ? Math.round(v) + ' ms' : (v / 1000).toFixed(1) + ' s';
-const ago = (t) => { const s = Math.round((Date.now() - new Date(t).getTime()) / 1000); return s < 60 ? s + 's ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
+// ---- translations: English is the key; router/public/i18n/<lang>.json maps it to another language ----
+const LANGS = BOOT.langs || { en: 'English' };
+let LANG = 'en';
+let DICT = {};
+const t = (s, v = {}) => String(DICT[s] || s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+function pickLang() {
+  let saved = null; try { saved = localStorage.getItem('fllm_lang'); } catch {}
+  for (const c of [saved, ...(navigator.languages || [navigator.language])].filter(Boolean)) {
+    if (LANGS[c]) return c;
+    const base = String(c).split('-')[0];
+    if (LANGS[base]) return base;
+    if (base === 'zh') { const v = /-(TW|HK|MO|Hant)/i.test(c) ? 'zh-TW' : 'zh-CN'; if (LANGS[v]) return v; }
+    const near = Object.keys(LANGS).find((k) => k.split('-')[0] === base);
+    if (near) return near;
+  }
+  return 'en';
+}
+async function setLang(code, save) {
+  let d = {};
+  if (code !== 'en') { try { const r = await fetch('/i18n/' + code + '.json', { cache: 'no-cache' }); if (r.ok) d = await r.json(); else code = 'en'; } catch { code = 'en'; } }
+  LANG = code; DICT = d;
+  if (save) { try { localStorage.setItem('fllm_lang', code); } catch {} }
+  document.documentElement.lang = code;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-tt]').forEach((el) => { el.title = t(el.dataset.tt); });
+}
+const fmt = (n) => Number(n || 0).toLocaleString(LANG);
+const ms = (v) => v == null ? '—' : v < 1000 ? Math.round(v) + ' ms' : (v / 1000).toLocaleString(LANG, { maximumFractionDigits: 1 }) + ' s';
+const ago = (x) => { const s = Math.round((Date.now() - new Date(x).getTime()) / 1000); return s < 60 ? t('{n}s ago', { n: s }) : s < 3600 ? t('{n} min ago', { n: Math.round(s / 60) }) : s < 86400 ? t('{n} h ago', { n: Math.round(s / 3600) }) : t('{n} d ago', { n: Math.round(s / 86400) }); };
 let KEY = BOOT.key;
 try { KEY = KEY || localStorage.getItem('fllm_key'); } catch {}
 
@@ -249,13 +277,13 @@ async function api(path, opts = {}) {
   if (!r.ok) throw new Error(j.error?.message || j.error || 'HTTP ' + r.status);
   return j;
 }
-function copyText(t) { navigator.clipboard?.writeText(t).then(() => toast('Copied to clipboard'), () => toast('Select and copy manually')); }
+function copyText(t) { navigator.clipboard?.writeText(t).then(() => toast(t('Copied to clipboard')), () => toast(t('Select and copy manually'))); }
 document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-copy]');
   if (c) { e.preventDefault(); copyText(c.dataset.copy); }
 });
 const header = (title, sub, actions = '') => `<div class="ph"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
-const copyBtn = (v, label = 'Copy') => `<button type="button" class="btn s" data-copy="${esc(v)}">${I('copy')}${label}</button>`;
+const copyBtn = (v, label = t('Copy')) => `<button type="button" class="btn s" data-copy="${esc(v)}">${I('copy')}${label}</button>`;
 const avatar = (name) => {
   let h = 0; for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 360;
   const ini = String(name).replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
@@ -264,8 +292,8 @@ const avatar = (name) => {
 
 // theme
 (function () {
-  let t = null; try { t = localStorage.getItem('fllm_theme'); } catch {}
-  if (t) document.documentElement.dataset.theme = t;
+  let th = null; try { th = localStorage.getItem('fllm_theme'); } catch {}
+  if (th) document.documentElement.dataset.theme = th;
   const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   const paint = () => { $('#theme').innerHTML = I(isDark() ? 'sun' : 'moon'); };
   paint();
@@ -281,10 +309,10 @@ const avatar = (name) => {
 function login() {
   $('#navstatus').classList.add('hide');
   $('#main').innerHTML = `<div class="loginwrap"><div class="card login">
-    <div class="logo" style="padding:0 0 18px"><span class="mark">${BOLT}</span><div><b>Unlock the dashboard</b><small>Free-LLM Router v${esc(BOOT.version)}</small></div></div>
-    <p class="muted small" style="margin:0 0 16px">This dashboard needs the router key: you opened it from another device, or the key was changed. It is printed when the router starts, and stored in <code>~/.free-llm/config.json</code>.</p>
-    <label class="label" for="k">Router key</label>
-    <div class="row"><input type="password" id="k" class="grow" placeholder="fllm-…" autocomplete="off"><button class="btn p" id="go">Open</button></div></div></div>`;
+    <div class="logo" style="padding:0 0 18px"><span class="mark">${BOLT}</span><div><b>${t('Unlock the dashboard')}</b><small>Free-LLM Router v${esc(BOOT.version)}</small></div></div>
+    <p class="muted small" style="margin:0 0 16px">${t('This dashboard needs the router key: you opened it from another device, or the key was changed. It is printed when the router starts, and stored in <code>~/.free-llm/config.json</code>.')}</p>
+    <label class="label" for="k">${t('Router key')}</label>
+    <div class="row"><input type="password" id="k" class="grow" placeholder="fllm-…" autocomplete="off"><button class="btn p" id="go">${t('Open')}</button></div></div></div>`;
   const go = () => { KEY = $('#k').value.trim(); try { localStorage.setItem('fllm_key', KEY); } catch {} $('#navstatus').classList.remove('hide'); route(); };
   $('#go').onclick = go;
   $('#k').onkeydown = (e) => { if (e.key === 'Enter') go(); };
@@ -307,55 +335,55 @@ let timer = null;
 pages.home = async () => {
   const [s, stats] = await Promise.all([api('/admin/api/status'), api('/admin/api/stats?days=7')]);
   STATUS = s; navInfo(s);
-  const t = s.today;
-  const rate = t.requests ? Math.round((t.ok / t.requests) * 100) : null;
+  const td = s.today;
+  const rate = td.requests ? Math.round((td.ok / td.requests) * 100) : null;
   const total7 = (stats.days || []).reduce((a, d) => a + (d.requests || 0), 0);
   const steps = [
-    [s.providers_with_keys > 0, 'Add a free key', 'Gemini, Groq or OpenRouter take a minute, no card needed.', '#keys', 'Add a key'],
-    [total7 > 0, 'Send a first message', 'Check that everything answers, right here in the browser.', '#playground', 'Open the playground'],
-    [total7 > 2, 'Connect your tools', 'Claude Code, Codex, Cursor, Open WebUI… one command or a copy-paste.', '#connect', 'See recipes'],
+    [s.providers_with_keys > 0, t('Add a free key'), t('Gemini, Groq or OpenRouter take a minute, no card needed.'), '#keys', t('Add a key')],
+    [total7 > 0, t('Send a first message'), t('Check that everything answers, right here in the browser.'), '#playground', t('Open the playground')],
+    [total7 > 2, t('Connect your tools'), t('Claude Code, Codex, Cursor, Open WebUI… one command or a copy-paste.'), '#connect', t('See recipes')],
   ];
   const doneAll = steps.every((x) => x[0]);
   const masked = s.api_key ? s.api_key.slice(0, 9) + '••••••••••••' + s.api_key.slice(-4) : '';
   $('#main').innerHTML = `
-    ${header('Overview', '')}
+    ${header(t('Overview'), '')}
     <div class="hero mb"><div class="in">
       <div>
-        <span class="live"><span class="pulse"></span> Running · v${esc(s.version)}</span>
-        <h2>All your free AI models, behind one address</h2>
-        <p>Point any app or coding agent at the router. It sends each request to a free model that is up right now, and switches instantly when a provider is busy or out of quota.</p>
+        <span class="live"><span class="pulse"></span> ${t('Running')} · v${esc(s.version)}</span>
+        <h2>${t('All your free AI models, behind one address')}</h2>
+        <p>${t('Point any app or coding agent at the router. It sends each request to a free model that is up right now, and switches instantly when a provider is busy or out of quota.')}</p>
         <div class="row mt">
-          <a class="btn p" href="#connect">${I('plug')}Connect a tool</a>
-          <a class="btn" href="#playground">${I('chat')}Try it</a>
+          <a class="btn p" href="#connect">${I('plug')}${t('Connect a tool')}</a>
+          <a class="btn" href="#playground">${I('chat')}${t('Try it')}</a>
         </div>
-        <p class="xs muted" style="margin-top:14px;display:flex;gap:6px;align-items:center">${I('shield')} Runs on this computer. Keys and conversations never go through free-llm.com.</p>
+        <p class="xs muted" style="margin-top:14px;display:flex;gap:6px;align-items:center">${I('shield')} ${t('Runs on this computer. Keys and conversations never go through free-llm.com.')}</p>
       </div>
       <div class="conn">
-        <div><span class="label">Base URL (OpenAI-compatible)</span><div class="field"><code>${esc(s.base_url)}</code>${copyBtn(s.base_url)}</div></div>
-        <div><span class="label">Router key <span style="text-transform:none;letter-spacing:0;font-weight:500">· created for you, nothing to sign up for</span></span><div class="field"><code id="apikey" data-full="${esc(s.api_key)}" data-shown="">${esc(masked)}</code><button class="btn s ghost" id="reveal" title="Show / hide">${I('eye')}</button>${copyBtn(s.api_key)}</div></div>
-        <div><span class="label">Model</span><div class="field"><code>auto</code><span class="xs muted" style="padding-right:8px">or auto:coding · auto:fast · auto:smart</span></div></div>
+        <div><span class="label">${t('Base URL (OpenAI-compatible)')}</span><div class="field"><code>${esc(s.base_url)}</code>${copyBtn(s.base_url)}</div></div>
+        <div><span class="label">${t('Router key')} <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${t('created for you, nothing to sign up for')}</span></span><div class="field"><code id="apikey" data-full="${esc(s.api_key)}" data-shown="">${esc(masked)}</code><button class="btn s ghost" id="reveal" title="${t('Show / hide')}">${I('eye')}</button>${copyBtn(s.api_key)}</div></div>
+        <div><span class="label">${t('Model')}</span><div class="field"><code>auto</code><span class="xs muted" style="padding-right:8px">${t('or')} auto:coding · auto:fast · auto:smart</span></div></div>
       </div>
     </div></div>
-    ${s.guest_mode || !s.providers_with_keys ? `<div class="trust" ${s.guest_mode ? '' : 'style="border-color:color-mix(in srgb,var(--warn) 35%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--panel))"'}>${I(s.guest_mode ? 'check' : 'key')}<div class="grow"><b>${s.guest_mode ? 'It already works, with no key at all' : 'One step left: add a free key'}</b>
-      <p>${s.guest_mode ? 'You are in guest mode: a few no-account models answer right now. Want it faster? Add 2–3 free keys (a minute each, most without a card) to unlock dozens of strong models.' : 'The router needs at least one provider key before it can answer. Most take a minute and need no card.'}</p></div><a class="btn ${s.guest_mode ? '' : 'p'}" href="#keys">${s.guest_mode ? 'Make it faster' : 'Add a key'}</a></div>` : ''}
+    ${s.guest_mode || !s.providers_with_keys ? `<div class="trust" ${s.guest_mode ? '' : 'style="border-color:color-mix(in srgb,var(--warn) 35%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--panel))"'}>${I(s.guest_mode ? 'check' : 'key')}<div class="grow"><b>${s.guest_mode ? t('It already works, with no key at all') : t('One step left: add a free key')}</b>
+      <p>${s.guest_mode ? t('You are in guest mode: a few no-account models answer right now. Want it faster? Add 2–3 free keys (a minute each, most without a card) to unlock dozens of strong models.') : t('The router needs at least one provider key before it can answer. Most take a minute and need no card.')}</p></div><a class="btn ${s.guest_mode ? '' : 'p'}" href="#keys">${s.guest_mode ? t('Make it faster') : t('Add a key')}</a></div>` : ''}
     <div class="grid g4 mb">
-      <div class="card kpi"><span class="ic">${I('layers')}</span><div><b>${fmt(s.models)}</b><span>free models ready</span></div></div>
-      <div class="card kpi"><span class="ic">${I('key')}</span><div><b>${fmt(s.providers_with_keys)}</b><span>providers connected</span></div></div>
-      <div class="card kpi"><span class="ic">${I('activity')}</span><div><b>${fmt(t.requests)}</b><span>requests today${rate != null ? ` · ${rate}% first try` : ''}</span></div></div>
-      <div class="card kpi"><span class="ic">${I('coins')}</span><div><b>${fmt(t.tokens)}</b><span>free tokens today</span></div></div>
+      <div class="card kpi"><span class="ic">${I('layers')}</span><div><b>${fmt(s.models)}</b><span>${t('free models ready')}</span></div></div>
+      <div class="card kpi"><span class="ic">${I('key')}</span><div><b>${fmt(s.providers_with_keys)}</b><span>${t('providers connected')}</span></div></div>
+      <div class="card kpi"><span class="ic">${I('activity')}</span><div><b>${fmt(td.requests)}</b><span>${t('requests today')}${rate != null ? ` · ${t('{n}% first try', { n: rate })}` : ''}</span></div></div>
+      <div class="card kpi"><span class="ic">${I('coins')}</span><div><b>${fmt(td.tokens)}</b><span>${t('free tokens today')}</span></div></div>
     </div>
     <div class="grid ${doneAll ? '' : 'g32'}">
-      <div class="card"><div class="ch"><div><h2>Last 7 days</h2><p>${fmt(total7)} requests</p></div><a class="btn s" href="#activity">View activity</a></div><div class="cb">${chart(stats.days)}</div></div>
-      ${doneAll ? '' : `<div class="card"><div class="ch"><div><h2>Get set up</h2><p>${steps.filter((x) => x[0]).length} of 3 done</p></div></div><div class="cb" style="padding-top:6px">
+      <div class="card"><div class="ch"><div><h2>${t('Last 7 days')}</h2><p>${t('{n} requests', { n: fmt(total7) })}</p></div><a class="btn s" href="#activity">${t('View activity')}</a></div><div class="cb">${chart(stats.days)}</div></div>
+      ${doneAll ? '' : `<div class="card"><div class="ch"><div><h2>${t('Get set up')}</h2><p>${t('{n} of 3 done', { n: steps.filter((x) => x[0]).length })}</p></div></div><div class="cb" style="padding-top:6px">
         ${steps.map(([done, title, text, href, cta], i) => `<div class="check ${done ? 'done' : ''}"><span class="n">${done ? I('check') : i + 1}</span><div class="grow"><b>${title}</b><span>${text}</span></div>${done ? '' : `<a class="btn s" href="${href}">${cta}</a>`}</div>`).join('')}
       </div></div>`}
     </div>
-    <div class="card mt"><div class="ch"><h2>How it works</h2></div><div class="cb"><div class="how">
-      <div><i>1</i><p>Your app sends a normal <b>OpenAI or Anthropic</b> request to one local address.</p></div>
-      <div><i>2</i><p>The router picks the best <b>free model that is up right now</b>: speed, quality and quota left.</p></div>
-      <div><i>3</i><p>If that provider is busy or out of quota, it <b>switches instantly</b>. Your app never sees the error.</p></div>
+    <div class="card mt"><div class="ch"><h2>${t('How it works')}</h2></div><div class="cb"><div class="how">
+      <div><i>1</i><p>${t('Your app sends a normal <b>OpenAI or Anthropic</b> request to one local address.')}</p></div>
+      <div><i>2</i><p>${t('The router picks the best <b>free model that is up right now</b>: speed, quality and quota left.')}</p></div>
+      <div><i>3</i><p>${t('If that provider is busy or out of quota, it <b>switches instantly</b>. Your app never sees the error.')}</p></div>
     </div></div></div>
-    <p class="xs muted" style="margin-top:14px">Catalog: ${fmt(s.catalog.providers)} providers · ${fmt(s.catalog.models)} models · from ${esc(s.catalog.source)} · updated ${s.catalog.loaded_at ? ago(s.catalog.loaded_at) : '—'}</p>`;
+    <p class="xs muted" style="margin-top:14px">${t('Catalog: {p} providers · {m} models · from {src} · updated {when}', { p: fmt(s.catalog.providers), m: fmt(s.catalog.models), src: esc(s.catalog.source), when: s.catalog.loaded_at ? ago(s.catalog.loaded_at) : '—' })}</p>`;
   $('#reveal').onclick = () => { const k = $('#apikey'); const show = !k.dataset.shown; k.dataset.shown = show ? '1' : ''; k.textContent = show ? k.dataset.full : masked; };
 };
 
@@ -366,30 +394,30 @@ function chart(raw) {
     const k = new Date(Date.now() - (6 - i) * 864e5).toISOString().slice(0, 10);
     return byDay[k] || { day: k, requests: 0, fail: 0 };
   });
-  if (!days.some((d) => d.requests)) return `<div class="empty">${I('activity')}<div>No requests yet. Send one from the playground or connect a tool.</div></div>`;
+  if (!days.some((d) => d.requests)) return `<div class="empty">${I('activity')}<div>${t('No requests yet. Send one from the playground or connect a tool.')}</div></div>`;
   const max = Math.max(...days.map((d) => d.requests), 1);
   const w = 100 / days.length;
   const grid = [25, 50, 75].map((y) => `<line x1="0" x2="100%" y1="${y}%" y2="${y}%" stroke="var(--line)" stroke-dasharray="3 4"></line>`).join('');
   const bars = days.map((d, i) => {
     const h = Math.max((d.requests / max) * 92, d.requests ? 2 : 0);
     const hf = (d.fail / max) * 92;
-    return `<g><title>${esc(d.day)}: ${d.requests} requests (${d.fail} switched)</title>
+    return `<g><title>${esc(d.day)}: ${t('{n} requests ({f} switched)', { n: d.requests, f: d.fail })}</title>
       <rect x="${i * w + w * 0.26}%" y="${100 - h}%" width="${w * 0.48}%" height="${h}%" rx="4" fill="var(--accent)" opacity=".9"></rect>
       ${hf ? `<rect x="${i * w + w * 0.26}%" y="${100 - hf}%" width="${w * 0.48}%" height="${hf}%" rx="4" fill="var(--warn)"></rect>` : ''}</g>`;
   }).join('');
-  const wd = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' });
+  const wd = (k) => new Date(k + 'T12:00:00Z').toLocaleDateString(LANG, { weekday: 'short', day: 'numeric' });
   const labels = days.map((d) => `<span style="width:${w}%;text-align:center">${esc(wd(d.day))}<br><b style="color:var(--text2)">${d.requests || ''}</b></span>`).join('');
   return `<svg class="svgchart" preserveAspectRatio="none">${grid}${bars}</svg><div class="row muted xs" style="gap:0;margin-top:6px;line-height:1.4">${labels}</div>
-    <div class="legend"><span class="row" style="gap:6px"><span class="dot" style="background:var(--accent)"></span>requests</span><span class="row" style="gap:6px"><span class="dot warn"></span>switched to another provider</span></div>`;
+    <div class="legend"><span class="row" style="gap:6px"><span class="dot" style="background:var(--accent)"></span>${t('requests')}</span><span class="row" style="gap:6px"><span class="dot warn"></span>${t('switched to another provider')}</span></div>`;
 }
 
-const TRUST = `<div class="trust">${I('shield')}<div class="grow"><b>100% local: your keys never leave this computer</b>
-  <p>Stored encrypted here, sent only to the provider that issued them. No account, no telemetry.</p>
-  <details><summary>How your keys are protected</summary><ul>
-  <li><b>Stored only here</b>, encrypted (AES-256-GCM) in <code>~/.free-llm</code>. Not on free-llm.com, not in any cloud.</li>
-  <li><b>Each key goes only to its own provider</b> (your Groq key only to <code>api.groq.com</code>) and is locked to that address: if it ever changed, the router would refuse to send it.</li>
-  <li><b>No telemetry, no analytics.</b> The only other download is the public list of free models; nothing about you is sent.</li>
-  <li><b>Open source</b>: every line is on <a href="https://github.com/nejib1/Free-LLM/tree/main/router" target="_blank" rel="noopener">GitHub</a>.</li></ul></details></div></div>`;
+const TRUST = () => `<div class="trust">${I('shield')}<div class="grow"><b>${t('100% local: your keys never leave this computer')}</b>
+  <p>${t('Stored encrypted here, sent only to the provider that issued them. No account, no telemetry.')}</p>
+  <details><summary>${t('How your keys are protected')}</summary><ul>
+  <li>${t('<b>Stored only here</b>, encrypted (AES-256-GCM) in <code>~/.free-llm</code>. Not on free-llm.com, not in any cloud.')}</li>
+  <li>${t('<b>Each key goes only to its own provider</b> (your Groq key only to <code>api.groq.com</code>) and is locked to that address: if it ever changed, the router would refuse to send it.')}</li>
+  <li>${t('<b>No telemetry, no analytics.</b> The only other download is the public list of free models; nothing about you is sent.')}</li>
+  <li>${t('<b>Open source</b>: every line is on <a href="https://github.com/nejib1/Free-LLM/tree/main/router" target="_blank" rel="noopener">GitHub</a>.')}</li></ul></details></div></div>`;
 const SIGNUP = { no: ['ok', 'No card'], registration: ['', 'Email sign-up'], phone_verification: ['warn', 'Phone check'], credit_card: ['bad', 'Card required'] };
 let provFilter = '';
 let showAll = false;
@@ -404,47 +432,48 @@ pages.keys = async () => {
   const restShown = showAll || provFilter ? rest : rest.slice(0, Math.max(10, 18 - conn.length));
   $('#nkeys').textContent = mine.length; $('#nkeys').classList.toggle('hide', !mine.length);
   $('#main').innerHTML = `
-    ${header('Free keys', 'Each key unlocks more free models. Get a key from the provider (usually a minute), paste it here: it is tested right away.', `<span class="chip ok">${mine.length} connected</span><span class="chip">${usable.length} providers</span>`)}
-    ${TRUST}
-    <div class="search mb">${I('search')}<input type="text" id="pf" placeholder="Search a provider: Gemini, Groq, OpenRouter…" value="${esc(provFilter)}"></div>
-    ${conn.length ? `<div class="sec">Connected</div><div class="card">${conn.map(provRow).join('')}</div>` : ''}
-    ${rest.length ? `<div class="sec">${conn.length ? 'Add more providers' : 'Recommended providers'}</div><div class="card">${restShown.map(provRow).join('')}
-      ${restShown.length < rest.length ? `<div style="text-align:center;padding:14px"><button class="btn" id="more">Show all ${rest.length} providers</button></div>` : ''}</div>` : ''}
-    ${!list.length ? `<div class="card empty">${I('search')}<div>No provider matches “${esc(provFilter)}”.</div></div>` : ''}`;
+    ${header(t('Free keys'), t('Each key unlocks more free models. Get a key from the provider (usually a minute), paste it here: it is tested right away.'), `<span class="chip ok">${t('{n} connected', { n: mine.length })}</span><span class="chip">${t('{n} providers', { n: usable.length })}</span>`)}
+    ${TRUST()}
+    <div class="search mb">${I('search')}<input type="text" id="pf" placeholder="${t('Search a provider: Gemini, Groq, OpenRouter…')}" value="${esc(provFilter)}"></div>
+    ${conn.length ? `<div class="sec">${t('Connected')}</div><div class="card">${conn.map(provRow).join('')}</div>` : ''}
+    ${rest.length ? `<div class="sec">${conn.length ? t('Add more providers') : t('Recommended providers')}</div><div class="card">${restShown.map(provRow).join('')}
+      ${restShown.length < rest.length ? `<div style="text-align:center;padding:14px"><button class="btn" id="more">${t('Show all {n} providers', { n: rest.length })}</button></div>` : ''}</div>` : ''}
+    ${!list.length ? `<div class="card empty">${I('search')}<div>${t('No provider matches “{q}”.', { q: esc(provFilter) })}</div></div>` : ''}`;
   $('#pf').oninput = (e) => { provFilter = e.target.value.toLowerCase(); clearTimeout(window._pf); window._pf = setTimeout(() => pages.keys().then(() => { const i = $('#pf'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }), 250); };
   if ($('#more')) $('#more').onclick = () => { showAll = true; pages.keys(); };
   document.querySelectorAll('[data-add]').forEach((b) => b.onclick = () => addKey(b.dataset.add));
   document.querySelectorAll('input[id^="key-"]').forEach((inp) => inp.onkeydown = (e) => { if (e.key === 'Enter') addKey(inp.id.slice(4)); });
-  document.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => { if (!confirm('Remove this key?')) return; await api('/admin/api/keys', { method: 'DELETE', body: { provider: b.dataset.p, id: b.dataset.del } }); toast('Key removed'); pages.keys(); });
-  document.querySelectorAll('[data-test]').forEach((b) => b.onclick = async () => { b.disabled = true; b.innerHTML = I('refresh') + 'Testing…'; const r = await api('/admin/api/keys/test', { method: 'POST', body: { provider: b.dataset.test } }); toast(r.results.every((x) => x.ok) ? 'The key works' : 'Problem: ' + (r.results.find((x) => !x.ok)?.error || '')); pages.keys(); });
+  document.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => { if (!confirm(t('Remove this key?'))) return; await api('/admin/api/keys', { method: 'DELETE', body: { provider: b.dataset.p, id: b.dataset.del } }); toast(t('Key removed')); pages.keys(); });
+  document.querySelectorAll('[data-test]').forEach((b) => b.onclick = async () => { b.disabled = true; b.innerHTML = I('refresh') + t('Testing…'); const r = await api('/admin/api/keys/test', { method: 'POST', body: { provider: b.dataset.test } }); toast(r.results.every((x) => x.ok) ? t('The key works') : t('Problem: {e}', { e: r.results.find((x) => !x.ok)?.error || '' })); pages.keys(); });
   document.querySelectorAll('[data-guest]').forEach((b) => b.onclick = async () => { await api('/admin/api/providers/toggle', { method: 'POST', body: { provider: b.dataset.guest, guest: b.dataset.on !== '1' } }); pages.keys(); });
 };
 function provRow(p) {
-  const [cls, label] = SIGNUP[p.signup] || ['', p.signup || ''];
+  const [cls, label0] = SIGNUP[p.signup] || ['', p.signup || ''];
+  const label = t(label0);
   const keys = p.keys.map((k) => `<div class="keyline"><span class="dot ${k.invalid ? 'bad' : 'ok'}"></span><code>${esc(k.masked)}</code>
-    ${k.invalid ? `<span class="chip bad">${esc(k.invalid)}</span>` : `<span class="muted">active · sent only to <code>${esc(k.sent_to || '')}</code></span>`}
-    ${k.rate?.remaining_requests != null ? `<span class="muted">· ${fmt(k.rate.remaining_requests)} requests left in window</span>` : ''}
-    <span class="grow"></span><button class="btn s ghost d" data-p="${esc(p.slug)}" data-del="${esc(k.id)}" title="Remove this key">${I('trash')}Remove</button></div>`).join('');
+    ${k.invalid ? `<span class="chip bad">${esc(k.invalid)}</span>` : `<span class="muted">${t('active · sent only to {host}', { host: `<code>${esc(k.sent_to || '')}</code>` })}</span>`}
+    ${k.rate?.remaining_requests != null ? `<span class="muted">· ${t('{n} requests left in window', { n: fmt(k.rate.remaining_requests) })}</span>` : ''}
+    <span class="grow"></span><button class="btn s ghost d" data-p="${esc(p.slug)}" data-del="${esc(k.id)}" title="${t('Remove this key')}">${I('trash')}${t('Remove')}</button></div>`).join('');
   return `<div class="prov">${avatar(p.name)}<div>
-    <h3>${esc(p.name)} <span class="chip ${cls}">${esc(label)}</span>${p.category === 'trial_credit' ? '<span class="chip">trial credit</span>' : ''}${p.guest ? '<span class="chip ac">works without a key</span>' : ''}</h3>
-    <p class="meta">${p.chat_models} free model${p.chat_models === 1 ? '' : 's'}${p.rate_limit ? ' · ' + esc(String(p.rate_limit).slice(0, 110)) : ''}</p>
+    <h3>${esc(p.name)} <span class="chip ${cls}">${esc(label)}</span>${p.category === 'trial_credit' ? `<span class="chip">${t('trial credit')}</span>` : ''}${p.guest ? `<span class="chip ac">${t('works without a key')}</span>` : ''}</h3>
+    <p class="meta">${p.chat_models === 1 ? t('1 free model') : t('{n} free models', { n: p.chat_models })}${p.rate_limit ? ' · ' + esc(String(p.rate_limit).slice(0, 110)) : ''}</p>
     ${keys}
-    ${p.needs.includes('account_id') ? `<div class="keyrow"><input type="text" id="acc-${esc(p.slug)}" placeholder="Account ID${p.has_account_id ? ' (saved)' : ''}"></div>` : ''}
-    <div class="keyrow"><input type="password" id="key-${esc(p.slug)}" placeholder="${p.keys.length ? 'Add another' : 'Paste your'} ${esc(p.name)} API key" autocomplete="off"><button class="btn ${p.keys.length ? '' : 'p'}" data-add="${esc(p.slug)}">${I('plus')}Add</button></div>
+    ${p.needs.includes('account_id') ? `<div class="keyrow"><input type="text" id="acc-${esc(p.slug)}" placeholder="${t('Account ID')}${p.has_account_id ? ' ' + t('(saved)') : ''}"></div>` : ''}
+    <div class="keyrow"><input type="password" id="key-${esc(p.slug)}" placeholder="${p.keys.length ? t('Add another {name} API key', { name: esc(p.name) }) : t('Paste your {name} API key', { name: esc(p.name) })}" autocomplete="off"><button class="btn ${p.keys.length ? '' : 'p'}" data-add="${esc(p.slug)}">${I('plus')}${t('Add')}</button></div>
     </div><div class="acts">
-    <a class="btn s" href="${esc(p.help_url)}" target="_blank" rel="noopener">Get a free key ${I('ext')}</a>
-    ${p.keys.length ? `<button class="btn s" data-test="${esc(p.slug)}">${I('refresh')}Test</button>` : ''}
-    ${p.guest ? `<button class="btn s ghost" data-guest="${esc(p.slug)}" data-on="${p.guest_enabled ? '1' : ''}">${p.guest_enabled ? 'Disable guest use' : 'Enable guest use'}</button>` : ''}
+    <a class="btn s" href="${esc(p.help_url)}" target="_blank" rel="noopener">${t('Get a free key')} ${I('ext')}</a>
+    ${p.keys.length ? `<button class="btn s" data-test="${esc(p.slug)}">${I('refresh')}${t('Test')}</button>` : ''}
+    ${p.guest ? `<button class="btn s ghost" data-guest="${esc(p.slug)}" data-on="${p.guest_enabled ? '1' : ''}">${p.guest_enabled ? t('Disable guest use') : t('Enable guest use')}</button>` : ''}
     </div></div>`;
 }
 async function addKey(slug) {
   const key = $('#key-' + CSS.escape(slug)).value.trim();
   const acc = $('#acc-' + CSS.escape(slug))?.value.trim();
-  if (!key && !acc) return toast('Paste the key first');
-  toast('Saving and testing…');
+  if (!key && !acc) return toast(t('Paste the key first'));
+  toast(t('Saving and testing…'));
   try {
     const r = await api('/admin/api/keys', { method: 'POST', body: { provider: slug, key, account_id: acc || undefined } });
-    toast(!r.test ? 'Saved' : r.test.ok ? `It works (${ms(r.test.ms)}): models unlocked` : 'Saved, but the test failed: ' + r.test.error);
+    toast(!r.test ? t('Saved') : r.test.ok ? t('It works ({time}): models unlocked', { time: ms(r.test.ms) }) : t('Saved, but the test failed: {e}', { e: r.test.error }));
   } catch (e) { toast(e.message); }
   pages.keys();
 }
@@ -452,44 +481,44 @@ async function addKey(slug) {
 pages.connect = async () => {
   const { snippets, tunnel, host, port } = await api('/admin/api/setup');
   const p = Number(port) || 4000;
-  const sshCmd = tunnel?.command || `ssh -L ${p}:127.0.0.1:${p} you@server`;
+  const sshCmd = tunnel?.command || `ssh -L ${p}:127.0.0.1:${p} ${t('you@server')}`;
   const localOnly = !host || ['127.0.0.1', 'localhost', '::1'].includes(host);
-  const groups = { agent: ['terminal', 'Coding agents'], editor: ['code', 'Editors and IDE extensions'], app: ['chat', 'Chat apps'], mcp: ['box', 'MCP: free models as a tool'], code: ['cpu', 'Code and SDKs'] };
+  const groups = { agent: ['terminal', t('Coding agents')], editor: ['code', t('Editors and IDE extensions')], app: ['chat', t('Chat apps')], mcp: ['box', t('MCP: free models as a tool')], code: ['cpu', t('Code and SDKs')] };
   $('#main').innerHTML = `
-    ${header('Connect your tools', 'Anything that speaks the OpenAI or Anthropic API works. For the tools below there is a ready-made recipe.')}
+    ${header(t('Connect your tools'), t('Anything that speaks the OpenAI or Anthropic API works. For the tools below there is a ready-made recipe.'))}
     <div class="card cb mb"><div class="row" style="align-items:flex-start;gap:14px"><span class="kpi" style="padding:0"><span class="ic">${I('zap')}</span></span><div class="grow">
-      <h2>Fastest: one command</h2><p class="muted small" style="margin:3px 0 10px">Your coding agent now runs on free models. Undo any time with <code>--remove</code>; your previous settings are backed up.</p>
+      <h2>${t('Fastest: one command')}</h2><p class="muted small" style="margin:3px 0 10px">${t('Your coding agent now runs on free models. Undo any time with <code>--remove</code>; your previous settings are backed up.')}</p>
       <div class="cmd"><span>free-llm setup claude</span>${copyBtn('free-llm setup claude')}</div>
-      <p class="xs muted" style="margin:8px 0 0">Also: <code>codex</code> · <code>opencode</code> · <code>aider</code></p></div></div></div>
+      <p class="xs muted" style="margin:8px 0 0">${t('Also:')} <code>codex</code> · <code>opencode</code> · <code>aider</code></p></div></div></div>
     <div class="card cb mb"><div class="row" style="align-items:flex-start;gap:14px"><span class="kpi" style="padding:0"><span class="ic">${I('globe')}</span></span><div class="grow">
-      <h2>Using it from another computer?</h2>
+      <h2>${t('Using it from another computer?')}</h2>
       <p class="muted small" style="margin:3px 0 10px">${localOnly
-        ? `The dashboard listens on localhost only. Run this on your own computer, then open <code>${esc(tunnel?.url || `http://localhost:${p}`)}</code>:`
-        : `Listening on <code>${esc(host)}:${p}</code> (remote browsers sign in with the router key). Or keep it localhost-only and use an SSH tunnel:`}</p>
+        ? t('The dashboard listens on localhost only. Run this on your own computer, then open {url}:', { url: `<code>${esc(tunnel?.url || `http://localhost:${p}`)}</code>` })
+        : t('Listening on {addr} (remote browsers sign in with the router key). Or keep it localhost-only and use an SSH tunnel:', { addr: `<code>${esc(host)}:${p}</code>` })}</p>
       <div class="cmd"><span>${esc(sshCmd)}</span>${copyBtn(sshCmd)}</div>
       <p class="xs muted" style="margin:8px 0 0">${localOnly
-        ? 'Or share it on your network (the dashboard asks for the router key): <code>free-llm start --host 0.0.0.0</code>'
-        : 'To restrict it to this machine again: <code>free-llm start --host 127.0.0.1</code>'}</p></div></div></div>
+        ? t('Or share it on your network (the dashboard asks for the router key): {cmd}', { cmd: '<code>free-llm start --host 0.0.0.0</code>' })
+        : t('To restrict it to this machine again: {cmd}', { cmd: '<code>free-llm start --host 127.0.0.1</code>' })}</p></div></div></div>
     ${Object.entries(groups).map(([g, [icon, title]]) => {
       const items = snippets.filter((s) => s.kind === g);
       if (!items.length) return '';
       return `<div class="sec row" style="gap:7px">${I(icon)}${title}</div><div class="grid g2">${items.map((s) => `
-        <div class="card tool"><div class="ch"><h3>${esc(s.name)}</h3>${s.auto ? '<span class="chip ok">one command</span>' : ''}</div>
-        <div class="copy"><pre>${esc(s.text)}</pre><button class="btn s" data-copy="${esc(s.text)}">${I('copy')}Copy</button></div></div>`).join('')}</div>`;
+        <div class="card tool"><div class="ch"><h3>${esc(s.name)}</h3>${s.auto ? `<span class="chip ok">${t('one command')}</span>` : ''}</div>
+        <div class="copy"><pre>${esc(s.text)}</pre><button class="btn s" data-copy="${esc(s.text)}">${I('copy')}${t('Copy')}</button></div></div>`).join('')}</div>`;
     }).join('')}`;
 };
 
 let chatHistory = [];
-const SUGG = ['Explain what an API rate limit is, in two sentences', 'Write a Python function that checks if a string is a palindrome', 'Give me three name ideas for a coffee shop'];
+const SUGG = () => [t('Explain what an API rate limit is, in two sentences'), t('Write a Python function that checks if a string is a palindrome'), t('Give me three name ideas for a coffee shop')];
 pages.playground = async () => {
   const models = await api('/v1/models');
   const opts = models.data.map((m) => `<option value="${esc(m.id)}">${esc(m.id)}${m.description ? ' — ' + esc(m.description) : ''}</option>`).join('');
   $('#main').innerHTML = `
-    ${header('Playground', 'Chat through the router. Each answer shows which free model replied, and whether the router had to switch.',
-      `<select id="model" style="width:auto;max-width:340px">${opts}</select><button class="btn" id="clear">${I('plus')}New chat</button>`)}
+    ${header(t('Playground'), t('Chat through the router. Each answer shows which free model replied, and whether the router had to switch.'),
+      `<select id="model" style="width:auto;max-width:340px">${opts}</select><button class="btn" id="clear">${I('plus')}${t('New chat')}</button>`)}
     <div class="card chatwrap">
       <div class="chat" id="chat"></div>
-      <div class="composer"><textarea id="q" rows="1" class="grow" placeholder="Message the router…  (Enter to send, Shift+Enter for a new line)"></textarea><button class="btn p" id="send">${I('send')}Send</button></div>
+      <div class="composer"><textarea id="q" rows="1" class="grow" placeholder="${t('Message the router…  (Enter to send, Shift+Enter for a new line)')}"></textarea><button class="btn p" id="send">${I('send')}${t('Send')}</button></div>
     </div>`;
   renderChat();
   $('#clear').onclick = () => { chatHistory = []; renderChat(); };
@@ -504,8 +533,8 @@ function renderChat() {
   if (!el) return;
   if (!chatHistory.length) {
     el.innerHTML = `<div class="empty" style="padding-top:12vh"><div class="logo" style="justify-content:center;padding:0 0 10px"><span class="mark">${BOLT}</span></div>
-      <h2 style="color:var(--text)">Ask anything</h2><p class="small" style="margin:4px 0 0">Tip: pick <code>auto:fusion</code> to get one answer merged from three different models.</p>
-      <div class="sugg">${SUGG.map((s) => `<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+      <h2 style="color:var(--text)">${t('Ask anything')}</h2><p class="small" style="margin:4px 0 0">${t('Tip: pick <code>auto:fusion</code> to get one answer merged from three different models.')}</p>
+      <div class="sugg">${SUGG().map((s) => `<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
     el.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { $('#q').value = b.dataset.s; send(); });
     return;
   }
@@ -544,7 +573,7 @@ async function send() {
         try { const j = JSON.parse(line); const d = j.choices?.[0]?.delta?.content; if (d) { a.content += d; renderChat(); } if (j.error) throw new Error(j.error.message); } catch (e) { if (e.message && !e.message.startsWith('Unexpected')) throw e; }
       }
     }
-    a.meta = `${prov}/${model} · ${ms(performance.now() - t0)}${tries > 1 ? ` · switched ${tries - 1}× before answering` : ''}`;
+    a.meta = `${prov}/${model} · ${ms(performance.now() - t0)}${tries > 1 ? ` · ${t('switched {n}× before answering', { n: tries - 1 })}` : ''}`;
   } catch (e) {
     a.content = '⚠️ ' + e.message;
   }
@@ -558,24 +587,24 @@ pages.models = async () => {
   const ready = models.filter((m) => m.status === 'ok').length;
   $('#nmodels').textContent = ready; $('#nmodels').classList.toggle('hide', !ready);
   $('#main').innerHTML = `
-    ${header('Models', 'Every free model you can use right now, best first. Speed and reliability are measured as you use them; switch off any model you never want.',
-      `<span class="chip ok">${ready} ready</span><span class="chip">${models.length} total</span><button class="btn s" id="reset">${I('refresh')}Clear cooldowns</button>`)}
-    <div class="search mb">${I('search')}<input type="text" id="mf" placeholder="Filter: deepseek, qwen, gemini…" value="${esc(modelFilter)}"></div>
-    <div class="card tw"><table><thead><tr><th style="width:28px"></th><th>Model</th><th>Provider</th><th>Capability</th><th>Context</th><th>Speed</th><th>Success</th><th style="text-align:right">Use</th></tr></thead><tbody>
+    ${header(t('Models'), t('Every free model you can use right now, best first. Speed and reliability are measured as you use them; switch off any model you never want.'),
+      `<span class="chip ok">${t('{n} ready', { n: ready })}</span><span class="chip">${t('{n} total', { n: models.length })}</span><button class="btn s" id="reset">${I('refresh')}${t('Clear cooldowns')}</button>`)}
+    <div class="search mb">${I('search')}<input type="text" id="mf" placeholder="${t('Filter: deepseek, qwen, gemini…')}" value="${esc(modelFilter)}"></div>
+    <div class="card tw"><table><thead><tr><th style="width:28px"></th><th>${t('Model')}</th><th>${t('Provider')}</th><th>${t('Capability')}</th><th>${t('Context')}</th><th>${t('Speed')}</th><th>${t('Success')}</th><th style="text-align:right">${t('Use')}</th></tr></thead><tbody>
     ${list.map((m) => {
       const ok = m.status === 'ok';
       const h = m.health || {};
       return `<tr><td><span class="dot ${ok ? 'ok' : m.disabled ? '' : 'warn'}" title="${esc(m.status)}"></span></td>
         <td><b>${esc(m.name)}</b><div class="muted mono xs">${esc(m.provider)}/${esc(m.model)}</div>${!ok ? `<div class="xs" style="color:var(--warn)">${esc(m.status)}</div>` : ''}</td>
-        <td>${esc(m.provider_name)}${m.guest ? ' <span class="chip ac">guest</span>' : ''}</td>
-        <td><div class="row" style="gap:6px"><div class="bar" title="Quality ${m.quality}/100"><i style="width:${m.quality}%"></i></div>${m.vision ? '<span class="chip">images</span>' : ''}${m.reasoning ? '<span class="chip">reasoning</span>' : ''}</div></td>
+        <td>${esc(m.provider_name)}${m.guest ? ` <span class="chip ac">${t('guest')}</span>` : ''}</td>
+        <td><div class="row" style="gap:6px"><div class="bar" title="${t('Quality {n}/100', { n: m.quality })}"><i style="width:${m.quality}%"></i></div>${m.vision ? `<span class="chip">${t('images')}</span>` : ''}${m.reasoning ? `<span class="chip">${t('reasoning')}</span>` : ''}</div></td>
         <td>${!m.ctx ? '—' : m.ctx >= 1e6 ? +(m.ctx / 1e6).toFixed(1) + 'M' : Math.round(m.ctx / 1000) + 'K'}</td>
         <td>${ms(h.ttft ?? h.latency)}</td>
-        <td>${h.uses ? Math.round(h.reliability * 100) + '%' : '<span class="muted">new</span>'}</td>
-        <td style="text-align:right"><label class="switch" style="display:inline-flex;padding:0;border:0" title="${m.disabled ? 'Off: never used' : 'On'}"><input type="checkbox" data-tog="${esc(m.provider)}|${esc(m.model)}" ${m.disabled ? '' : 'checked'}></label></td></tr>`;
-    }).join('')}</tbody></table>${!list.length ? `<div class="empty">${I('layers')}<div>${models.length ? 'No model matches this filter.' : 'No models yet: add a free key first.'}</div></div>` : ''}</div>`;
+        <td>${h.uses ? Math.round(h.reliability * 100) + '%' : `<span class="muted">${t('new')}</span>`}</td>
+        <td style="text-align:right"><label class="switch" style="display:inline-flex;padding:0;border:0" title="${m.disabled ? t('Off: never used') : t('On')}"><input type="checkbox" data-tog="${esc(m.provider)}|${esc(m.model)}" ${m.disabled ? '' : 'checked'}></label></td></tr>`;
+    }).join('')}</tbody></table>${!list.length ? `<div class="empty">${I('layers')}<div>${models.length ? t('No model matches this filter.') : t('No models yet: add a free key first.')}</div></div>` : ''}</div>`;
   $('#mf').oninput = (e) => { modelFilter = e.target.value.toLowerCase(); clearTimeout(window._mf); window._mf = setTimeout(() => pages.models().then(() => { const i = $('#mf'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }), 250); };
-  $('#reset').onclick = async () => { await api('/admin/api/reset-cooldowns', { method: 'POST', body: {} }); toast('Cooldowns cleared'); pages.models(); };
+  $('#reset').onclick = async () => { await api('/admin/api/reset-cooldowns', { method: 'POST', body: {} }); toast(t('Cooldowns cleared')); pages.models(); };
   document.querySelectorAll('[data-tog]').forEach((b) => b.onchange = async () => {
     const [provider, ...rest] = b.dataset.tog.split('|');
     await api('/admin/api/models/toggle', { method: 'POST', body: { provider, model: rest.join('|'), enabled: b.checked } });
@@ -586,19 +615,19 @@ pages.models = async () => {
 pages.activity = async () => {
   const [{ requests }, stats] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7')]);
   $('#main').innerHTML = `
-    ${header('Activity', 'Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.', '<span class="live"><span class="pulse"></span>Live</span>')}
-    <div class="card tw mb"><div class="ch"><h2>Most used models</h2><span class="muted xs">last 7 days</span></div><table><thead><tr><th>Model</th><th>Requests</th><th>Success</th><th>Median</th><th>p95</th><th>Tokens</th></tr></thead><tbody>
+    ${header(t('Activity'), t('Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.'), `<span class="live"><span class="pulse"></span>${t('Live')}</span>`)}
+    <div class="card tw mb"><div class="ch"><h2>${t('Most used models')}</h2><span class="muted xs">${t('last 7 days')}</span></div><table><thead><tr><th>${t('Model')}</th><th>${t('Requests')}</th><th>${t('Success')}</th><th>${t('Median')}</th><th>p95</th><th>${t('Tokens')}</th></tr></thead><tbody>
       ${stats.models.slice(0, 12).map((m) => `<tr><td class="mono">${esc(m.id)}</td><td>${fmt(m.requests)}</td><td>${m.requests ? Math.round((m.ok / m.requests) * 100) : 0}%</td><td>${ms(m.p50)}</td><td>${ms(m.p95)}</td><td>${fmt(m.tokens_in + m.tokens_out)}</td></tr>`).join('')}
-    </tbody></table>${stats.models.length ? '' : `<div class="empty">${I('activity')}<div>Nothing yet.</div></div>`}</div>
-    <div class="card tw"><div class="ch"><h2>Recent requests</h2><span class="muted xs">${requests.length} shown</span></div><table><thead><tr><th>When</th><th>From</th><th>Asked for</th><th>Answered by</th><th>Switches</th><th>Time</th><th>Tokens</th></tr></thead><tbody>
+    </tbody></table>${stats.models.length ? '' : `<div class="empty">${I('activity')}<div>${t('Nothing yet.')}</div></div>`}</div>
+    <div class="card tw"><div class="ch"><h2>${t('Recent requests')}</h2><span class="muted xs">${t('{n} shown', { n: requests.length })}</span></div><table><thead><tr><th>${t('When')}</th><th>${t('From')}</th><th>${t('Asked for')}</th><th>${t('Answered by')}</th><th>${t('Switches')}</th><th>${t('Time')}</th><th>${t('Tokens')}</th></tr></thead><tbody>
       ${requests.map((r) => {
         const fails = (r.attempts || []).filter((a) => !a.ok);
         return `<tr><td class="muted" style="white-space:nowrap">${ago(r.ts)}</td><td><span class="chip">${esc(r.endpoint)}</span><div class="muted xs">${esc((r.client || '').slice(0, 28))}</div></td><td class="mono">${esc(r.requested)}</td>
-          <td>${r.status === 200 ? `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot ok"></span><span class="mono">${esc(r.served || '')}</span>${r.cached ? '<span class="chip">cache</span>' : ''}</span>` : `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot bad"></span><span style="color:var(--bad)">${esc((r.error || '').slice(0, 120))}</span></span>`}</td>
+          <td>${r.status === 200 ? `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot ok"></span><span class="mono">${esc(r.served || '')}</span>${r.cached ? `<span class="chip">${t('cache')}</span>` : ''}</span>` : `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot bad"></span><span style="color:var(--bad)">${esc((r.error || '').slice(0, 120))}</span></span>`}</td>
           <td title="${esc(fails.map((a) => a.target + ' → ' + a.kind).join('\n'))}">${fails.length ? `<span class="chip warn">${fails.length}</span>` : '<span class="muted">0</span>'}</td>
           <td>${ms(r.ms)}</td><td>${fmt((r.tokens_in || 0) + (r.tokens_out || 0))}</td></tr>`;
       }).join('')}
-    </tbody></table>${requests.length ? '' : `<div class="empty">${I('activity')}<div>No requests yet.</div></div>`}</div>`;
+    </tbody></table>${requests.length ? '' : `<div class="empty">${I('activity')}<div>${t('No requests yet.')}</div></div>`}</div>`;
   clearInterval(timer);
   timer = setInterval(() => { if (location.hash === '#activity' && !document.hidden) pages.activity(); }, 5000);
 };
@@ -610,37 +639,37 @@ const STRAT = {
   spread: ['Spread the load', 'Rotate across providers so no free quota runs out.'],
   order: ['My order', 'Exactly the order you set in “Preferred models”.'],
 };
-const SW = (id, on, title, text) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><div><b>${title}</b><span>${text}</span></div></label>`;
+const SW = (id, on, title, text) => `<label class="switch"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}><div><b>${t(title)}</b><span>${t(text)}</span></div></label>`;
 pages.settings = async () => {
   const s = await api('/admin/api/settings');
   $('#main').innerHTML = `
-    ${header('Settings', 'The defaults work well. Change things only if you want to.')}
-    <div class="card mb"><div class="ch"><div><h2>How should the router choose?</h2><p>Apps can also ask per request with the model name: <code>auto:coding</code>, <code>auto:fast</code>, <code>auto:smart</code>, <code>auto:long</code>, <code>auto:vision</code>, <code>auto:reasoning</code>, <code>auto:spread</code>, <code>auto:fusion</code>.</p></div></div>
-      <div class="cb"><div class="opts">${Object.entries(STRAT).map(([k, [t, d]]) => `<label class="opt"><input type="radio" name="strategy" value="${k}" ${s.strategy === k ? 'checked' : ''}><b>${t}</b>${k === 'balanced' ? ' <span class="chip ac" style="margin-left:4px">default</span>' : ''}<p>${d}</p></label>`).join('')}</div></div></div>
+    ${header(t('Settings'), t('The defaults work well. Change things only if you want to.'))}
+    <div class="card mb"><div class="ch"><div><h2>${t('How should the router choose?')}</h2><p>${t('Apps can also ask per request with the model name:')} <code>auto:coding</code>, <code>auto:fast</code>, <code>auto:smart</code>, <code>auto:long</code>, <code>auto:vision</code>, <code>auto:reasoning</code>, <code>auto:spread</code>, <code>auto:fusion</code>.</p></div></div>
+      <div class="cb"><div class="opts">${Object.entries(STRAT).map(([k, [lbl, d]]) => `<label class="opt"><input type="radio" name="strategy" value="${k}" ${s.strategy === k ? 'checked' : ''}><b>${t(lbl)}</b>${k === 'balanced' ? ` <span class="chip ac" style="margin-left:4px">${t('default')}</span>` : ''}<p>${t(d)}</p></label>`).join('')}</div></div></div>
     <div class="grid g2">
-      <div class="card"><div class="ch"><h2>Behaviour</h2></div><div class="cb" style="padding-top:4px">
+      <div class="card"><div class="ch"><h2>${t('Behaviour')}</h2></div><div class="cb" style="padding-top:4px">
         ${SW('fallback', s.fallback_to_auto, 'Fall back to another free model', 'When the exact model asked for is busy or unavailable.')}
         ${SW('think', s.strip_think_tags, 'Hide &lt;think&gt; reasoning', 'Remove reasoning blocks some models leak into answers.')}
         ${SW('cache', s.cache?.enabled, 'Cache identical requests', 'Saves quota when the same request is sent twice.')}
         ${SW('logs', s.log_requests, 'Keep a request log on disk', 'Powers the Activity page across restarts.')}
         ${SW('ollama', s.ollama?.enabled !== false, 'Ollama-compatible API', 'For Zed, JetBrains, Open WebUI and other Ollama clients.')}
         ${SW('mcp', s.mcp?.enabled !== false, 'MCP server at /mcp', 'Give MCP clients free models as a tool.')}
-        <div class="numrow" style="margin-top:6px"><span class="grow">Keep a conversation on the same model for <span class="muted">(minutes)</span></span><input type="number" id="sticky" value="${s.sticky_minutes}"></div>
-        <div class="numrow"><span class="grow">Max providers tried per request</span><input type="number" id="attempts" value="${s.max_attempts}"></div>
-        <div class="numrow"><span class="grow">Give up on a silent provider after <span class="muted">(seconds)</span></span><input type="number" id="ftt" value="${s.first_token_timeout_s}"></div>
+        <div class="numrow" style="margin-top:6px"><span class="grow">${t('Keep a conversation on the same model for')} <span class="muted">${t('(minutes)')}</span></span><input type="number" id="sticky" value="${s.sticky_minutes}"></div>
+        <div class="numrow"><span class="grow">${t('Max providers tried per request')}</span><input type="number" id="attempts" value="${s.max_attempts}"></div>
+        <div class="numrow"><span class="grow">${t('Give up on a silent provider after')} <span class="muted">${t('(seconds)')}</span></span><input type="number" id="ftt" value="${s.first_token_timeout_s}"></div>
       </div></div>
-      <div class="card"><div class="ch"><div><h2>Preferred models</h2><p>One per line, as <code>provider/model</code> (see Models). Tried first; with “My order”, in exactly this order.</p></div></div>
+      <div class="card"><div class="ch"><div><h2>${t('Preferred models')}</h2><p>${t('One per line, as <code>provider/model</code> (see Models). Tried first; with “My order”, in exactly this order.')}</p></div></div>
         <div class="cb"><textarea id="chain" rows="7" placeholder="groq-cloud/openai/gpt-oss-120b&#10;google-ai-studio/gemini-3-flash-preview">${esc((s.chain || []).join('\n'))}</textarea></div>
-        <div class="ch" style="border-top:1px solid var(--line)"><div><h2>Model name mapping</h2><p>What to use when a tool asks for a model the router doesn't know, e.g. Claude Code asking for “claude-sonnet”.</p></div></div>
+        <div class="ch" style="border-top:1px solid var(--line)"><div><h2>${t('Model name mapping')}</h2><p>${t('What to use when a tool asks for a model the router doesn\'t know, e.g. Claude Code asking for “claude-sonnet”.')}</p></div></div>
         <div class="cb"><textarea id="aliases" rows="7">${esc(JSON.stringify(s.aliases, null, 2))}</textarea></div>
       </div>
     </div>
-    <div class="savebar"><button class="btn p" id="save">${I('check')}Save settings</button><span class="muted xs" id="savehint"></span></div>
-    <div class="card"><div class="ch"><div><h2>Maintenance</h2><p>Listening on <code>${esc(s.host)}:${esc(s.port)}</code>. To share on your network: <code>free-llm start --host 0.0.0.0</code> (the dashboard then asks for the router key).</p></div></div>
-      <div class="cb row"><button class="btn" id="refresh">${I('refresh')}Update model catalog now</button><button class="btn d" id="rotate">${I('key')}Generate a new router key</button></div></div>`;
+    <div class="savebar"><button class="btn p" id="save">${I('check')}${t('Save settings')}</button><span class="muted xs" id="savehint"></span></div>
+    <div class="card"><div class="ch"><div><h2>${t('Maintenance')}</h2><p>${t('Listening on {addr}. To share on your network: {cmd} (the dashboard then asks for the router key).', { addr: `<code>${esc(s.host)}:${esc(s.port)}</code>`, cmd: '<code>free-llm start --host 0.0.0.0</code>' })}</p></div></div>
+      <div class="cb row"><button class="btn" id="refresh">${I('refresh')}${t('Update model catalog now')}</button><button class="btn d" id="rotate">${I('key')}${t('Generate a new router key')}</button></div></div>`;
   $('#save').onclick = async () => {
     let aliases;
-    try { aliases = JSON.parse($('#aliases').value); } catch { return toast('Model name mapping is not valid JSON'); }
+    try { aliases = JSON.parse($('#aliases').value); } catch { return toast(t('Model name mapping is not valid JSON')); }
     const body = {
       strategy: document.querySelector('input[name=strategy]:checked')?.value, fallback_to_auto: $('#fallback').checked, strip_think_tags: $('#think').checked,
       log_requests: $('#logs').checked, cache: { enabled: $('#cache').checked }, ollama: { enabled: $('#ollama').checked }, mcp: { enabled: $('#mcp').checked },
@@ -648,14 +677,14 @@ pages.settings = async () => {
       chain: $('#chain').value.split('\n').map((x) => x.trim()).filter(Boolean), aliases,
     };
     await api('/admin/api/settings', { method: 'POST', body });
-    toast('Settings saved'); $('#savehint').textContent = 'Saved ' + new Date().toLocaleTimeString();
+    toast(t('Settings saved')); $('#savehint').textContent = t('Saved {time}', { time: new Date().toLocaleTimeString(LANG) });
   };
-  $('#refresh').onclick = async () => { const r = await api('/admin/api/catalog/refresh', { method: 'POST', body: {} }); toast(`Catalog: ${r.catalog.providers} providers, ${r.catalog.models} models`); };
+  $('#refresh').onclick = async () => { const r = await api('/admin/api/catalog/refresh', { method: 'POST', body: {} }); toast(t('Catalog: {p} providers, {m} models', { p: fmt(r.catalog.providers), m: fmt(r.catalog.models) })); };
   $('#rotate').onclick = async () => {
-    if (!confirm('Generate a new key? Every tool using the old one must be updated (free-llm setup … again).')) return;
+    if (!confirm(t('Generate a new key? Every tool using the old one must be updated (free-llm setup … again).'))) return;
     const r = await api('/admin/api/api-key/rotate', { method: 'POST', body: {} });
     KEY = r.api_key; try { localStorage.setItem('fllm_key', KEY); } catch {}
-    toast('New key created');
+    toast(t('New key created'));
   };
 };
 
@@ -665,10 +694,18 @@ async function route() {
   clearInterval(timer);
   if (!KEY) return login();
   if (!STATUS) api('/admin/api/status').then((s) => { STATUS = s; navInfo(s); }).catch(() => {});
-  try { await (pages[p] || pages.home)(); } catch (e) { if (e.message !== 'unauthorized') $('#main').innerHTML = `<div class="card cb"><h2>Something went wrong</h2><p class="muted">${esc(e.message)}</p><button class="btn mt" onclick="route()">${I('refresh')}Try again</button></div>`; }
+  try { await (pages[p] || pages.home)(); } catch (e) { if (e.message !== 'unauthorized') $('#main').innerHTML = `<div class="card cb"><h2>${t('Something went wrong')}</h2><p class="muted">${esc(e.message)}</p><button class="btn mt" onclick="route()">${I('refresh')}${t('Try again')}</button></div>`; }
 }
 addEventListener('hashchange', route);
-route();
+(async () => {
+  const sel = $('#lang');
+  sel.innerHTML = Object.entries(LANGS).map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
+  sel.classList.toggle('hide', Object.keys(LANGS).length < 2);
+  await setLang(pickLang());
+  sel.value = LANG;
+  sel.onchange = async () => { await setLang(sel.value, true); route(); };
+  route();
+})();
 </script>
 </body>
 </html>

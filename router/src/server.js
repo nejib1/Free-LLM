@@ -19,6 +19,19 @@ import { readJson, sendJson, HttpError, VERSION, uid } from './util.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DASHBOARD = path.join(HERE, '..', 'public', 'dashboard.html');
+const I18N_DIR = path.join(HERE, '..', 'public', 'i18n');
+/** Dashboard languages: router/public/i18n/<code>.json, each with a "_name" (native name). */
+function dashboardLangs() {
+  const langs = { en: 'English' };
+  try {
+    for (const f of fs.readdirSync(I18N_DIR).sort()) {
+      const m = f.match(/^([a-z]{2}(?:-[A-Z]{2})?)\.json$/);
+      if (!m) continue;
+      try { langs[m[1]] = JSON.parse(fs.readFileSync(path.join(I18N_DIR, f), 'utf8'))._name || m[1]; } catch { /* skip a broken file */ }
+    }
+  } catch { /* no translations shipped */ }
+  return langs;
+}
 const STARTED = Date.now();
 
 function safeEqual(a, b) {
@@ -271,12 +284,20 @@ export async function startServer({ port, host, quiet } = {}) {
       if (p === '/' || p === '/dashboard') {
         let html = fs.readFileSync(DASHBOARD, 'utf8');
         const trusted = isLoopback(req) && isLocalHost(req) && !foreignOrigin(req) && req.headers['sec-fetch-site'] !== 'cross-site';
-        html = html.replace('__BOOT__', JSON.stringify({ key: trusted ? cfg.api_key : null, version: VERSION }).replace(/</g, '\\u003c'));
+        html = html.replace('__BOOT__', JSON.stringify({ key: trusted ? cfg.api_key : null, version: VERSION, langs: dashboardLangs() }).replace(/</g, '\\u003c'));
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer' });
         res.end(html);
         return;
       }
       if (p === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+      const lang = p.match(/^\/i18n\/([a-z]{2}(?:-[A-Z]{2})?)\.json$/);
+      if (lang && req.method === 'GET') {
+        let body;
+        try { body = fs.readFileSync(path.join(I18N_DIR, lang[1] + '.json'), 'utf8'); } catch { return sendJson(res, 404, { error: 'no such language' }); }
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' });
+        res.end(body);
+        return;
+      }
       // Ollama clients probe "/" and "/api/version" without auth.
       if (cfg.ollama?.enabled !== false && (p === '/api/version' || (p === '/api/tags' && req.method === 'GET' && isLoopback(req)))) {
         return await handleOllama(cfg, p, req.method, {}, res, ctx);

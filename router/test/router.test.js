@@ -451,5 +451,17 @@ test('cli: doctor and status show the ssh tunnel hint over SSH on localhost only
 
   const html = await fetch(base + '/').then((x) => x.text());
   assert.ok(html.includes('Using it from another computer?'));
+});
+
+test('dashboard translations are listed in the page and served from /i18n/', async () => {
+  const html = await fetch(base + '/').then((x) => x.text());
+  const boot = JSON.parse(html.match(/window\.BOOT = (\{.*?\});/)[1]);
+  assert.equal(boot.langs.en, 'English');
+  assert.equal(boot.langs.fr, 'Français');
+  const fr = await fetch(base + '/i18n/fr.json');
+  assert.equal(fr.status, 200);
+  assert.equal((await fr.json())['Overview'], "Vue d'ensemble");
+  assert.equal((await fetch(base + '/i18n/..%2Fdashboard.json')).status === 200, false);
+  assert.equal((await fetch(base + '/i18n/xx.json')).status, 404);
   assert.ok(html.includes('free-llm start --host 0.0.0.0'));
 });
