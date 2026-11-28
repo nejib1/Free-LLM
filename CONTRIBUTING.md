@@ -56,7 +56,7 @@ The router lives in [`router/`](router/): plain Node.js (18+), no dependencies, 
 ```bash
 git clone https://github.com/nejib1/Free-LLM.git && cd Free-LLM
 node router/bin/free-llm.js start        # run it from source
-npm test                                 # node --test router/test/router.test.js
+npm test                                 # node --test router/test/*.test.js
 ```
 
 - The tests use a local mock provider (`router/test/mock-provider.js`), so they need no API key and no network. Please run them before opening a pull request.

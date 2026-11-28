@@ -216,6 +216,7 @@ free-llm chat "question"     ask from the terminal
 free-llm models | providers  what you can use, where to get more
 free-llm status --json       same as JSON, for scripts (also: models, providers)
 free-llm update              refresh the catalog now
+free-llm completion bash     tab completion (also zsh, fish): source <(free-llm completion bash)
 ```
 
 ---
@@ -255,7 +256,7 @@ router/
   src/catalog.js          live catalog + quality priors
   src/setup.js            agent configuration
   public/dashboard.html   the dashboard (no build step)
-  test/                   node --test router/test/router.test.js
+  test/                   npm test (router, filters and completion tests)
 ```
 
 Environment: `FREE_LLM_HOME`, `FREE_LLM_PORT`, `FREE_LLM_HOST`, `FREE_LLM_API_KEY`, `FREE_LLM_MASTER_KEY`. Keys can also come from `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`… or `FREE_LLM_KEY_<PROVIDER_SLUG>`.

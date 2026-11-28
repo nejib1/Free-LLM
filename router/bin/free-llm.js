@@ -21,6 +21,7 @@ const { runChat, allTargets, listModels, PROFILES } = await import('../src/route
 const { testKey } = await import('../src/upstream.js');
 const { AGENTS, snippets, urls, sshTunnelHint } = await import('../src/setup.js');
 const { VERSION, sleep, fmtMs } = await import('../src/util.js');
+const { completionScript, providerSlugs, SHELLS } = await import('../src/completion.js');
 
 // ---------- tiny terminal helpers ----------
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
@@ -140,6 +141,7 @@ ${bold('Maintenance')}
   free-llm update               refresh the model catalog now (it also refreshes on its own)
   free-llm service install      start automatically at login (systemd / launchd)
   free-llm config               where files live, current settings
+  free-llm completion <shell>   tab completion: bash | zsh | fish (e.g. source <(free-llm completion bash))
 
 Model names you can send: ${Object.keys(PROFILES).join(', ')}, any model id (e.g. deepseek-v4-flash) or provider/model.
 Docs: https://free-llm.com/router · Catalog: https://free-llm.com
@@ -606,6 +608,16 @@ try {
     case 'service': await cmdService(); break;
     case 'config': await cmdConfig(); break;
     case 'version': out(VERSION); break;
+    case 'completion': {
+      const sh = pos.shift() || path.basename(process.env.SHELL || '');
+      const script = completionScript(sh);
+      if (!script) { out(red(`Usage: free-llm completion <${Object.keys(SHELLS).join('|')}>`)); process.exit(1); }
+      process.stdout.write(script);
+      break;
+    }
+    case '__complete': // used by the completion scripts, offline and silent
+      if (pos[0] === 'providers') out(providerSlugs(PATHS.catalog).join('\n'));
+      break;
     default:
       out(red(`Unknown command "${cmd}".`));
       help();
