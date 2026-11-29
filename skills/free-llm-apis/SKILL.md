@@ -1,6 +1,6 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 76 providers and 417+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 77 providers and 421+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
@@ -54,7 +54,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Nous Portal](https://free-llm.com/provider/nous-portal) | `https://inference-api.nousresearch.com/v1` | credit card | Standard rate limits (figures not published) · Free models only (no monthly credit) | `stepfun/step-3.7-flash:free` (262K), `upstage/solar-mini4:free` (524K), `qwen/qwen4-max:free` (1M), `meituan/longcat-2.5:free` (1.05M) |
 | [Hetzner Inference API](https://free-llm.com/provider/hetzner-inference) | `https://inference.hetzner.com/api/v1` | credit card | 10 requests, 4M input / 100K output tokens per 60s (per API key) · No daily cap published (free while the API… | `Qwen3.8-27B` (262K), `Qwen/Qwen3.6-35B-A3B-FP8` (262K) |
 
-## Renewable free credits (reset monthly or daily) (20)
+## Renewable free credits (reset monthly or daily) (21)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -78,6 +78,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Moark (Gitee AI)](https://free-llm.com/provider/moark) | `https://api.moark.com/v1` | phone number | Not published | `deepseek-v4-flash-0731`, `GLM-5.3-Flash`, `qwen3.8-27b` |
 | [Sail Research](https://free-llm.com/provider/sail-research) | `https://api.sailresearch.com/v1` | credit card | $5 free credits every month (payment method attached) / Mon… · Not published for Free plan (most relaxed on flex window) | `moonshotai/Kimi-K3`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017` |
 | [IBM watsonx.ai (Lite plan)](https://free-llm.com/provider/ibm-watsonx) | `https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2025-02-11` (not OpenAI-compatible) | credit card | About 2 requests/second (Lite) | `ibm/granite-4-h-small` (131K), `meta-llama/llama-3-3-70b-instruct` (131K), `meta-llama/llama-4-maverick-17b-128e-instruct-fp8` (131K), `openai/gpt-oss-120b` (131K) |
+| [AxForge](https://free-llm.com/provider/axforge) | `https://api.axforge.ai/v1` | credit card | 120 calls/minute per key for each kind of call; 1 concurren… | `qwen3.8-27b` (262K), `qwen3.8-flash-next` (500K), `glm-5.3-flash` (500K), `mimo-v2.6-flash` (262K) |
 
 ## One-time trial credits (21)
 

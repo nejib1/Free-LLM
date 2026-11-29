@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-11-29T15:04:54+01:00",
-    "updated_at": "2026-11-29T13:29:34+01:00",
-    "provider_count": 76,
-    "model_count": 417,
+    "generated_at": "2026-11-29T15:15:22+01:00",
+    "updated_at": "2026-11-29T15:13:00+01:00",
+    "provider_count": 77,
+    "model_count": 421,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -432,6 +432,65 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "axforge",
+            "name": "AxForge",
+            "type": "API",
+            "url": "https://free-llm.com/provider/axforge",
+            "website": "https://axforge.ai/",
+            "base_url": "https://api.axforge.ai/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "credit_card",
+            "verified": true,
+            "rate_limit": "120 calls/minute per key for each kind of call; 1 concurrent call on free accounts",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.axforge.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/axforge",
+            "models": [
+                {
+                    "id": "qwen3.8-27b",
+                    "name": "Qwen3.8 27B",
+                    "context": "262K",
+                    "key": "qwen3.8-27b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "qwen3.8-flash-next",
+                    "name": "Qwen3.8 Flash Next",
+                    "context": "500K",
+                    "key": "qwen3.8-flash-next",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 500000
+                },
+                {
+                    "id": "glm-5.3-flash",
+                    "name": "GLM-5.3-Flash",
+                    "context": "500K",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 500000
+                },
+                {
+                    "id": "mimo-v2.6-flash",
+                    "name": "MiMo-V2.6-Flash",
+                    "context": "262K",
+                    "key": "mimo-v2.6-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
                 }
             ]
         },
