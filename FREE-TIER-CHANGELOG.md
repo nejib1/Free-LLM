@@ -10,6 +10,7 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ### November 29, 2026
 
+- 🆕 **[AxForge](https://free-llm.com/provider/axforge)** — new free provider
 - ➖ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — no longer free: GLM 5.3, GLM 5.2
 
 ### November 28, 2026
