@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-11-29T15:15:22+01:00",
-    "updated_at": "2026-11-29T15:13:00+01:00",
-    "provider_count": 77,
-    "model_count": 421,
+    "generated_at": "2026-11-29T18:41:45+01:00",
+    "updated_at": "2026-11-29T15:49:36+01:00",
+    "provider_count": 84,
+    "model_count": 456,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -491,6 +491,169 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
+                }
+            ]
+        },
+        {
+            "slug": "baichuan",
+            "name": "Baichuan AI",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/baichuan",
+            "website": "https://platform.baichuan-ai.com/",
+            "base_url": "https://api.baichuan-ai.com/v1",
+            "free_tier": "trial_credits",
+            "category": null,
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "See provider",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.baichuan-ai.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/baichuan",
+            "models": [
+                {
+                    "id": "Baichuan-M3-Plus",
+                    "name": "Baichuan-M3-Plus",
+                    "context": "32K",
+                    "key": "baichuan-m3-plus",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 32000
+                },
+                {
+                    "id": "Baichuan-M3",
+                    "name": "Baichuan-M3",
+                    "context": "32K",
+                    "key": "baichuan-m3",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 32000
+                },
+                {
+                    "id": "Baichuan4-Turbo",
+                    "name": "Baichuan4-Turbo",
+                    "context": "32K",
+                    "key": "baichuan4-turbo",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 32000
+                },
+                {
+                    "id": "Baichuan4-Air",
+                    "name": "Baichuan4-Air",
+                    "context": "32K",
+                    "key": "baichuan4-air",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 32000
+                },
+                {
+                    "id": "Baichuan4",
+                    "name": "Baichuan4",
+                    "context": "32K",
+                    "key": "baichuan4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 32000
+                },
+                {
+                    "id": "Baichuan3-Turbo-128k",
+                    "name": "Baichuan3-Turbo-128k",
+                    "context": "128K",
+                    "key": "baichuan3-turbo-128k",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                }
+            ]
+        },
+        {
+            "slug": "baseten",
+            "name": "Baseten",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/baseten",
+            "website": "https://www.baseten.co/",
+            "base_url": "https://inference.baseten.co/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "15 RPM (Basic unverified); 120 RPM (Basic verified); may vary by model",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://inference.baseten.co/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/baseten",
+            "models": [
+                {
+                    "id": "zai-org/GLM-5.3",
+                    "name": "GLM 5.3",
+                    "context": "1048k",
+                    "key": "glm-5.3",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1048000
+                },
+                {
+                    "id": "zai-org/GLM-5.3-Flash",
+                    "name": "GLM 5.3 Flash",
+                    "context": "1048k",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1048000
+                },
+                {
+                    "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "1048k",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1048000
+                },
+                {
+                    "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+                    "name": "DeepSeek V4 Pro 0813",
+                    "context": "1048k",
+                    "key": "deepseek-v4-pro-0813",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1048000
+                },
+                {
+                    "id": "moonshotai/Kimi-K3",
+                    "name": "Kimi K3",
+                    "context": "1048k",
+                    "key": "kimi-k3",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1048000
+                },
+                {
+                    "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+                    "name": "Nemotron 3 Ultra",
+                    "context": "202k",
+                    "key": "nemotron-3-ultra",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 202000
+                },
+                {
+                    "id": "openai/gpt-oss-120b",
+                    "name": "GPT OSS 120B",
+                    "context": "128k",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
                 }
             ]
         },
@@ -1601,6 +1764,83 @@
                     "kind": "moderation",
                     "vision": false,
                     "context_tokens": 131000
+                }
+            ]
+        },
+        {
+            "slug": "hanzo",
+            "name": "Hanzo AI",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/hanzo",
+            "website": "https://hanzo.ai/",
+            "base_url": "https://api.hanzo.ai/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "See provider",
+            "daily_limit": "50 requests/day (provider's published figure)",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.hanzo.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/hanzo",
+            "models": [
+                {
+                    "id": "hanzo/zen",
+                    "name": "Hanzo Zen",
+                    "context": "1M",
+                    "key": "hanzo-zen",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "zen-coder",
+                    "name": "Zen Coder",
+                    "context": "1M",
+                    "key": "zen-coder",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "zen-vl",
+                    "name": "Zen VL",
+                    "context": "1M",
+                    "key": "zen-vl",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "moonshotai/kimi-k3.1-pro",
+                    "name": "Kimi K3.1 Pro",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "nvidia/nemotron-3-ultra-550b-a55b",
+                    "name": "Nemotron 3 Ultra",
+                    "context": "262K",
+                    "key": "nemotron-3-ultra",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "name": "Nemotron 3.5 Lightning 30B",
+                    "context": "1M",
+                    "key": "nemotron-3.5-lightning-30b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -2893,6 +3133,74 @@
             ]
         },
         {
+            "slug": "modal",
+            "name": "Modal",
+            "type": "API",
+            "url": "https://free-llm.com/provider/modal",
+            "website": "https://modal.com/",
+            "base_url": null,
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "credit_card",
+            "verified": true,
+            "rate_limit": "No per-token quota; Starter allows up to 10 concurrent GPUs",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": false,
+            "openai_base_url": null,
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/modal",
+            "models": [
+                {
+                    "id": "openai/gpt-oss-120b",
+                    "name": "GPT-OSS 120B",
+                    "context": "See provider",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "Qwen/Qwen3.6-27B",
+                    "name": "Qwen3.6 27B",
+                    "context": "256K",
+                    "key": "qwen3.6-27b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "google/gemma-4-26B-A4B-it",
+                    "name": "Gemma 4 26B A4B IT",
+                    "context": "256K",
+                    "key": "gemma-4-26b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "Qwen/Qwen3.5-9B",
+                    "name": "Qwen3.5 9B",
+                    "context": "256K",
+                    "key": "qwen3.5-9b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "Qwen/Qwen3.5-4B",
+                    "name": "Qwen3.5 4B",
+                    "context": "See provider",
+                    "key": "qwen3.5-4b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
             "slug": "modelscope",
             "name": "ModelScope",
             "type": "API",
@@ -3101,6 +3409,56 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "nlp-cloud",
+            "name": "NLP Cloud",
+            "type": "API",
+            "url": "https://free-llm.com/provider/nlp-cloud",
+            "website": "https://nlpcloud.com/",
+            "base_url": "https://api.nlpcloud.io/v1",
+            "free_tier": "truly_free",
+            "category": "permanent",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Variable, very limited throughput; 2 parallel requests",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.nlpcloud.io/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/nlp-cloud",
+            "models": [
+                {
+                    "id": "gpt-oss-120b",
+                    "name": "GPT-OSS 120B",
+                    "context": "128K input / 4K output",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "finetuned-llama-3-70b",
+                    "name": "Fine-tuned LLaMA 3.3 70B",
+                    "context": "128K input / 4K output",
+                    "key": "fine-tuned-llama-3.3-70b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "chatdolphin",
+                    "name": "ChatDolphin",
+                    "context": "8K input / 2K output",
+                    "key": "chatdolphin",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 8000
                 }
             ]
         },
@@ -3770,6 +4128,74 @@
                     "kind": "ocr",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "orcarouter",
+            "name": "OrcaRouter",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/orcarouter",
+            "website": "https://www.orcarouter.ai/",
+            "base_url": "https://api.orcarouter.ai/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "10 RPM without top-up (Hy4 preview: 50 RPM)",
+            "daily_limit": "50 requests/day without top-up (Hy4 preview: 250/day), reset at 00:00 UTC",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.orcarouter.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/orcarouter",
+            "models": [
+                {
+                    "id": "deepseek/deepseek-v4.1-flash-free",
+                    "name": "DeepSeek V4.1 Flash (Free)",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek/deepseek-v4-flash-free",
+                    "name": "DeepSeek V4 Flash (Free)",
+                    "context": "1M",
+                    "key": "deepseek-v4-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "z-ai/glm-5.3-flash-free",
+                    "name": "GLM 5.3 Flash (Free)",
+                    "context": "1M",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "tencent/hy4-preview-free",
+                    "name": "Tencent Hy4 preview (Free)",
+                    "context": "1M",
+                    "key": "tencent-hy4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "tencent/hy3-free",
+                    "name": "Tencent Hy3 (Free)",
+                    "context": "256K",
+                    "key": "tencent-hy3",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
                 }
             ]
         },
@@ -5326,6 +5752,56 @@
                     "kind": "ocr",
                     "vision": false,
                     "context_tokens": 8000
+                }
+            ]
+        },
+        {
+            "slug": "volcengine-ark",
+            "name": "Volcengine Ark (ByteDance Doubao)",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/volcengine-ark",
+            "website": "https://www.volcengine.com/product/ark",
+            "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "phone_verification",
+            "verified": true,
+            "rate_limit": "Up to 500 RPM and 1M TPM for the listed models (not guaranteed)",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://ark.cn-beijing.volces.com/api/v3",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/volcengine-ark",
+            "models": [
+                {
+                    "id": "doubao-seed-2-1-pro-260915",
+                    "name": "Doubao Seed 2.1 Pro",
+                    "context": "1024K",
+                    "key": "doubao-seed-2.1-pro",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1024000
+                },
+                {
+                    "id": "doubao-seed-2-1-turbo-260628",
+                    "name": "Doubao Seed 2.1 Turbo",
+                    "context": "256K",
+                    "key": "doubao-seed-2.1-turbo",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "doubao-seed-evolving",
+                    "name": "Doubao Seed Evolving",
+                    "context": "1024K",
+                    "key": "doubao-seed-evolving",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1024000
                 }
             ]
         },
