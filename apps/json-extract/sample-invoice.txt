@@ -1,0 +1,7 @@
+Northwind Supplies Ltd — INVOICE No. NW-20931
+Issued 3 November 2026
+
+2 x USB-C dock @ 89.00
+5 x HDMI cable 2m @ 7.50
+Subtotal 215.50   VAT 20% 43.10
+TOTAL DUE: EUR 258.60

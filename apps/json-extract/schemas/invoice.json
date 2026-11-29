@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "vendor": {"type": ["string", "null"]},
+    "invoice_number": {"type": ["string", "null"]},
+    "date": {"type": ["string", "null"], "description": "YYYY-MM-DD"},
+    "currency": {"type": ["string", "null"], "description": "ISO code, e.g. EUR"},
+    "total": {"type": ["number", "null"]},
+    "tax": {"type": ["number", "null"]},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {"type": "string"},
+          "quantity": {"type": ["number", "null"]},
+          "unit_price": {"type": ["number", "null"]}
+        },
+        "required": ["description"]
+      }
+    }
+  },
+  "required": ["vendor", "invoice_number", "date", "currency", "total", "items"]
+}
