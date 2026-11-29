@@ -8,6 +8,27 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## November 2026
 
+### November 28, 2026
+
+- ⛔ **[Arli AI](https://free-llm.com/provider/arli-ai)** — free tier ended  
+  <sub>The pricing page now starts at $15/month with no free plan.</sub>
+- ➖ **[SimpleLLM](https://free-llm.com/provider/simplellm)** — no longer free: Kode 14B (tier free, $0), Mistral 7B (tier free, $0)  
+  <sub>Not available for free at SimpleLLM any more.</sub>
+- ➖ **[FreeInference](https://free-llm.com/provider/freeinference)** — no longer free: MiniMax M3, GLM-5.3 Flash  
+  <sub>Not offered for free by FreeInference any more.</sub>
+- ➖ **[Inferbase](https://free-llm.com/provider/inferbase)** — no longer free: GLM-4.7 Flash, Kimi K2.7 Code  
+  <sub>Not in Inferbase's public model catalog any more.</sub>
+- ➖ **[Kiosapi.id](https://free-llm.com/provider/kiosapi)** — no longer free: Llama 3.1 8B, Qwen3 30B  
+  <sub>Not in Kiosapi.id's public model catalog any more.</sub>
+- ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: Ling 3.2 Flash  
+  <sub>Not available for free at Kilo AI Gateway any more.</sub>
+- ➖ **[Zro (MoonMath)](https://free-llm.com/provider/zro)** — no longer free: GLM-5.3 Flash  
+  <sub>Not offered for free by Zro (MoonMath) any more.</sub>
+- ➖ **[Routeway](https://free-llm.com/provider/routeway)** — no longer free: Muse Glimmer 30B  
+  <sub>Not offered for free by Routeway any more.</sub>
+- ➖ **[LLMTR](https://free-llm.com/provider/llmtr)** — no longer free: MiMo V2.6 Pro  
+  <sub>No longer listed in LLMTR's public model catalog.</sub>
+
 ### November 26, 2026
 
 - ⛔ **[Inferaft](https://free-llm.com/provider/inferaft)** — free tier ended  
@@ -26,8 +47,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
   <sub>No longer in Kilo Gateway's model list.</sub>
 - ➖ **[Google AI Studio](https://free-llm.com/provider/google-ai-studio)** — no longer free: Gemini 2.5 Flash-Lite, Gemini 2.5 Flash  
   <sub>Google answers "no longer available to new users" (404) and points to Gemini 3.5 Flash-Lite.</sub>
-- ➖ **[Api.Airforce](https://free-llm.com/provider/api-airforce)** — no longer free: GLM-4.7 Flash  
-  <sub>Api.Airforce's public model list now marks it as a paid-tier model.</sub>
 - ➖ **[Routeway](https://free-llm.com/provider/routeway)** — no longer free: DeepSeek V4.1 Flash (free)  
   <sub>No longer in Routeway's public model list.</sub>
 
@@ -36,17 +55,12 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - ⛔ **[LLM7.io](https://free-llm.com/provider/llm7-io)** — free tier ended
 - ⛔ **[Mistral (La Plateforme)](https://free-llm.com/provider/mistral-ai)** — free tier ended
 - ⛔ **[Ollama Cloud](https://free-llm.com/provider/ollama-cloud)** — free tier ended
-- 🆕 **[HiAPI](https://free-llm.com/provider/hiapi)** — new free provider
 - 🆕 **[AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china)** — new free provider
 - 🆕 **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)** — new free provider
-- 🆕 **[Synap](https://free-llm.com/provider/synap)** — new free provider
 - 🆕 **[CheapLLM](https://free-llm.com/provider/cheapllm)** — new free provider
 - 🆕 **[Inferaft](https://free-llm.com/provider/inferaft)** — new free provider
-- 🆕 **[Merkium](https://free-llm.com/provider/merkium)** — new free provider
-- 🆕 **[FreeModel](https://free-llm.com/provider/freemodel)** — new free provider
 - ➖ **[Novita AI](https://free-llm.com/provider/novita-ai)** — no longer free: DeepSeek V4.1 Flash
 - ➖ **[Google AI Studio](https://free-llm.com/provider/google-ai-studio)** — no longer free: Gemini 2.5 Pro
-- ➕ **[NovAI](https://free-llm.com/provider/novai)** — free models added: CogVideoX Flash, CogView-3 Flash
 - ➕ **[IteraCompute](https://free-llm.com/provider/iteracompute)** — free models added: Auto
 
 ### November 18, 2026
@@ -67,8 +81,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
   <sub>No longer in the free catalog (checked against Nous Portal's own model catalog).</sub>
 - ➖ **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)** — no longer free: OpenAI GPT-class (via Pollinations)  
   <sub>Alias removed from the catalog (checked against Pollinations.ai's own model catalog).</sub>
-- ➖ **[Api.Airforce](https://free-llm.com/provider/api-airforce)** — no longer free: Essential AI RNJ 1  
-  <sub>No longer in the catalog (checked against Api.Airforce's own model catalog).</sub>
 - ➖ **[BazaarLink](https://free-llm.com/provider/bazaarlink)** — no longer free: Reflection Beam (free)  
   <sub>No longer listed (checked against BazaarLink's own model catalog).</sub>
 - ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: Crouton Alpha (stealth, free)  
@@ -98,7 +110,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - 🆕 **[Jina AI (Embeddings / Reader API)](https://free-llm.com/provider/jina-ai)** — new free provider
 - 🆕 **[Google Vertex AI express mode (Gemini Enterprise Agent Platform)](https://free-llm.com/provider/vertex-ai-express)** — new free provider
 - 🆕 **[Sail Research](https://free-llm.com/provider/sail-research)** — new free provider
-- 🆕 **[Experiential Labs](https://free-llm.com/provider/experiential-labs)** — new free provider
 - 🆕 **[SimpleLLM](https://free-llm.com/provider/simplellm)** — new free provider
 - 🆕 **[MegaNova AI](https://free-llm.com/provider/meganova)** — new free provider
 - 🆕 **[Moark (Gitee AI)](https://free-llm.com/provider/moark)** — new free provider
@@ -117,15 +128,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - 🆕 **[LLM.kiwi](https://free-llm.com/provider/llm-kiwi)** — new free provider
 - 🆕 **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — new free provider
 - 🆕 **[SEA-LION API](https://free-llm.com/provider/sea-lion)** — new free provider
-- 🆕 **[Vectoree](https://free-llm.com/provider/vectoree)** — new free provider
-- 🆕 **[NovAI](https://free-llm.com/provider/novai)** — new free provider
-- 🆕 **[GonkaRouter](https://free-llm.com/provider/gonkarouter)** — new free provider
 - 🆕 **[Regolo.ai](https://free-llm.com/provider/regolo-ai)** — new free provider
 - 🆕 **[Gonka Broker](https://free-llm.com/provider/gonka-broker)** — new free provider
 - 🆕 **[OpenTyphoon (Typhoon API)](https://free-llm.com/provider/opentyphoon)** — new free provider
 - 🆕 **[Inferbase](https://free-llm.com/provider/inferbase)** — new free provider
 - 🆕 **[Zro (MoonMath)](https://free-llm.com/provider/zro)** — new free provider
-- 🆕 **[AnyAPI](https://free-llm.com/provider/anyapi)** — new free provider
 - 🆕 **[FreeInference](https://free-llm.com/provider/freeinference)** — new free provider
 - 🆕 **[Hyperbolic](https://free-llm.com/provider/hyperbolic)** — new free provider
 - ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: Nemotron 3 Super 120B A12B, MiniMax M3.1 Flash, XingChen Xing4.0 29B A4B, LFM2.5 2.6B, Poolside Laguna XS 2.1, Poolside Laguna S 2.1  
@@ -150,7 +157,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - ➕ **[Ollama](https://free-llm.com/provider/ollama)** — free models added: Gemma 4 (E4B / 12B / 26B / 31B), GPT-OSS 20B, GPT-OSS 120B, Nemotron 3.5 Super 120B, Flint 40B (coding MoE), Nemotron 3.5 Bolt E4B (vision), LFM3 1.7B, MiMo V2.6 9B
 - ➕ **[Scaleway Generative APIs](https://free-llm.com/provider/scaleway)** — free models added: Whisper Large v3, Voxtral Small 24B, Holo2 30B A3B, Pixtral 12B, Gemma 3 27B IT, Qwen3 Coder 30B A3B, Devstral 2 123B, DeepSeek V4.1 Flash (1017)
 - ➕ **[Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)** — free models added: Llama 3.3 70B, MiniMax M3.1 Flash, GLM-4.7 Flash, Gemini 2.5 Flash, GPT-OSS 120B, Beam 1.0 (free), Nemotron 3.5 Lightning (free)
-- ➕ **[Api.Airforce](https://free-llm.com/provider/api-airforce)** — free models added: GLM-4.7 Flash, Essential AI RNJ 1, Kimi K2.7 Code, Llama Instant, GPT-OSS 20B
 - ➕ **[Hyperbolic](https://free-llm.com/provider/hyperbolic)** — free models added: Qwen3.8 27B, MiMo V2.6 Flash, GLM-5.3 Flash, DeepSeek V4.1 Flash, DeepSeek V4 Flash 0731
 - ➕ **[OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)** — free models added: BGE-M3 (embeddings), Whisper Large v3 Turbo, Qwen2.5 VL 72B Instruct, Mistral Small 3.2 24B
 - ➕ **[Jan.ai](https://free-llm.com/provider/jan-ai)** — free models added: GPT-OSS 20B (GGUF), LFM3 1.7B (GGUF), Flint 40B (GGUF)
@@ -160,7 +166,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - ➕ **[Cohere](https://free-llm.com/provider/cohere)** — free models added: Command A Translate, Command A Vision
 - ➕ **[OpenRouter](https://free-llm.com/provider/openrouter)** — free models added: Crouton Alpha (stealth, free), Recursive Flint v1.0 (free)
 - ➕ **[Nous Portal](https://free-llm.com/provider/nous-portal)** — free models added: Crouton Alpha (stealth, free)
-- ➕ **[Grokified](https://free-llm.com/provider/grokified)** — free models added: Grok 4.7
 - ➕ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — free models added: Crouton Alpha (stealth, free)
 - ➕ **[Mistral (La Plateforme)](https://free-llm.com/provider/mistral-ai)** — free models added: Mistral Large 4 (Preview)
 
@@ -280,10 +285,8 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - ⛔ **[Hyperbolic](https://free-llm.com/provider/hyperbolic)** — free tier ended  
   <sub>Hyperbolic retired its serverless inference API and playground; requests to the old models no longer work. Only GPU rentals remain.</sub>
 - 🆕 **[Routeway](https://free-llm.com/provider/routeway)** — new free provider
-- 🆕 **[Api.Airforce](https://free-llm.com/provider/api-airforce)** — new free provider
 - 🆕 **[Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)** — new free provider
 - 🆕 **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — new free provider
-- 🆕 **[Grokified](https://free-llm.com/provider/grokified)** — new free provider
 - ➖ **[OpenRouter](https://free-llm.com/provider/openrouter)** — no longer free: NVIDIA: Nemotron 3 Ultra (free, promo), OpenAI: gpt-oss-120b (free), Meta: Llama 4 Scout (free), Meta: Llama 4 Maverick (free), DeepSeek: V4 Flash (free), Microsoft: Phi-3 Mini (free), Microsoft: Phi-3 Medium (free), Qwen 2.5 VL 72B Instruct (free) +8 more  
   <sub>No longer listed among OpenRouter free models (Oct 2026 check).</sub>
 - ➖ **[Google AI Studio](https://free-llm.com/provider/google-ai-studio)** — no longer free: Gemini 3.1 Flash, Gemini 3.0 Flash-Lite, Gemini 3.0 Flash, Gemini 3.1 Pro, Gemini 2.0 Flash Thinking, Gemini 2.0 Flash, Gemini 1.5 Pro, Gemini 1.5 Flash  

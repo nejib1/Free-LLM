@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-11-28T03:53:40+01:00",
-    "updated_at": "2026-11-26T20:39:35+01:00",
-    "provider_count": 88,
-    "model_count": 465,
+    "generated_at": "2026-11-29T04:00:05+01:00",
+    "updated_at": "2026-11-28T14:03:02+01:00",
+    "provider_count": 76,
+    "model_count": 419,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -363,7 +363,7 @@
             "name": "AMD Token Lab",
             "type": "Trial Credits",
             "url": "https://free-llm.com/provider/amd-token-lab",
-            "website": "https://notebooks.amd.com/tokenlab",
+            "website": "https://developer.amd.com/member-perks/",
             "base_url": "https://api.tokenlab.amd.com/v1",
             "free_tier": "trial_credits",
             "category": "trial_credit",
@@ -429,110 +429,6 @@
                     "name": "MiniCPM5-2B",
                     "context": "See provider",
                     "key": "minicpm5-2b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
-            "slug": "anyapi",
-            "name": "AnyAPI",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/anyapi",
-            "website": "https://anyapi.ai",
-            "base_url": "https://api.anyapi.ai/v1",
-            "free_tier": "truly_free",
-            "category": "renewable",
-            "signup_requirement": "no",
-            "verified": false,
-            "rate_limit": "Limited API calls on the Free plan (exact RPM not published)",
-            "daily_limit": "100K ANY tokens per day, free models only",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.anyapi.ai/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/anyapi",
-            "models": []
-        },
-        {
-            "slug": "api-airforce",
-            "name": "Api.Airforce",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/api-airforce",
-            "website": "https://api.airforce/",
-            "base_url": "https://api.airforce/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "1 RPM",
-            "daily_limit": "1,000 requests/day",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.airforce/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/api-airforce",
-            "models": [
-                {
-                    "id": "gpt-oss-20b",
-                    "name": "GPT-OSS 20B",
-                    "context": "128K",
-                    "key": "gpt-oss-20b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 128000
-                },
-                {
-                    "id": "kimi-k2.7-code",
-                    "name": "Kimi K2.7 Code",
-                    "context": null,
-                    "key": "kimi-k2.7-code",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "llama-instant",
-                    "name": "Llama Instant",
-                    "context": null,
-                    "key": "llama-instant",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
-            "slug": "arli-ai",
-            "name": "Arli AI",
-            "type": "API",
-            "url": "https://free-llm.com/provider/arli-ai",
-            "website": "https://www.arliai.com/pricing",
-            "base_url": "https://api.arliai.com/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "registration",
-            "verified": false,
-            "rate_limit": "1 request at a time; max 12K context tokens",
-            "daily_limit": "Limited trial uses per model (about 5 requests per 2 days, per third-party list)",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.arliai.com/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/arli-ai",
-            "models": [
-                {
-                    "id": "Qwen3.5-27B-Derestricted",
-                    "name": "Qwen3.5 27B Derestricted",
-                    "context": null,
-                    "key": "qwen3.5-27b-derestricted",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -1124,56 +1020,6 @@
             ]
         },
         {
-            "slug": "experiential-labs",
-            "name": "Experiential Labs",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/experiential-labs",
-            "website": "https://www.experientiallabs.ai/pricing",
-            "base_url": "https://api.experientiallabs.ai/v1",
-            "free_tier": "truly_free",
-            "category": "renewable",
-            "signup_requirement": "credit_card",
-            "verified": true,
-            "rate_limit": "10 RPM and 250K TPM per free core model",
-            "daily_limit": "1M input+output tokens/day shared across free core models, reset 00:00 UTC",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.experientiallabs.ai/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/experiential-labs",
-            "models": [
-                {
-                    "id": "gpt-6-luna",
-                    "name": "GPT-6 Luna",
-                    "context": "1.05M",
-                    "key": "gpt-6-luna",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
-                },
-                {
-                    "id": "deepseek-v4.1-flash-1017",
-                    "name": "DeepSeek V4.1 Flash 1017",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash-1017",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "clef-flash",
-                    "name": "Clef Flash (decision endpoint, free promo)",
-                    "context": null,
-                    "key": "clef-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
             "slug": "fireworks-ai",
             "name": "Fireworks AI",
             "type": "Trial Credits",
@@ -1268,7 +1114,7 @@
             "base_url": "https://freeinference.org/v1",
             "free_tier": "truly_free",
             "category": "permanent",
-            "signup_requirement": "no",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "Not published (\"generous quota\"; HTTP 429 when rate-limited)",
             "daily_limit": "No published daily cap",
@@ -1281,28 +1127,10 @@
             "key_help_url": "https://free-llm.com/provider/freeinference",
             "models": [
                 {
-                    "id": "glm-5.3-flash",
-                    "name": "GLM-5.3 Flash",
-                    "context": "1M",
-                    "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "deepseek-v4-flash",
                     "name": "DeepSeek V4 Flash",
                     "context": "1M",
                     "key": "deepseek-v4-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "minimax-m3",
-                    "name": "MiniMax M3",
-                    "context": "1M",
-                    "key": "minimax-m3",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
@@ -1324,56 +1152,6 @@
                     "kind": "embedding",
                     "vision": false,
                     "context_tokens": 8000
-                }
-            ]
-        },
-        {
-            "slug": "freemodel",
-            "name": "FreeModel",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/freemodel",
-            "website": "https://freemodel.online/",
-            "base_url": "https://freemodel.online/v1 (OpenAI-compatible) · https://freemodel.online/api/gateway (Anthropic-compatible)",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "30 requests/day on the free plan; effective upstream rate limits also apply",
-            "daily_limit": "30 requests/day",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://freemodel.online/v1 (OpenAI-compatible) · https://freemodel.online/api/gateway (Anthropic-compatible)",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/freemodel",
-            "models": [
-                {
-                    "id": null,
-                    "name": "fm-v1-lite (free tier alias, default model)",
-                    "context": "Varies — alias over a pool of upstream models",
-                    "key": "fm-v1-lite",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "fm-v1-standard (paid, Standard plan only)",
-                    "context": "Varies",
-                    "key": "fm-v1-standard",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "fm-v1-pro (paid, Pro plan only)",
-                    "context": "Varies",
-                    "key": "fm-v1-pro",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -1496,56 +1274,6 @@
             ]
         },
         {
-            "slug": "gonkarouter",
-            "name": "GonkaRouter",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/gonkarouter",
-            "website": "https://gonkarouter.io",
-            "base_url": "https://api.gonkarouter.io/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "Shared pool (up to ~1,000 requests/min)",
-            "daily_limit": "Credit-based",
-            "credits": "1M free tokens for new users",
-            "credits_duration": "One-time",
-            "openai_compatible": true,
-            "openai_base_url": "https://api.gonkarouter.io/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/gonkarouter",
-            "models": [
-                {
-                    "id": "zai-org/GLM-5.3-Flash",
-                    "name": "GLM-5.3 Flash",
-                    "context": "1M",
-                    "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "deepseek-ai/DeepSeek-V4-Flash",
-                    "name": "DeepSeek V4 Flash",
-                    "context": null,
-                    "key": "deepseek-v4-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "MiniMaxAI/MiniMax-M2.7",
-                    "name": "MiniMax M2.7",
-                    "context": null,
-                    "key": "minimax-m2.7",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
             "slug": "google-ai-studio",
             "name": "Google AI Studio",
             "type": "API",
@@ -1645,7 +1373,7 @@
             "name": "Google Vertex AI express mode (Gemini Enterprise Agent Platform)",
             "type": "Trial Credits",
             "url": "https://free-llm.com/provider/vertex-ai-express",
-            "website": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/express-mode/overview",
+            "website": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview",
             "base_url": "https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:generateContent",
             "free_tier": "trial_credits",
             "category": "trial_credit",
@@ -1753,65 +1481,6 @@
                     "context": "Local",
                     "key": "nomic-embed",
                     "kind": "embedding",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
-            "slug": "grokified",
-            "name": "Grokified",
-            "type": "Trial Credits",
-            "url": "https://free-llm.com/provider/grokified",
-            "website": "https://grokified.com",
-            "base_url": "https://api.grokified.com/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "No Grokified rate limit (429 only when the shared upstream pool is busy)",
-            "daily_limit": "No daily budget: one-time $5 signup credit (HTTP 402 when spent)",
-            "credits": "$5",
-            "credits_duration": "One-time",
-            "openai_compatible": true,
-            "openai_base_url": "https://api.grokified.com/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/grokified",
-            "models": [
-                {
-                    "id": "grok-4.7",
-                    "name": "Grok 4.7",
-                    "context": null,
-                    "key": "grok-4.7",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "grok-4.6",
-                    "name": "grok-4.6",
-                    "context": "Unknown",
-                    "key": "grok-4.6",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "grok-4.3",
-                    "name": "grok-4.3",
-                    "context": "Unknown",
-                    "key": "grok-4.3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "grok-build-0.1",
-                    "name": "grok-build-0.1",
-                    "context": "Unknown",
-                    "key": "grok-build-0.1",
-                    "kind": "chat",
                     "vision": false,
                     "context_tokens": null
                 }
@@ -1932,92 +1601,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
-                }
-            ]
-        },
-        {
-            "slug": "hiapi",
-            "name": "HiAPI",
-            "type": "Trial Credits",
-            "url": "https://free-llm.com/provider/hiapi",
-            "website": "https://hiapi.ai/",
-            "base_url": "https://api.hiapi.ai/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "registration",
-            "verified": true,
-            "rate_limit": "See provider",
-            "daily_limit": "None (one-time credit)",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.hiapi.ai/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/hiapi",
-            "models": [
-                {
-                    "id": null,
-                    "name": "DeepSeek V4.1 Flash",
-                    "context": "See provider",
-                    "key": "deepseek-v4.1-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "GPT-6.1 Sol",
-                    "context": "See provider",
-                    "key": "gpt-6.1-sol",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "Claude Opus 5.5",
-                    "context": "See provider",
-                    "key": "claude-opus-5.5",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "Gemini 3.8 Flash",
-                    "context": "See provider",
-                    "key": "gemini-3.8-flash",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "GLM 5.3",
-                    "context": "See provider",
-                    "key": "glm-5.3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "GPT Image 2.5 Flare",
-                    "context": "See provider",
-                    "key": "gpt-image-2.5-flare",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "Nano Banana 2",
-                    "context": "See provider",
-                    "key": "nano-banana-2",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -2230,7 +1813,7 @@
             "base_url": "https://api.inceptionlabs.ai/v1",
             "free_tier": "trial_credits",
             "category": "trial_credit",
-            "signup_requirement": "no",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "1,000 RPM, 1M input tokens/min, 100K output tokens/min (Free Tier)",
             "daily_limit": "No daily cap: one-time 100M token grant",
@@ -2327,24 +1910,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 256000
-                },
-                {
-                    "id": "moonshot-kimi-k2-7-code",
-                    "name": "Kimi K2.7 Code",
-                    "context": "256K",
-                    "key": "kimi-k2.7-code",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
-                },
-                {
-                    "id": "zai-glm-4-7-flash",
-                    "name": "GLM-4.7 Flash",
-                    "context": "200K",
-                    "key": "glm-4.7-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 200000
                 }
             ]
         },
@@ -2614,15 +2179,6 @@
                     "context_tokens": 1020000
                 },
                 {
-                    "id": "inclusionai/ling-3.2-flash:free",
-                    "name": "Ling 3.2 Flash",
-                    "context": "1.05M",
-                    "key": "ling-3.2-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
-                },
-                {
                     "id": "liquid/lfm-3-1.7b:free",
                     "name": "LFM3 1.7B",
                     "context": "262K",
@@ -2682,28 +2238,10 @@
                     "context_tokens": null
                 },
                 {
-                    "id": "qwen/qwen3-30b",
-                    "name": "Qwen3 30B",
-                    "context": null,
-                    "key": "qwen3-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
                     "id": "google/gemma-4-26b",
                     "name": "Gemma 4 26B",
                     "context": null,
                     "key": "gemma-4-26b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "meta/llama-3.1-8b",
-                    "name": "Llama 3.1 8B",
-                    "context": null,
-                    "key": "llama-3.1-8b",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -2977,15 +2515,6 @@
                     "context_tokens": 512000
                 },
                 {
-                    "id": "evren/mimo-v2.6-pro-tr",
-                    "name": "MiMo V2.6 Pro",
-                    "context": "1.05M",
-                    "key": "mimo-v2.6-pro",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
-                },
-                {
                     "id": "evren/gemma-4-31b",
                     "name": "Gemma 4 31B",
                     "context": "256K",
@@ -3136,7 +2665,7 @@
             "base_url": "https://api.meganova.ai/v1",
             "free_tier": "truly_free",
             "category": "renewable",
-            "signup_requirement": "no",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "Tier 1 (free): 20-200 RPM",
             "daily_limit": "Tier 1: 50-500 free-model requests/day (varies by model)",
@@ -3237,56 +2766,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 66000
-                }
-            ]
-        },
-        {
-            "slug": "merkium",
-            "name": "Merkium",
-            "type": "API",
-            "url": "https://free-llm.com/provider/merkium",
-            "website": "https://www.merkium.nl/",
-            "base_url": "https://chat.merkium.nl/api/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "registration",
-            "verified": true,
-            "rate_limit": "30 requests per minute per API key, enforced as one request every 2 seconds (429 with Retry-After)",
-            "daily_limit": "None published",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://chat.merkium.nl/api/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/merkium",
-            "models": [
-                {
-                    "id": null,
-                    "name": "Ganymede 1.1 (now Neptune)",
-                    "context": "1,000,000",
-                    "key": "ganymede-1.1",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "Pluto 1.2 Pro (now Ceres)",
-                    "context": "Not listed",
-                    "key": "pluto-1.2-pro",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": null,
-                    "name": "Pluto 1.2 Flash (now Ceres)",
-                    "context": "Not listed",
-                    "key": "pluto-1.2-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -3649,74 +3128,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1050000
-                }
-            ]
-        },
-        {
-            "slug": "novai",
-            "name": "NovAI",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/novai",
-            "website": "https://aiapi-pro.com",
-            "base_url": "https://aiapi-pro.com/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "5 requests/min before the first top-up",
-            "daily_limit": "Free Flash models with no daily cap published; $2 welcome credit for paid models",
-            "credits": "$2 welcome credit, no card",
-            "credits_duration": "One-time",
-            "openai_compatible": true,
-            "openai_base_url": "https://aiapi-pro.com/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/novai",
-            "models": [
-                {
-                    "id": "glm-4.7-flash",
-                    "name": "GLM-4.7 Flash",
-                    "context": "200K",
-                    "key": "glm-4.7-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 200000
-                },
-                {
-                    "id": "glm-4.6v-flash",
-                    "name": "GLM-4.6V Flash",
-                    "context": null,
-                    "key": "glm-4.6v-flash",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": null
-                },
-                {
-                    "id": "glm-4.1v-thinking-flash",
-                    "name": "GLM-4.1V Thinking Flash",
-                    "context": null,
-                    "key": "glm-4.1v-thinking-flash",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": null
-                },
-                {
-                    "id": "cogview-3-flash",
-                    "name": "CogView-3 Flash",
-                    "context": null,
-                    "key": "cogview-3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "cogvideox-flash",
-                    "name": "CogVideoX Flash",
-                    "context": null,
-                    "key": "cogvideox-flash",
-                    "kind": "video",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -4289,7 +3700,7 @@
             "base_url": "https://api.opentyphoon.ai/v1",
             "free_tier": "truly_free",
             "category": "permanent",
-            "signup_requirement": "no",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "5 requests/second, 200 RPM (text models); 20 RPM for OCR",
             "daily_limit": "No daily cap published",
@@ -4755,7 +4166,7 @@
             "base_url": "https://api.regolo.ai/v1",
             "free_tier": "trial_credits",
             "category": "trial_credit",
-            "signup_requirement": "no",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "Not published (trial)",
             "daily_limit": "1M tokens per day during the 30-day trial",
@@ -4969,15 +4380,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 42000
-                },
-                {
-                    "id": "muse-glimmer-30b:free",
-                    "name": "Muse Glimmer 30B",
-                    "context": "131K",
-                    "key": "muse-glimmer-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 131000
                 }
             ]
         },
@@ -5576,56 +4978,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 50000
-                },
-                {
-                    "id": "Mistral-7B-Instruct-v0.3",
-                    "name": "Mistral 7B (tier free, $0)",
-                    "context": "65K",
-                    "key": "mistral-7b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 65000
-                },
-                {
-                    "id": "kode-14b",
-                    "name": "Kode 14B (tier free, $0)",
-                    "context": "32K",
-                    "key": "kode-14b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 32000
-                }
-            ]
-        },
-        {
-            "slug": "synap",
-            "name": "Synap",
-            "type": "API",
-            "url": "https://free-llm.com/provider/synap",
-            "website": "https://synap402.com/",
-            "base_url": "https://synap402.com/v1",
-            "free_tier": "truly_free",
-            "category": "renewable",
-            "signup_requirement": "registration",
-            "verified": true,
-            "rate_limit": "10 requests/minute per key",
-            "daily_limit": "50 requests/day (first 7 days), then 10 requests/day",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://synap402.com/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/synap",
-            "models": [
-                {
-                    "id": null,
-                    "name": "qwen3-coder-30b",
-                    "context": "98,304 tokens",
-                    "key": "qwen3-coder-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -5635,7 +4987,7 @@
             "type": "Trial Credits",
             "url": "https://free-llm.com/provider/tencent-tokenhub",
             "website": "https://www.tencentcloud.com/act/pro/tokenhub",
-            "base_url": "https://tokenhub-intl.tencentmaas.com/v1",
+            "base_url": "https://tokenhub-intl.tencentcloudmaas.com/v1",
             "free_tier": "trial_credits",
             "category": "trial_credit",
             "signup_requirement": "credit_card",
@@ -5645,7 +4997,7 @@
             "credits": "1M free tokens per language model, once per account per model",
             "credits_duration": "90 days after claim (intl promo page; docs say 1 year); campaign ends 2026-12-31\" - DeepSeek-V4-Pro ",
             "openai_compatible": true,
-            "openai_base_url": "https://tokenhub-intl.tencentmaas.com/v1",
+            "openai_base_url": "https://tokenhub-intl.tencentcloudmaas.com/v1",
             "needs": [],
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/tencent-tokenhub",
@@ -5754,38 +5106,6 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/upstage",
             "models": []
-        },
-        {
-            "slug": "vectoree",
-            "name": "Vectoree",
-            "type": "Trial Credits",
-            "url": "https://free-llm.com/provider/vectoree",
-            "website": "https://vectoree.ai",
-            "base_url": "https://vectoree.ai/api/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "Not published",
-            "daily_limit": "Credit-based (empty wallet cannot call the gateway)",
-            "credits": "$5 welcome credit after CLI login",
-            "credits_duration": "One-time",
-            "openai_compatible": true,
-            "openai_base_url": "https://vectoree.ai/api/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/vectoree",
-            "models": [
-                {
-                    "id": "vectoree/auto",
-                    "name": "Vectoree Auto (router)",
-                    "context": null,
-                    "key": "vectoree-auto",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
         },
         {
             "slug": "vercel-ai-gateway",
@@ -6193,15 +5513,6 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/zro",
             "models": [
-                {
-                    "id": "glm-5.3-flash",
-                    "name": "GLM-5.3 Flash",
-                    "context": "1M",
-                    "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
                 {
                     "id": "deepseek-v4.1-flash",
                     "name": "DeepSeek V4.1 Flash",
