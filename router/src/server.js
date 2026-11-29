@@ -4,10 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
-import { loadConfig, saveConfig, addKey, removeKey, providerCfg, providerKeys, providerAccountId, blockedKeys, hostOf, PATHS, STRATEGIES } from './config.js';
+import { loadConfig, saveConfig, addKey, removeKey, providerCfg, providerKeys, providerAccountId, blockedKeys, hostOf, PATHS, STRATEGIES, cleanChains, CHAIN_NAME_RE, chainDef } from './config.js';
+import { parseProxy, proxyFor, redact } from './proxy.js';
+import { usageReport } from './usage.js';
 import { loadCatalog, catalog, catalogStatus, refreshCatalog, startCatalogRefresh, recommendScore } from './catalog.js';
 import * as st from './state.js';
-import { allTargets, listModels, recentRequests, runEmbeddings, PROFILES, cacheStats, cacheClear, probeGuests } from './router.js';
+import { allTargets, listModels, recentRequests, runEmbeddings, PROFILES, cacheStats, cacheClear, probeGuests, capabilities, describeChain } from './router.js';
 import { handleChat, handleCompletions } from './adapters/openai.js';
 import { handleMessages, handleCountTokens, anthropicError } from './adapters/anthropic.js';
 import { handleResponses, handleGetResponse } from './adapters/responses.js';
@@ -115,7 +117,8 @@ function modelsView(cfg) {
   for (const t of targets) {
     const id = `${t.provider.slug}/${t.model.id}`;
     if (!byModel.has(id)) {
-      byModel.set(id, { id, provider: t.provider.slug, provider_name: t.provider.name, model: t.model.id, name: t.model.name, key: t.model.key, quality: t.model.quality, coding: t.model.coding, ctx: t.model.ctx, vision: t.model.vision, reasoning: t.model.reasoning, guest: t.key.anonymous, status: null, health: null });
+      const c = capabilities(t);
+      byModel.set(id, { id, provider: t.provider.slug, provider_name: t.provider.name, model: t.model.id, name: t.model.name, key: t.model.key, quality: t.model.quality, coding: t.model.coding, ctx: c.context_length, max_output: c.max_output_tokens, tools: c.tools, vision: t.model.vision, reasoning: t.model.reasoning, guest: t.key.anonymous, status: null, health: null });
     }
     const m = byModel.get(id);
     const why = st.unavailableReason(t.provider.slug, t.model.id, t.key.id);
@@ -133,12 +136,55 @@ function modelsView(cfg) {
       if (model) byModel.set(`${slug}/${mid}`, { id: `${slug}/${mid}`, provider: slug, provider_name: prov.name, model: mid, name: model.name, key: model.key, quality: model.quality, coding: model.coding, ctx: model.ctx, vision: model.vision, reasoning: model.reasoning, status: 'disabled', disabled: true, health: null });
     }
   }
+  // Retired: no longer listed as free by the live catalog. Shown (greyed) for the
+  // providers you use, and for any model named in your chains, so you know why it stopped.
+  const used = new Set(targets.map((t) => t.provider.slug));
+  const named = new Set([...(cfg.chain || []), ...Object.values(cfg.chains || {}).flatMap((v) => chainDef(v).models)]);
+  for (const r of st.retiredList()) {
+    const id = `${r.provider}/${r.model}`;
+    if (byModel.has(id) || (!used.has(r.provider) && !named.has(id))) continue;
+    byModel.set(id, { id, provider: r.provider, provider_name: cat?.providers.get(r.provider)?.name || r.provider, model: r.model, name: r.name || r.model, key: r.model, quality: 0, coding: 0, ctx: null, vision: false, reasoning: false, status: 'retired', retired: true, retired_since: new Date(r.since).toISOString(), retired_reason: r.reason, health: null });
+  }
   return [...byModel.values()].sort((a, b) => b.quality - a.quality);
 }
 
+function providerProxies(cfg, reveal = false) {
+  const out = {};
+  for (const [slug, pc] of Object.entries(cfg.providers || {})) if (pc.proxy) out[slug] = reveal ? pc.proxy : redact(pc.proxy);
+  return out;
+}
+
 function settingsView(cfg) {
-  const { strategy, sticky_minutes, max_attempts, request_timeout_s, first_token_timeout_s, strip_think_tags, fallback_to_auto, cache, ollama, mcp, log_requests, chain, aliases, profiles, host, port, catalog: c } = cfg;
-  return { strategy, strategies: STRATEGIES, sticky_minutes, max_attempts, request_timeout_s, first_token_timeout_s, strip_think_tags, fallback_to_auto, cache, ollama, mcp, log_requests, chain, aliases, profiles: profiles || {}, host, port, catalog: c };
+  const { strategy, sticky_minutes, max_attempts, request_timeout_s, first_token_timeout_s, strip_think_tags, fallback_to_auto, cache, ollama, mcp, log_requests, chain, aliases, profiles, host, port, catalog: c, chains, chain_fallback, trim_tool_outputs } = cfg;
+  return {
+    strategy, strategies: STRATEGIES, sticky_minutes, max_attempts, request_timeout_s, first_token_timeout_s, strip_think_tags, fallback_to_auto, cache, ollama, mcp, log_requests, chain, aliases, profiles: profiles || {}, host, port, catalog: c,
+    chains: chains || {}, chain_fallback: chain_fallback !== false, trim_tool_outputs,
+    proxy: cfg.proxy ? redact(cfg.proxy) : null, proxy_env: process.env.FREE_LLM_PROXY ? redact(process.env.FREE_LLM_PROXY) : null, provider_proxies: providerProxies(cfg),
+  };
+}
+
+/** A proxy value from the dashboard: a password shown as •••• means "keep the saved one". */
+function keepSecret(next, prev) {
+  if (typeof next !== 'string' || !next.includes('••••') || !prev) return next;
+  return redact(prev) === next ? prev : next;
+}
+
+function setProxies(cfg, body) {
+  if (body.proxy !== undefined) {
+    const v = keepSecret(body.proxy ? String(body.proxy).trim() : null, cfg.proxy);
+    if (v) parseProxy(v); // throws on a bad address
+    cfg.proxy = v || null;
+  }
+  if (body.provider_proxies !== undefined) {
+    const next = body.provider_proxies || {};
+    for (const [slug, v] of Object.entries(next)) {
+      const val = keepSecret(String(v || '').trim(), cfg.providers[slug]?.proxy);
+      if (val && !/^(direct|none|off)$/i.test(val)) parseProxy(val);
+      if (val) providerCfg(cfg, slug).proxy = val;
+      else if (cfg.providers[slug]) delete cfg.providers[slug].proxy;
+    }
+    for (const [slug, pc] of Object.entries(cfg.providers)) if (pc.proxy && !(slug in next)) delete pc.proxy;
+  }
 }
 
 async function admin(cfg, req, res, p, body) {
@@ -154,6 +200,7 @@ async function admin(cfg, req, res, p, body) {
       guest_mode: targets.length > 0 && targets.every((t) => t.key.anonymous),
       targets: targets.length, healthy_targets: healthy, models: new Set(targets.map((t) => t.model.key)).size,
       today: st.stats(1).totals, strategy: cfg.strategy, profiles: PROFILES, cache: cacheStats(),
+      chains: Object.keys(cfg.chains || {}), retired: st.retiredList().length, proxy: proxyFor(cfg, null) ? redact(proxyFor(cfg, null)) : null,
     });
   }
   if (p === 'providers' && m === 'GET') {
@@ -173,7 +220,7 @@ async function admin(cfg, req, res, p, body) {
     if (id && prov.usable) {
       const value = providerKeys(cfg, slug, hostOf(prov.base)).find((k) => k.id === id)?.value;
       const model = prov.models.find((x) => x.kind === 'chat') || prov.models[0];
-      if (model) test = await testKey({ provider: prov, model, key: { id, value, anonymous: false }, accountId: providerAccountId(cfg, slug) });
+      if (model) test = await testKey({ provider: prov, model, key: { id, value, anonymous: false }, accountId: providerAccountId(cfg, slug), proxy: proxyFor(cfg, slug) });
       if (test && test.ok) st.clearKeyState(slug, id);
     }
     return sendJson(res, 200, { ok: true, id, test });
@@ -191,7 +238,7 @@ async function admin(cfg, req, res, p, body) {
     const model = prov.models.find((x) => x.kind === 'chat') || prov.models[0];
     const results = [];
     for (const k of keys) {
-      const r = await testKey({ provider: prov, model, key: { ...k, anonymous: false }, accountId: providerAccountId(cfg, prov.slug) });
+      const r = await testKey({ provider: prov, model, key: { ...k, anonymous: false }, accountId: providerAccountId(cfg, prov.slug), proxy: proxyFor(cfg, prov.slug) });
       if (r.ok) st.clearKeyState(prov.slug, k.id);
       results.push({ id: k.id, ...r });
     }
@@ -205,6 +252,29 @@ async function admin(cfg, req, res, p, body) {
     return sendJson(res, 200, { ok: true });
   }
   if (p === 'models' && m === 'GET') return sendJson(res, 200, { models: modelsView(cfg) });
+  if (p === 'chains' && m === 'GET') {
+    return sendJson(res, 200, { chains: Object.keys(cfg.chains || {}).map((n) => describeChain(cfg, n)), chain_fallback: cfg.chain_fallback !== false });
+  }
+  if (p === 'chains' && m === 'POST') {
+    const name = String(body.name || '').trim();
+    if (!CHAIN_NAME_RE.test(name)) throw new HttpError(400, 'Chain name: letters, digits, dot, dash or underscore (up to 48 characters)');
+    const models = chainDef(body.models).models;
+    if (!models.length) throw new HttpError(400, 'A chain needs at least one model (provider/model, or a model id)');
+    cfg.chains = { ...(cfg.chains || {}), [name]: typeof body.fallback === 'boolean' ? { models, fallback: body.fallback } : models };
+    saveConfig(cfg);
+    return sendJson(res, 200, { ok: true, chain: describeChain(cfg, name), clashes_with_profile: Boolean(PROFILES[`auto:${name}`]) });
+  }
+  if (p === 'chains' && m === 'DELETE') {
+    const name = String(body.name || '');
+    if (!cfg.chains?.[name]) throw new HttpError(404, `No chain named '${name}'`);
+    delete cfg.chains[name];
+    saveConfig(cfg);
+    return sendJson(res, 200, { ok: true });
+  }
+  if (p === 'usage' && m === 'GET') {
+    const days = Number(new URL(req.url, 'http://x').searchParams.get('days') || 7);
+    return sendJson(res, 200, usageReport(st.dayRecords(Math.min(31, Math.max(1, days))), catalog()?.providers || new Map()));
+  }
   if (p === 'models/toggle' && m === 'POST') {
     const pc = providerCfg(cfg, body.provider);
     pc.disabled_models = (pc.disabled_models || []).filter((x) => x !== body.model);
@@ -214,8 +284,15 @@ async function admin(cfg, req, res, p, body) {
   }
   if (p === 'settings' && m === 'GET') return sendJson(res, 200, settingsView(cfg));
   if (p === 'settings' && m === 'POST') {
-    const allowed = ['strategy', 'sticky_minutes', 'max_attempts', 'request_timeout_s', 'first_token_timeout_s', 'strip_think_tags', 'fallback_to_auto', 'log_requests', 'chain', 'aliases', 'profiles', 'host', 'port'];
+    const allowed = ['strategy', 'sticky_minutes', 'max_attempts', 'request_timeout_s', 'first_token_timeout_s', 'strip_think_tags', 'fallback_to_auto', 'log_requests', 'chain', 'aliases', 'profiles', 'host', 'port', 'chain_fallback'];
+    let chains;
+    try {
+      if (body.chains !== undefined) chains = cleanChains(body.chains);
+      setProxies(cfg, body);
+    } catch (e) { throw new HttpError(400, e.message); }
     for (const k of allowed) if (body[k] !== undefined) cfg[k] = body[k];
+    if (chains) cfg.chains = chains;
+    if (body.trim_tool_outputs) cfg.trim_tool_outputs = { ...cfg.trim_tool_outputs, ...body.trim_tool_outputs };
     if (body.cache) cfg.cache = { ...cfg.cache, ...body.cache };
     if (body.ollama) cfg.ollama = { ...cfg.ollama, ...body.ollama };
     if (body.mcp) cfg.mcp = { ...cfg.mcp, ...body.mcp };
@@ -319,7 +396,10 @@ export async function startServer({ port, host, quiet } = {}) {
         return await admin(cfg, req, res, p.slice('/admin/api/'.length), body);
       }
 
-      if (req.method === 'GET' && (p === '/v1/models' || p === '/models')) return sendJson(res, 200, listModels(cfg, { all: url.searchParams.has('all') }));
+      if (req.method === 'GET' && (p === '/v1/models' || p === '/models')) {
+        const flag = (n) => url.searchParams.has(n) && !/^(0|false|no)$/i.test(url.searchParams.get(n));
+        return sendJson(res, 200, listModels(cfg, { all: flag('all'), ready: flag('ready') }));
+      }
       if (req.method === 'GET' && p.startsWith('/v1/models/')) {
         const id = decodeURIComponent(p.slice('/v1/models/'.length));
         const m = listModels(cfg, { all: true }).data.find((x) => x.id === id);

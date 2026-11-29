@@ -19,6 +19,29 @@ export const PATHS = {
 
 export const STRATEGIES = ['balanced', 'smart', 'fast', 'spread', 'order'];
 
+/** Chain names: letters, digits, dot, dash and underscore. */
+export const CHAIN_NAME_RE = /^[a-z0-9][a-z0-9._-]{0,47}$/i;
+
+/** Normalise a chain definition (array or {models, fallback}) → { models: [...], fallback: bool|null }. */
+export function chainDef(value) {
+  if (Array.isArray(value)) return { models: value.map((x) => String(x).trim()).filter(Boolean), fallback: null };
+  if (value && typeof value === 'object') return { models: (Array.isArray(value.models) ? value.models : []).map((x) => String(x).trim()).filter(Boolean), fallback: typeof value.fallback === 'boolean' ? value.fallback : null };
+  if (typeof value === 'string') return { models: value.split(/[\s,]+/).filter(Boolean), fallback: null };
+  return { models: [], fallback: null };
+}
+
+/** Validate and clean a whole `chains` object; throws a readable Error on a bad name. */
+export function cleanChains(chains) {
+  const out = {};
+  for (const [name, v] of Object.entries(chains || {})) {
+    if (!CHAIN_NAME_RE.test(name)) throw new Error(`Invalid chain name "${name}": use letters, digits, dot, dash or underscore`);
+    const d = chainDef(v);
+    if (!d.models.length) continue;
+    out[name] = d.fallback === null ? d.models : { models: d.models, fallback: d.fallback };
+  }
+  return out;
+}
+
 export const DEFAULTS = {
   version: 1,
   host: '127.0.0.1',
@@ -52,6 +75,16 @@ export const DEFAULTS = {
     'default': 'auto',
   },
   chain: [], // ["groq-cloud/openai/gpt-oss-120b", ...] used by strategy "order" and as preference
+  // Named fallback chains, used as model "chain:<name>" (or "auto:<name>" when no built-in
+  // profile has that name): tried strictly in this order. Value: array, or
+  // { models: [...], fallback: true|false } to override chain_fallback for one chain.
+  chains: {},
+  chain_fallback: true, // after the last model of a chain, fall back to normal routing
+  // Shorten very long tool outputs (build logs, test runs…) before they use up free context.
+  trim_tool_outputs: { enabled: true, max_kb: 24, head_kb: 8, tail_kb: 8, recent_factor: 2, collapse_repeats: 3, strip_ansi: true },
+  // Outgoing proxy for provider and catalog requests: "http://host:3128", "socks5://user:pass@host:1080".
+  // Per provider: providers[slug].proxy (a URL, or "direct" to bypass). Env: FREE_LLM_PROXY.
+  proxy: null,
   providers: {}, // slug → { enabled, keys: [{id,label,value,added_at}], account_id, disabled_models: [] }
 };
 

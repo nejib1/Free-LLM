@@ -2,7 +2,9 @@
 // transparently, learn from every outcome.
 import fs from 'node:fs';
 import { catalog } from './catalog.js';
-import { PATHS, providerKeys, providerAccountId, hostOf } from './config.js';
+import { PATHS, providerKeys, providerAccountId, hostOf, chainDef } from './config.js';
+import { proxyFor } from './proxy.js';
+import { trimToolOutputs } from './trim.js';
 import * as st from './state.js';
 import { buildBody, callChat, callJson, UpstreamError } from './upstream.js';
 import { thinkStripper, toolRescuer } from './filters.js';
@@ -84,9 +86,12 @@ export function allTargets(cfg, kind = 'chat') {
     const accountId = prov.needs.includes('account_id') ? providerAccountId(cfg, prov.slug) : null;
     if (prov.needs.includes('account_id') && !accountId) continue;
     const disabled = new Set(pc?.disabled_models || []);
+    const proxy = proxyFor(cfg, prov.slug);
     for (const model of prov.models) {
       if (model.kind !== kind || disabled.has(model.id)) continue;
-      for (const key of keys) out.push({ id: `${prov.slug}/${model.id}#${key.id}`, provider: prov, model, key, accountId });
+      // An older cached / bundled catalog may still list a model the live catalog dropped.
+      if (st.isRetired(prov.slug, model.id)) continue;
+      for (const key of keys) out.push({ id: `${prov.slug}/${model.id}#${key.id}`, provider: prov, model, key, accountId, proxy });
     }
   }
   return out;
@@ -104,9 +109,19 @@ function globMatch(pattern, s) {
  */
 export function resolve(cfg, requested, targets) {
   const r = String(requested || 'auto').trim();
+  if (r.startsWith('chain:')) {
+    const name = r.slice(6);
+    if (!findChain(cfg, name)) {
+      const known = Object.keys(cfg.chains || {});
+      throw new HttpError(404, `Unknown chain '${name}'. ${known.length ? `Defined chains: ${known.join(', ')}.` : 'No chain is defined yet.'} Add one in the dashboard (Settings) or with: free-llm chain add ${name || '<name>'} <provider/model> …`, 'model_not_found');
+    }
+    return chainPlan(cfg, name, r);
+  }
   if (r === 'auto' || r.startsWith('auto:')) {
     const name = r === 'auto' ? 'auto' : r;
     if (PROFILES[name] || cfg.profiles?.[name.slice(5)]) return { profile: name, label: name };
+    // auto:<name> also reaches a named chain, as long as no built-in profile has that name.
+    if (r.startsWith('auto:') && findChain(cfg, name.slice(5))) return chainPlan(cfg, name.slice(5), r);
     return { profile: 'auto', label: r };
   }
   // "provider/model-id" (the provider slug must exist)
@@ -128,6 +143,72 @@ export function resolve(cfg, requested, targets) {
   }
   const def = cfg.aliases?.default || 'auto';
   return { ...resolve(cfg, def === r ? 'auto' : def, targets), label: r, unknown: true };
+}
+
+// ---------- named chains ----------
+
+function findChain(cfg, name) {
+  const c = cfg.chains || {};
+  if (Object.prototype.hasOwnProperty.call(c, name)) return { name, ...chainDef(c[name]) };
+  const k = Object.keys(c).find((x) => x.toLowerCase() === String(name).toLowerCase());
+  return k ? { name: k, ...chainDef(c[k]) } : null;
+}
+
+function chainPlan(cfg, name, label) {
+  const ch = findChain(cfg, name);
+  const fallback = ch.fallback ?? cfg.chain_fallback !== false;
+  return { chain: ch.name, chainModels: ch.models, profile: fallback ? 'auto' : null, label };
+}
+
+/** Does a chain entry ("provider/model", a model id or a model key) designate this target? */
+export function chainEntryMatches(entry, t) {
+  const e = String(entry).trim();
+  const slug = t.provider.slug;
+  if (e === `${slug}/${t.model.id}` || e === t.model.id || e === t.model.key) return true;
+  const i = e.indexOf('/');
+  if (i > 0 && e.slice(0, i) === slug) {
+    const rest = e.slice(i + 1);
+    return rest.toLowerCase() === t.model.id.toLowerCase() || modelKey(rest) === t.model.key;
+  }
+  return e.toLowerCase() === t.model.id.toLowerCase() || (!e.includes('/') && modelKey(e) === t.model.key);
+}
+
+/** Targets in chain order (several keys/providers for one entry: best first). */
+function chainOrder(entries, list, req) {
+  const out = [];
+  const seen = new Set();
+  for (const e of entries) {
+    const m = list.filter((t) => !seen.has(t.id) && chainEntryMatches(e, t))
+      .map((t) => ({ t, s: score(t, 'auto', 'balanced', req) }))
+      .sort((a, b) => b.s - a.s)
+      .map((x) => x.t);
+    for (const t of m) { seen.add(t.id); out.push(t); }
+  }
+  return out;
+}
+
+/** For dashboards and the CLI: each entry of a chain with what it maps to right now. */
+export function describeChain(cfg, name) {
+  const ch = findChain(cfg, name);
+  if (!ch) return null;
+  const all = allTargets(cfg, 'chat');
+  const cat = catalog();
+  const entries = ch.models.map((e) => {
+    const ts = all.filter((t) => chainEntryMatches(e, t));
+    const ready = ts.filter((t) => !st.unavailableReason(t.provider.slug, t.model.id, t.key.id));
+    let status = ready.length ? 'ready' : ts.length ? 'busy' : 'unavailable';
+    if (!ts.length) {
+      const i = e.indexOf('/');
+      const slug = i > 0 ? e.slice(0, i) : null;
+      const id = i > 0 ? e.slice(i + 1) : e;
+      if (slug && st.isRetired(slug, id)) status = 'retired';
+      else if (slug && cat && !cat.providers.get(slug)) status = 'unknown provider';
+      else if (slug && cat?.providers.get(slug) && !cat.providers.get(slug).models.some((m) => m.id === id || m.key === modelKey(id))) status = 'not in catalog';
+      else if (slug && cat?.providers.get(slug)) status = 'no key';
+    }
+    return { entry: e, status, targets: ts.length, ready: ready.length };
+  });
+  return { name: ch.name, models: ch.models, fallback: ch.fallback ?? cfg.chain_fallback !== false, entries };
 }
 
 // ---------- ranking ----------
@@ -240,6 +321,8 @@ function maxTokensFor(req, t) {
  * Throws HttpError if nothing could serve the request.
  */
 export async function* runChat(cfg, req, ctx = {}) {
+  const trim = trimToolOutputs(req.messages, cfg.trim_tool_outputs);
+  if (trim.trimmed) { req.messages = trim.messages; st.recordTrim(trim.saved_bytes, trim.trimmed); }
   prepare(req);
   const started = Date.now();
   const all = allTargets(cfg, 'chat');
@@ -247,7 +330,8 @@ export async function* runChat(cfg, req, ctx = {}) {
     throw new HttpError(503, 'No provider is configured yet. Open the dashboard (http://localhost:' + cfg.port + ') and add a free API key — it takes about a minute.', 'no_providers');
   }
   const plan = resolve(cfg, req.model, all);
-  const log = { id: uid('req_', 16), ts: new Date().toISOString(), endpoint: ctx.endpoint || 'chat', client: ctx.client || '', requested: req.model || 'auto', plan: plan.profile || 'exact', stream: Boolean(ctx.stream), attempts: [], tokens_in: 0, tokens_out: 0 };
+  const log = { id: uid('req_', 16), ts: new Date().toISOString(), endpoint: ctx.endpoint || 'chat', client: ctx.client || '', requested: req.model || 'auto', plan: plan.chain ? `chain:${plan.chain}` : plan.profile || 'exact', stream: Boolean(ctx.stream), attempts: [], tokens_in: 0, tokens_out: 0 };
+  if (trim.trimmed) { log.trimmed = trim.trimmed; log.trim_saved_bytes = trim.saved_bytes; }
 
   if (plan.profile === 'auto:fusion' && !req._hasTools) {
     yield* runFusion(cfg, req, ctx, all, log, started);
@@ -270,6 +354,8 @@ export async function* runChat(cfg, req, ctx = {}) {
   if (plan.exact) {
     const exactIds = new Set(plan.exact.map((t) => t.id));
     ordered = rank(list.filter((t) => exactIds.has(t.id)), { profile: 'auto:fast' }, cfg, req);
+  } else if (plan.chain) {
+    ordered = chainOrder(plan.chainModels, list, req);
   }
   if (plan.profile && !(plan.pinned && !cfg.fallback_to_auto)) {
     const seen = new Set(ordered.map((t) => t.id));
@@ -278,16 +364,19 @@ export async function* runChat(cfg, req, ctx = {}) {
   const stickyId = st.getSticky(req._sticky);
   if (stickyId) {
     const i = ordered.findIndex((t) => t.id === stickyId);
-    if (i > 0 && !plan.exact) ordered.unshift(...ordered.splice(i, 1));
+    if (i > 0 && !plan.exact && !plan.chain) ordered.unshift(...ordered.splice(i, 1));
   }
   if (!ordered.length) {
     const why = Object.entries(notes).map(([k, n]) => `${n}× ${k}`).join(', ');
     log.status = 503; log.error = 'no available model'; log.ms = Date.now() - started;
     logRequest(cfg, log);
+    if (plan.chain) throw new HttpError(503, `No model of chain '${plan.chain}' is available right now (${why || 'none of its models has a key or is in the catalog'}) and the chain does not fall back to other models. Check it with: free-llm chain list`, 'all_busy');
     throw new HttpError(503, `Every configured free model is busy or unsuitable right now (${why || 'none match'}). Add more free providers in the dashboard to widen the pool.`, 'all_busy');
   }
 
-  const maxAttempts = cfg.max_attempts || 8;
+  // A chain is walked to its end (up to 16 tries), even if it is longer than max_attempts.
+  const maxAttempts = plan.chain ? Math.min(16, Math.max(cfg.max_attempts || 8, ordered.filter((t) => plan.chainModels.some((e) => chainEntryMatches(e, t))).length)) : cfg.max_attempts || 8;
+  const providerCap = plan.chain ? 6 : 3;
   const deadProviders = new Set();
   const perProvider = {};
   let badRequests = 0;
@@ -298,7 +387,7 @@ export async function* runChat(cfg, req, ctx = {}) {
     if (tries >= maxAttempts) break;
     const slug = t.provider.slug;
     if (deadProviders.has(slug)) continue;
-    if ((perProvider[slug] || 0) >= 3) continue;
+    if ((perProvider[slug] || 0) >= providerCap) continue;
     perProvider[slug] = (perProvider[slug] || 0) + 1;
     tries++;
 
@@ -382,6 +471,7 @@ export async function* runChat(cfg, req, ctx = {}) {
         yield { t: 'finish', reason: finish };
 
         const total = Date.now() - t0;
+        if (sawTool) st.recordToolsOk(slug, t.model.id);
         st.recordSuccess(slug, t.model.id, t.key.id, { latency: total, ttft, tokensIn: u.in, tokensOut: u.out });
         log.status = 200; log.ms = Date.now() - started; log.tokens_in = u.in; log.tokens_out = u.out; log.finish = finish;
         logRequest(cfg, log);
@@ -402,7 +492,9 @@ export async function* runChat(cfg, req, ctx = {}) {
         if (kind === 'context' && e.maxTokens && (!maxTok || maxTok > e.maxTokens)) { st.recordFailure(slug, t.model.id, t.key.id, 'context', { maxTokens: e.maxTokens, ctx: e.ctx }); maxTok = e.maxTokens; continue; }
         if (kind === 'bad_request' && /stream/i.test(e.message) && streamUp) { st.modelFacts(slug, t.model.id).no_stream = true; streamUp = false; continue; }
         st.recordFailure(slug, t.model.id, t.key.id, kind, { message: e.message, retryAfterMs: e.retryAfterMs, maxTokens: e.maxTokens, ctx: e.ctx });
-        if (kind === 'network' || kind === 'timeout' || (kind === 'server' && e.status !== 503)) deadProviders.add(slug);
+        // A provider that is down is skipped for the rest of this request — but in a chain the
+        // user listed each model on purpose, so one model's server error does not skip its siblings.
+        if (kind === 'network' || kind === 'timeout' || (kind === 'server' && e.status !== 503 && !plan.chain)) deadProviders.add(slug);
         if (kind === 'bad_request') badRequests++;
         break;
       }
@@ -514,22 +606,79 @@ export async function runEmbeddings(cfg, body, ctx = {}) {
 
 // ---------- model listing ----------
 
-export function listModels(cfg, { all = false } = {}) {
-  const targets = allTargets(cfg, 'chat');
+/** What a model can do, from the catalog and from what the router learned. */
+export function capabilities(t) {
+  const p = t.provider.slug;
+  const m = t.model;
+  const learnedTools = st.toolsKnown(p, m.id);
+  return {
+    tools: learnedTools ?? m.tools ?? null,
+    vision: Boolean(m.vision),
+    reasoning: Boolean(m.reasoning),
+    context_length: st.learnedContext(p, m.id) || m.ctx || null,
+    max_output_tokens: m.maxOutput || st.learnedMaxTokens(p, m.id) || null,
+  };
+}
+
+/**
+ * OpenAI-style model list. `ready`: only what can answer right now (key present,
+ * not parked, not rate-limited or cooling down). Each model carries capability
+ * flags where known: tools / vision / reasoning (true, false, or null = unknown),
+ * context_length and max_output_tokens.
+ */
+export function listModels(cfg, { all = false, ready = false } = {}) {
+  let targets = allTargets(cfg, 'chat');
+  const isReady = (t) => !st.unavailableReason(t.provider.slug, t.model.id, t.key.id);
+  const readyIds = new Set(targets.filter(isReady).map((t) => t.id));
+  if (ready) targets = targets.filter((t) => readyIds.has(t.id));
   const seen = new Map();
   for (const t of targets) {
     const k = t.model.key;
-    if (!seen.has(k)) seen.set(k, { id: k, providers: new Set(), ctx: t.model.ctx, vision: t.model.vision, quality: t.model.quality });
-    seen.get(k).providers.add(t.provider.slug);
+    const c = capabilities(t);
+    if (!seen.has(k)) seen.set(k, { id: k, providers: new Set(), ctx: null, maxOut: null, vision: false, reasoning: false, tools: [], quality: t.model.quality, ready: false });
+    const e = seen.get(k);
+    e.providers.add(t.provider.slug);
+    e.ctx = Math.max(e.ctx || 0, c.context_length || 0) || null;
+    e.maxOut = Math.max(e.maxOut || 0, c.max_output_tokens || 0) || null;
+    e.vision ||= c.vision;
+    e.reasoning ||= c.reasoning;
+    e.tools.push(c.tools);
+    e.quality = Math.max(e.quality, t.model.quality);
+    e.ready ||= readyIds.has(t.id);
   }
+  const toolsOf = (arr) => (arr.includes(true) ? true : arr.length && arr.every((x) => x === false) ? false : null);
   const created = Math.floor(Date.now() / 1000);
+  const anyReady = readyIds.size > 0;
+  const profiles = ready && !anyReady ? [] : [
+    ...Object.entries(PROFILES).map(([id, d]) => ({ id, object: 'model', created, owned_by: 'free-llm-router', description: d, ready: anyReady })),
+    ...Object.keys(cfg.profiles || {}).map((n) => ({ id: `auto:${n}`, object: 'model', created, owned_by: 'free-llm-router', description: 'custom profile', ready: anyReady })),
+  ];
+  const chains = Object.keys(cfg.chains || {}).map((n) => {
+    const ch = findChain(cfg, n);
+    const fallback = ch.fallback ?? cfg.chain_fallback !== false;
+    const chainReady = (fallback && anyReady) || allTargets(cfg, 'chat').some((t) => readyIds.has(t.id) && ch.models.some((e) => chainEntryMatches(e, t)));
+    return { id: `chain:${n}`, object: 'model', created, owned_by: 'free-llm-router', description: `your chain: ${ch.models.join(' → ')}${fallback ? ' → auto' : ''}`, ready: chainReady };
+  }).filter((c) => !ready || c.ready);
   const data = [
-    ...Object.entries(PROFILES).map(([id, d]) => ({ id, object: 'model', created, owned_by: 'free-llm-router', description: d })),
-    ...Object.keys(cfg.profiles || {}).map((n) => ({ id: `auto:${n}`, object: 'model', created, owned_by: 'free-llm-router', description: 'custom profile' })),
-    ...[...seen.values()].sort((a, b) => b.quality - a.quality).map((m) => ({ id: m.id, object: 'model', created, owned_by: [...m.providers].join(','), context_length: m.ctx, vision: m.vision })),
+    ...profiles,
+    ...chains,
+    ...[...seen.values()].sort((a, b) => b.quality - a.quality).map((m) => ({
+      id: m.id, object: 'model', created, owned_by: [...m.providers].join(','), providers: [...m.providers],
+      context_length: m.ctx, max_output_tokens: m.maxOut, vision: m.vision,
+      capabilities: { tools: toolsOf(m.tools), vision: m.vision, reasoning: m.reasoning },
+      ready: m.ready,
+    })),
   ];
   if (all) {
-    for (const t of targets) data.push({ id: `${t.provider.slug}/${t.model.id}`, object: 'model', created, owned_by: t.provider.slug, context_length: t.model.ctx });
+    const done = new Set();
+    for (const t of targets) {
+      const id = `${t.provider.slug}/${t.model.id}`;
+      if (done.has(id)) continue;
+      done.add(id);
+      const c = capabilities(t);
+      const r = targets.some((x) => x.provider.slug === t.provider.slug && x.model.id === t.model.id && readyIds.has(x.id));
+      data.push({ id, object: 'model', created, owned_by: t.provider.slug, context_length: c.context_length, max_output_tokens: c.max_output_tokens, vision: c.vision, capabilities: { tools: c.tools, vision: c.vision, reasoning: c.reasoning }, ready: r });
+    }
   }
   return { object: 'list', data };
 }

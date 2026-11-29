@@ -11,6 +11,23 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-29
+
+### Added
+
+- **Named fallback chains**: `"chains": { "mycode": ["groq-cloud/…", "cerebras/…"] }`, used as the model `chain:mycode` (or `auto:mycode` when no built-in profile has that name). Models are tried strictly in order, then normal routing takes over unless `chain_fallback` is off (globally, or per chain with `{ "models": [...], "fallback": false }`). Edit them in the dashboard (*Settings → Fallback chains*), with `free-llm chain add|list|rm`, or through `/admin/api/chains`.
+- **`GET /v1/models?ready=1`**: only the models that can answer right now. Every model now carries `capabilities` (`tools`, `vision`, `reasoning`: true, false or null when unknown), `context_length`, `max_output_tokens` and `ready`. Tool support is learned from real tool calls. `free-llm models --ready` and a *Ready only* filter in the dashboard.
+- **Tool-output trimming**, on by default: tool results above 24 KB keep their first and last 8 KB with a `[… N lines trimmed by Free-LLM Router …]` marker, ANSI codes are stripped and repeated lines collapsed. Only tool results are changed. Saved bytes are shown in *Activity*; configurable in Settings (`trim_tool_outputs`).
+- **Outgoing proxy** with no dependencies: HTTP(S) proxies (CONNECT tunnels for https upstreams) and SOCKS5 (no auth or user/password). Global `proxy`, per-provider `providers.<slug>.proxy` (`direct` to bypass), or `FREE_LLM_PROXY`. `free-llm proxy`, *Settings → Outgoing proxy*, and a line in `free-llm doctor`.
+- **Usage view**: tokens and requests per provider and model per day, with today's use and pace against each free tier's published daily limit. `free-llm usage [--days N] [--json]`, a card on the *Activity* page, and `/admin/api/usage`.
+- `free-llm setup crush`, and copy-paste recipes for Cline, Roo Code, Kilo Code, Continue, Goose, Crush, Zed, Open WebUI, LibreChat and LobeChat (`free-llm connect <tool>`). Gemini CLI only speaks Google's own API: its recipe points to Qwen Code, its OpenAI-compatible fork.
+
+### Changed
+
+- **Retired models are pruned automatically**: when the live catalog stops listing a model (or flags it as no longer free), the router stops routing to it, even if an older cached or bundled catalog still lists it, and revives it if it comes back. Retired models are shown as such in the dashboard and in `free-llm chain list`; what was learned about them is forgotten after 90 days.
+- In a named chain, a server error from one model no longer skips the other models of the same provider.
+- `/v1/models?all=1` lists each `provider/model` once, however many keys you have for it.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added
@@ -101,7 +118,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.3.0...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...HEAD
+[1.4.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.3.0...router-v1.4.0
 [1.3.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.2.1...router-v1.3.0
 [1.2.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.2.0...router-v1.2.1
 [1.2.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.1.1...router-v1.2.0

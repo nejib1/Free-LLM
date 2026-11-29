@@ -581,23 +581,28 @@ async function send() {
 }
 
 let modelFilter = '';
+let readyOnly = false;
 pages.models = async () => {
   const { models } = await api('/admin/api/models');
-  const list = models.filter((m) => !modelFilter || (m.id + m.name).toLowerCase().includes(modelFilter));
+  const list = models.filter((m) => (!modelFilter || (m.id + m.name).toLowerCase().includes(modelFilter)) && (!readyOnly || m.status === 'ok'));
   const ready = models.filter((m) => m.status === 'ok').length;
+  const retired = models.filter((m) => m.retired).length;
   $('#nmodels').textContent = ready; $('#nmodels').classList.toggle('hide', !ready);
   $('#main').innerHTML = `
     ${header(t('Models'), t('Every free model you can use right now, best first. Speed and reliability are measured as you use them; switch off any model you never want.'),
-      `<span class="chip ok">${t('{n} ready', { n: ready })}</span><span class="chip">${t('{n} total', { n: models.length })}</span><button class="btn s" id="reset">${I('refresh')}${t('Clear cooldowns')}</button>`)}
+      `<span class="chip ok">${t('{n} ready', { n: ready })}</span><span class="chip">${t('{n} total', { n: models.length })}</span>${retired ? `<span class="chip" title="${t('No longer free in the live catalog: the router stopped using them.')}">${t('{n} retired', { n: retired })}</span>` : ''}<button class="btn s${readyOnly ? ' p' : ''}" id="readyonly" title="${t('Only models that can answer right now: key present, not rate-limited, not cooling down.')}">${I('check')}${t('Ready only')}</button><button class="btn s" id="reset">${I('refresh')}${t('Clear cooldowns')}</button>`)}
     <div class="search mb">${I('search')}<input type="text" id="mf" placeholder="${t('Filter: deepseek, qwen, gemini…')}" value="${esc(modelFilter)}"></div>
     <div class="card tw"><table><thead><tr><th style="width:28px"></th><th>${t('Model')}</th><th>${t('Provider')}</th><th>${t('Capability')}</th><th>${t('Context')}</th><th>${t('Speed')}</th><th>${t('Success')}</th><th style="text-align:right">${t('Use')}</th></tr></thead><tbody>
     ${list.map((m) => {
       const ok = m.status === 'ok';
       const h = m.health || {};
+      if (m.retired) return `<tr style="opacity:.6"><td><span class="dot" title="${t('retired')}"></span></td>
+        <td><b>${esc(m.name)}</b><div class="muted mono xs">${esc(m.provider)}/${esc(m.model)}</div><div class="xs muted">${t('Retired: no longer free in the live catalog, so the router stopped using it.')}</div></td>
+        <td>${esc(m.provider_name)}</td><td><span class="chip">${t('retired')}</span></td><td>—</td><td>—</td><td>—</td><td></td></tr>`;
       return `<tr><td><span class="dot ${ok ? 'ok' : m.disabled ? '' : 'warn'}" title="${esc(m.status)}"></span></td>
         <td><b>${esc(m.name)}</b><div class="muted mono xs">${esc(m.provider)}/${esc(m.model)}</div>${!ok ? `<div class="xs" style="color:var(--warn)">${esc(m.status)}</div>` : ''}</td>
         <td>${esc(m.provider_name)}${m.guest ? ` <span class="chip ac">${t('guest')}</span>` : ''}</td>
-        <td><div class="row" style="gap:6px"><div class="bar" title="${t('Quality {n}/100', { n: m.quality })}"><i style="width:${m.quality}%"></i></div>${m.vision ? `<span class="chip">${t('images')}</span>` : ''}${m.reasoning ? `<span class="chip">${t('reasoning')}</span>` : ''}</div></td>
+        <td><div class="row" style="gap:6px"><div class="bar" title="${t('Quality {n}/100', { n: m.quality })}"><i style="width:${m.quality}%"></i></div>${m.tools === true ? `<span class="chip">${t('tools')}</span>` : ''}${m.vision ? `<span class="chip">${t('images')}</span>` : ''}${m.reasoning ? `<span class="chip">${t('reasoning')}</span>` : ''}</div></td>
         <td>${!m.ctx ? '—' : m.ctx >= 1e6 ? +(m.ctx / 1e6).toFixed(1) + 'M' : Math.round(m.ctx / 1000) + 'K'}</td>
         <td>${ms(h.ttft ?? h.latency)}</td>
         <td>${h.uses ? Math.round(h.reliability * 100) + '%' : `<span class="muted">${t('new')}</span>`}</td>
@@ -605,6 +610,7 @@ pages.models = async () => {
     }).join('')}</tbody></table>${!list.length ? `<div class="empty">${I('layers')}<div>${models.length ? t('No model matches this filter.') : t('No models yet: add a free key first.')}</div></div>` : ''}</div>`;
   $('#mf').oninput = (e) => { modelFilter = e.target.value.toLowerCase(); clearTimeout(window._mf); window._mf = setTimeout(() => pages.models().then(() => { const i = $('#mf'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }), 250); };
   $('#reset').onclick = async () => { await api('/admin/api/reset-cooldowns', { method: 'POST', body: {} }); toast(t('Cooldowns cleared')); pages.models(); };
+  $('#readyonly').onclick = () => { readyOnly = !readyOnly; pages.models(); };
   document.querySelectorAll('[data-tog]').forEach((b) => b.onchange = async () => {
     const [provider, ...rest] = b.dataset.tog.split('|');
     await api('/admin/api/models/toggle', { method: 'POST', body: { provider, model: rest.join('|'), enabled: b.checked } });
@@ -613,9 +619,20 @@ pages.models = async () => {
 };
 
 pages.activity = async () => {
-  const [{ requests }, stats] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7')]);
+  const [{ requests }, stats, usage] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7'), api('/admin/api/usage?days=7')]);
+  const kb = (b) => fmt(Math.max(1, Math.round((b || 0) / 1024)));
+  const big = (n) => n >= 1e6 ? (n / 1e6).toLocaleString(LANG, { maximumFractionDigits: 1 }) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : fmt(n);
+  const trimToday = usage.days.find((d) => d.day === usage.today.day)?.trim_saved_bytes || 0;
   $('#main').innerHTML = `
-    ${header(t('Activity'), t('Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.'), `<span class="live"><span class="pulse"></span>${t('Live')}</span>`)}
+    ${header(t('Activity'), t('Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.'), `${trimToday ? `<span class="chip ac" title="${t('Long tool outputs from coding agents are shortened before they reach a free model (Settings).')}">${t('{kb} KB of tool output trimmed today', { kb: kb(trimToday) })}</span>` : ''}<span class="live"><span class="pulse"></span>${t('Live')}</span>`)}
+    <div class="card tw mb"><div class="ch"><div><h2>${t('Usage today vs free daily limits')}</h2><p>${t('Limits come from the free-llm.com catalog and are estimates. “Pace” is where you will be at midnight UTC at the current rate.')}</p></div></div><table><thead><tr><th>${t('Provider')}</th><th>${t('Requests')}</th><th>${t('Tokens')}</th><th>${t('Daily limit')}</th><th>${t('Pace')}</th></tr></thead><tbody>
+      ${usage.today.providers.map((p) => {
+        const share = Math.max(p.pct_requests || 0, p.pct_tokens || 0);
+        return `<tr><td><b>${esc(p.name)}</b><div class="muted xs">${t('{n} models', { n: p.models })}</div></td><td>${fmt(p.requests)}${p.pct_requests != null ? ` <span class="muted xs">(${p.pct_requests}%)</span>` : ''}</td><td>${big(p.tokens)}${p.pct_tokens != null ? ` <span class="muted xs">(${p.pct_tokens}%)</span>` : ''}</td>
+          <td>${p.limit_requests || p.limit_tokens ? `<div class="row" style="gap:7px;flex-wrap:nowrap"><div class="bar"><i style="width:${Math.min(100, share)}%"></i></div><span class="xs">${[p.limit_requests ? t('{n} requests', { n: fmt(p.limit_requests) }) : '', p.limit_tokens ? t('{n} tokens', { n: big(p.limit_tokens) }) : ''].filter(Boolean).join(' · ')}</span></div>` : `<span class="muted xs">${esc((p.limit_text || '—').slice(0, 70))}</span>`}</td>
+          <td>${p.at_risk ? `<span class="chip warn" title="${t('At this pace this free tier may run out before midnight UTC; the router will then use other providers.')}">${t('may run out')}</span>` : `<span class="muted xs">${fmt(p.projected_requests)} · ${big(p.projected_tokens)}</span>`}</td></tr>`;
+      }).join('')}
+    </tbody></table>${usage.today.providers.length ? '' : `<div class="empty">${I('activity')}<div>${t('No request yet today.')}</div></div>`}</div>
     <div class="card tw mb"><div class="ch"><h2>${t('Most used models')}</h2><span class="muted xs">${t('last 7 days')}</span></div><table><thead><tr><th>${t('Model')}</th><th>${t('Requests')}</th><th>${t('Success')}</th><th>${t('Median')}</th><th>p95</th><th>${t('Tokens')}</th></tr></thead><tbody>
       ${stats.models.slice(0, 12).map((m) => `<tr><td class="mono">${esc(m.id)}</td><td>${fmt(m.requests)}</td><td>${m.requests ? Math.round((m.ok / m.requests) * 100) : 0}%</td><td>${ms(m.p50)}</td><td>${ms(m.p95)}</td><td>${fmt(m.tokens_in + m.tokens_out)}</td></tr>`).join('')}
     </tbody></table>${stats.models.length ? '' : `<div class="empty">${I('activity')}<div>${t('Nothing yet.')}</div></div>`}</div>
@@ -625,7 +642,7 @@ pages.activity = async () => {
         return `<tr><td class="muted" style="white-space:nowrap">${ago(r.ts)}</td><td><span class="chip">${esc(r.endpoint)}</span><div class="muted xs">${esc((r.client || '').slice(0, 28))}</div></td><td class="mono">${esc(r.requested)}</td>
           <td>${r.status === 200 ? `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot ok"></span><span class="mono">${esc(r.served || '')}</span>${r.cached ? `<span class="chip">${t('cache')}</span>` : ''}</span>` : `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot bad"></span><span style="color:var(--bad)">${esc((r.error || '').slice(0, 120))}</span></span>`}</td>
           <td title="${esc(fails.map((a) => a.target + ' → ' + a.kind).join('\n'))}">${fails.length ? `<span class="chip warn">${fails.length}</span>` : '<span class="muted">0</span>'}</td>
-          <td>${ms(r.ms)}</td><td>${fmt((r.tokens_in || 0) + (r.tokens_out || 0))}</td></tr>`;
+          <td>${ms(r.ms)}</td><td>${fmt((r.tokens_in || 0) + (r.tokens_out || 0))}${r.trim_saved_bytes ? `<div class="muted xs" title="${t('Long tool outputs from coding agents are shortened before they reach a free model (Settings).')}">${t('−{kb} KB trimmed', { kb: kb(r.trim_saved_bytes) })}</div>` : ''}</td></tr>`;
       }).join('')}
     </tbody></table>${requests.length ? '' : `<div class="empty">${I('activity')}<div>${t('No requests yet.')}</div></div>`}</div>`;
   clearInterval(timer);
@@ -654,9 +671,11 @@ pages.settings = async () => {
         ${SW('logs', s.log_requests, 'Keep a request log on disk', 'Powers the Activity page across restarts.')}
         ${SW('ollama', s.ollama?.enabled !== false, 'Ollama-compatible API', 'For Zed, JetBrains, Open WebUI and other Ollama clients.')}
         ${SW('mcp', s.mcp?.enabled !== false, 'MCP server at /mcp', 'Give MCP clients free models as a tool.')}
+        ${SW('trim', s.trim_tool_outputs?.enabled !== false, 'Trim long tool outputs', 'Keeps the start and end of very long command outputs from coding agents, to save free context. Your own messages are never changed.')}
         <div class="numrow" style="margin-top:6px"><span class="grow">${t('Keep a conversation on the same model for')} <span class="muted">${t('(minutes)')}</span></span><input type="number" id="sticky" value="${s.sticky_minutes}"></div>
         <div class="numrow"><span class="grow">${t('Max providers tried per request')}</span><input type="number" id="attempts" value="${s.max_attempts}"></div>
         <div class="numrow"><span class="grow">${t('Give up on a silent provider after')} <span class="muted">${t('(seconds)')}</span></span><input type="number" id="ftt" value="${s.first_token_timeout_s}"></div>
+        <div class="numrow"><span class="grow">${t('Trim tool outputs longer than')} <span class="muted">${t('(KB)')}</span></span><input type="number" id="trimkb" min="4" value="${s.trim_tool_outputs?.max_kb ?? 24}"></div>
       </div></div>
       <div class="card"><div class="ch"><div><h2>${t('Preferred models')}</h2><p>${t('One per line, as <code>provider/model</code> (see Models). Tried first; with “My order”, in exactly this order.')}</p></div></div>
         <div class="cb"><textarea id="chain" rows="7" placeholder="groq-cloud/openai/gpt-oss-120b&#10;google-ai-studio/gemini-3-flash-preview">${esc((s.chain || []).join('\n'))}</textarea></div>
@@ -664,19 +683,32 @@ pages.settings = async () => {
         <div class="cb"><textarea id="aliases" rows="7">${esc(JSON.stringify(s.aliases, null, 2))}</textarea></div>
       </div>
     </div>
+    <div class="grid g2 mt">
+      <div class="card"><div class="ch"><div><h2>${t('Fallback chains')}</h2><p>${t('Your own order of models, tried one after the other. Use one as the model name {ex}. JSON: name → list of <code>provider/model</code>.', { ex: '<code>chain:mycode</code>' })}</p></div></div>
+        <div class="cb"><textarea id="chains" rows="7" placeholder='{&#10;  "mycode": ["groq-cloud/openai/gpt-oss-120b", "cerebras/qwen-3-coder-480b"]&#10;}'>${Object.keys(s.chains || {}).length ? esc(JSON.stringify(s.chains, null, 2)) : ''}</textarea>
+        ${SW('chainfb', s.chain_fallback !== false, 'After a chain, use other free models', 'When every model of a chain is busy, fall back to normal routing instead of returning an error.')}</div></div>
+      <div class="card"><div class="ch"><div><h2>${t('Outgoing proxy')}</h2><p>${t('Send provider and catalog requests through an HTTP(S) or SOCKS5 proxy.')}</p></div></div>
+        <div class="cb"><label class="label" for="proxy">${t('All providers')}</label><input type="text" id="proxy" placeholder="socks5://127.0.0.1:1080" value="${esc(s.proxy || '')}">
+        ${s.proxy_env ? `<p class="muted xs">${t('From the environment: {v}', { v: `<code>${esc(s.proxy_env)}</code>` })}</p>` : ''}
+        <label class="label mt" for="pproxy">${t('Per provider (JSON; "direct" skips the proxy)')}</label><textarea id="pproxy" rows="4" placeholder='{ "groq-cloud": "http://user:pass@proxy.local:3128" }'>${Object.keys(s.provider_proxies || {}).length ? esc(JSON.stringify(s.provider_proxies, null, 2)) : ''}</textarea></div></div>
+    </div>
     <div class="savebar"><button class="btn p" id="save">${I('check')}${t('Save settings')}</button><span class="muted xs" id="savehint"></span></div>
     <div class="card"><div class="ch"><div><h2>${t('Maintenance')}</h2><p>${t('Listening on {addr}. To share on your network: {cmd} (the dashboard then asks for the router key).', { addr: `<code>${esc(s.host)}:${esc(s.port)}</code>`, cmd: '<code>free-llm start --host 0.0.0.0</code>' })}</p></div></div>
       <div class="cb row"><button class="btn" id="refresh">${I('refresh')}${t('Update model catalog now')}</button><button class="btn d" id="rotate">${I('key')}${t('Generate a new router key')}</button></div></div>`;
   $('#save').onclick = async () => {
-    let aliases;
+    let aliases, chains, pproxy;
     try { aliases = JSON.parse($('#aliases').value); } catch { return toast(t('Model name mapping is not valid JSON')); }
+    try { chains = $('#chains').value.trim() ? JSON.parse($('#chains').value) : {}; } catch { return toast(t('Fallback chains are not valid JSON')); }
+    try { pproxy = $('#pproxy').value.trim() ? JSON.parse($('#pproxy').value) : {}; } catch { return toast(t('Per-provider proxies are not valid JSON')); }
     const body = {
       strategy: document.querySelector('input[name=strategy]:checked')?.value, fallback_to_auto: $('#fallback').checked, strip_think_tags: $('#think').checked,
       log_requests: $('#logs').checked, cache: { enabled: $('#cache').checked }, ollama: { enabled: $('#ollama').checked }, mcp: { enabled: $('#mcp').checked },
       sticky_minutes: Number($('#sticky').value), max_attempts: Number($('#attempts').value), first_token_timeout_s: Number($('#ftt').value),
       chain: $('#chain').value.split('\n').map((x) => x.trim()).filter(Boolean), aliases,
+      chains, chain_fallback: $('#chainfb').checked, trim_tool_outputs: { enabled: $('#trim').checked, max_kb: Math.max(4, Number($('#trimkb').value) || 24) },
+      proxy: $('#proxy').value.trim() || null, provider_proxies: pproxy,
     };
-    await api('/admin/api/settings', { method: 'POST', body });
+    try { await api('/admin/api/settings', { method: 'POST', body }); } catch (e) { return toast(e.message); }
     toast(t('Settings saved')); $('#savehint').textContent = t('Saved {time}', { time: new Date().toLocaleTimeString(LANG) });
   };
   $('#refresh').onclick = async () => { const r = await api('/admin/api/catalog/refresh', { method: 'POST', body: {} }); toast(t('Catalog: {p} providers, {m} models', { p: fmt(r.catalog.providers), m: fmt(r.catalog.models) })); };

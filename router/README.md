@@ -126,8 +126,10 @@ free-llm setup claude      # Claude Code   (Opus → auto:smart, Sonnet → auto
 free-llm setup codex       # Codex CLI     → then: codex --profile free-llm
 free-llm setup opencode    # OpenCode
 free-llm setup aider       # Aider
+free-llm setup crush       # Crush
 free-llm launch qwen       # Qwen Code, Goose, Crush: started with the right settings
 free-llm connect           # copy-paste recipes for everything else
+free-llm connect roo       # one tool: cline, roo, kilo, continue, zed, goose, crush, gemini, openwebui, librechat…
 ```
 
 Every change is backed up first (`~/.free-llm/backups`) and undone with `--remove`.
@@ -165,10 +167,30 @@ Send one of these as the **model name**:
 | `auto:fusion` | asks **3 different models**, then merges the best answer |
 | `deepseek-v4-flash` | that model, on whichever provider serves it for free (falls back to `auto`) |
 | `groq-cloud/openai/gpt-oss-120b` | this provider + model first (falls back to `auto`) |
+| `chain:mycode` | **your own fallback chain**: these models in exactly this order (see below) |
 
 A specific model or `provider/model` is a **preference, not a guarantee**: if it is rate-limited, down or fails before any text is sent, the router answers with another free model so your app keeps working. The dashboard’s *Recent requests* table shows which model actually answered (“Answered by”). To get an error instead of a substitute, turn off *“If the exact model asked for is unavailable, use another free model”* in Settings (`"fallback_to_auto": false` in `~/.free-llm/config.json`). As with any streaming API, check the final event (`response.completed` or `response.failed`), not only the HTTP 200 that opens the stream.
 
 Unknown names (`claude-sonnet-4-5`, `gpt-5-codex`…) are mapped to a sensible profile, so tools work out of the box. You can change the mapping in Settings.
+
+### Your own fallback chains
+
+Prefer to decide the order yourself? Name a chain and use it as the model:
+
+```bash
+free-llm chain add mycode groq-cloud/openai/gpt-oss-120b cerebras/qwen-3-coder-480b openrouter/qwen/qwen3-coder:free
+free-llm chain list          # each model with its status right now (ready, busy, no key, retired…)
+free-llm chain rm mycode
+```
+
+Then send `chain:mycode` as the model name (or `auto:mycode`, as long as no built-in profile has that name: `auto:coding` stays the built-in one). The router tries the models strictly in that order, then, when all of them are busy, falls back to normal routing. Add `--no-fallback` to get an error instead (or `"chain_fallback": false` for every chain). Chains can also be edited in the dashboard (*Settings → Fallback chains*) or in `~/.free-llm/config.json`:
+
+```json
+"chains": {
+  "mycode": ["groq-cloud/openai/gpt-oss-120b", "cerebras/qwen-3-coder-480b"],
+  "strict": { "models": ["mistral-ai/devstral-2"], "fallback": false }
+}
+```
 
 ---
 
@@ -186,6 +208,8 @@ Unknown names (`claude-sonnet-4-5`, `gpt-5-codex`…) are mapped to a sensible p
 | Legacy completions | `/v1/completions` | editor autocomplete |
 | MCP server | `/mcp` | give Claude Code / Cursor / ChatGPT free models as a tool (`ask_free_model`, `second_opinion`) |
 
+`GET /v1/models?ready=1` lists only the models that can answer right now (key present, not rate-limited, not cooling down). Every model carries what is known about it: `capabilities.tools` / `vision` / `reasoning` (`true`, `false`, or `null` when not known yet; tool support is learned from real tool calls), `context_length` and `max_output_tokens`. Add `all=1` for one entry per `provider/model`.
+
 **Routing that survives free tiers**
 
 - Instant failover on rate limits, quota exhaustion, server errors, timeouts, empty answers and silent providers (first-token timeout) — before your app sees anything.
@@ -193,7 +217,14 @@ Unknown names (`claude-sonnet-4-5`, `gpt-5-codex`…) are mapped to a sensible p
 - Bad keys are detected and parked; several keys per provider are rotated.
 - Learns each model's real speed, reliability, max output and context — and its tool-calling / image support.
 - Sticky conversations: a chat stays on the same model (consistent style, better caching).
-- Five strategies: balanced, smart, fast, spread, or your own order.
+- Five strategies: balanced, smart, fast, spread, or your own order — plus named fallback chains (`chain:<name>`).
+- Retired models are dropped automatically: when the live catalog stops listing a model as free, the router stops using it, even if an older cached catalog still lists it (and picks it up again if it comes back). The dashboard shows it as *retired*.
+- Optional outgoing proxy, HTTP(S) or SOCKS5, for all providers or per provider (see the FAQ).
+
+**Saves your free context**
+
+- Coding agents send whole build logs and test runs back as tool results. Outputs above 24 KB keep their first and last 8 KB with a clear `[… N lines trimmed by Free-LLM Router …]` marker (twice as much room for the latest turn), ANSI colour codes are removed and repeated lines collapsed. Only tool results are touched, never what you typed. Saved bytes appear in *Activity*. Turn it off or change the limit in Settings (`"trim_tool_outputs": { "enabled": false }`).
+- `free-llm usage` and the dashboard show tokens and requests per provider and model per day, and today's use and pace against each free tier's published daily limit.
 
 **Compatibility fixes you don't have to think about**
 
@@ -214,7 +245,11 @@ free-llm service install     start automatically at login (systemd / launchd / W
 free-llm status | doctor     health check and diagnostics
 free-llm chat "question"     ask from the terminal
 free-llm models | providers  what you can use, where to get more
-free-llm status --json       same as JSON, for scripts (also: models, providers)
+free-llm models --ready      only the models that can answer right now
+free-llm status --json       same as JSON, for scripts (also: models, providers, usage, chain list)
+free-llm chain add <name> <provider/model>…   your own fallback order → model chain:<name>
+free-llm usage [--days 7]    tokens per provider and model, today vs free daily limits
+free-llm proxy set socks5://127.0.0.1:1080 [--provider groq-cloud]   outgoing proxy
 free-llm update              refresh the catalog now
 free-llm completion bash     tab completion (also zsh, fish): source <(free-llm completion bash)
 ```
@@ -239,6 +274,14 @@ free-llm completion bash     tab completion (also zsh, fish): source <(free-llm 
 
 **Terms of service?** Each provider's free plan has its own rules (personal use, rate limits, data use). The router only uses *your* keys at *your* request — read the terms of the providers you sign up for. Don't use it to dodge limits on a single account with fake identities.
 
+**Can it go through a proxy?** Yes, with no extra software: HTTP(S) proxies (CONNECT tunnels) and SOCKS5 (no auth or user/password, DNS resolved by the proxy). Set one for every provider (`free-llm proxy set http://proxy.local:3128`, `"proxy"` in the config, *Settings → Outgoing proxy*, or the `FREE_LLM_PROXY` environment variable), or per provider (`free-llm proxy set socks5://user:pass@host:1080 --provider groq-cloud`; `direct` makes one provider skip the proxy). The catalog download uses the global proxy too. Passwords are never shown back in the dashboard.
+
+**Does the router change my prompts?** Only very long tool outputs (over 24 KB by default), which are shortened as described in *What's inside*; your own messages and the system prompt are sent as they are. Turn it off in Settings if you need byte-exact tool results.
+
+**How close am I to a provider's daily limit?** `free-llm usage` (or the *Activity* page) shows today's requests and tokens per provider against the daily limit published on free-llm.com, and the pace you are on. Those limits are estimates: providers count in their own way, and the router switches to another provider anyway when one runs out.
+
+**A model I used is gone. Why?** When a free tier ends or a model stops being free, free-llm.com removes it from the catalog the same day, and the router stops sending requests to it. It appears as *retired* in the dashboard (and in `free-llm chain list` if one of your chains names it).
+
 **Does it work offline / with local models?** The catalog also lists local tools (Ollama, LM Studio…); the router itself focuses on hosted free APIs. You can run both side by side.
 
 ---
@@ -255,12 +298,15 @@ router/
   src/state.js            health, cooldowns, learned limits, stats (~/.free-llm/state.json)
   src/catalog.js          live catalog + quality priors
   src/setup.js            agent configuration
+  src/trim.js             tool-output trimming
+  src/proxy.js            HTTP(S) / SOCKS5 proxy support (no dependencies)
+  src/usage.js            usage and daily-limit report
   public/dashboard.html   the dashboard (no build step)
   public/i18n/            dashboard translations, one JSON file per language
-  test/                   npm test (router, filters and completion tests)
+  test/                   npm test (router, features, filters, completion and i18n tests)
 ```
 
-Environment: `FREE_LLM_HOME`, `FREE_LLM_PORT`, `FREE_LLM_HOST`, `FREE_LLM_API_KEY`, `FREE_LLM_MASTER_KEY`. Keys can also come from `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`… or `FREE_LLM_KEY_<PROVIDER_SLUG>`.
+Environment: `FREE_LLM_HOME`, `FREE_LLM_PORT`, `FREE_LLM_HOST`, `FREE_LLM_API_KEY`, `FREE_LLM_MASTER_KEY`, `FREE_LLM_PROXY`. Keys can also come from `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`… or `FREE_LLM_KEY_<PROVIDER_SLUG>`.
 
 The catalog format is public: [free-llm.com/catalog.json](https://free-llm.com/catalog.json). Found a new free provider or a wrong limit? [Submit it on free-llm.com](https://free-llm.com/submit) — once checked, it reaches every router the same day.
 
@@ -281,7 +327,7 @@ The router is small (plain Node.js, no dependencies, no build step) and easy to 
 
 <!--ROUTERCONTRIB:START-->
 <table>
-  <tr><td align="center" valign="top" width="14%"><a href="https://github.com/octo-patch"><img src="https://avatars.githubusercontent.com/u/266937838?v=4&s=80" width="64" height="64" alt="octo-patch"><br><sub><b>octo-patch</b></sub></a><br><sub title="MiniMax-M3.1-Flash in auto:reasoning routes, with a regression test">⚡ Router <a href="https://github.com/nejib1/Free-LLM/issues/40">#40</a></sub></td><td align="center" valign="top" width="14%"><a href="https://github.com/tridev-tej"><img src="https://avatars.githubusercontent.com/u/188414140?v=4&s=80" width="64" height="64" alt="tridev-tej"><br><sub><b>tridev-tej</b></sub></a><br><sub title="--json output for status, models and providers, with a CLI test">⚡ Router <a href="https://github.com/nejib1/Free-LLM/issues/43">#43</a> <a href="https://github.com/nejib1/Free-LLM/issues/45">#45</a></sub></td><td align="center" valign="top" width="14%"><a href="https://github.com/pvnpll"><img src="https://avatars.githubusercontent.com/u/279043762?v=4&s=80" width="64" height="64" alt="pvnpll"><br><sub><b>pvnpll</b></sub></a><br><sub title="SSH tunnel tip in doctor, status and dashboard">⚡ Router <a href="https://github.com/nejib1/Free-LLM/issues/46">#46</a> <a href="https://github.com/nejib1/Free-LLM/issues/50">#50</a></sub></td></tr>
+  <tr><td align="center" valign="top" width="14%"><a href="https://github.com/octo-patch"><img src="https://avatars.githubusercontent.com/u/266937838?v=4&s=80" width="64" height="64" alt="octo-patch"><br><sub><b>octo-patch</b></sub></a><br><sub title="MiniMax-M3.1-Flash in auto:reasoning routes, with a regression test">⚡ Router <a href="https://github.com/nejib1/Free-LLM/issues/40">#40</a></sub></td></tr>
 </table>
 <!--ROUTERCONTRIB:END-->
 
