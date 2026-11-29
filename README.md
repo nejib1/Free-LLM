@@ -332,6 +332,7 @@ Run open models on your own computer: no account, no limits other than your hard
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | C/C++ engine | Runs any GGUF, minimal dependencies |
 | [GPT4All](https://gpt4all.io/) | Desktop app | CPU-only, no GPU required, open source (no release since Feb 2025) |
 | [Jan.ai](https://jan.ai/) | Desktop app | Privacy-focused, 100% offline ChatGPT alternative |
+| [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) | Desktop app | Chat, image generation and file search on local GGUF models, OpenAI-compatible local API, AGPL-3.0 core |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | Single executable | Optimized for creative writing, GGUF |
 | [llamafile](https://github.com/mozilla-ai/llamafile) | Single executable | Multi-platform, combines llama.cpp + Cosmopolitan Libc |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio UI | Highly customizable, advanced local experimentation |
