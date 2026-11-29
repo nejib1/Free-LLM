@@ -10,6 +10,13 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ### November 29, 2026
 
+- 🆕 **[Volcengine Ark (ByteDance Doubao)](https://free-llm.com/provider/volcengine-ark)** — new free provider
+- 🆕 **[NLP Cloud](https://free-llm.com/provider/nlp-cloud)** — new free provider
+- 🆕 **[OrcaRouter](https://free-llm.com/provider/orcarouter)** — new free provider
+- 🆕 **[Baseten](https://free-llm.com/provider/baseten)** — new free provider
+- 🆕 **[Hanzo AI](https://free-llm.com/provider/hanzo)** — new free provider
+- 🆕 **[Modal](https://free-llm.com/provider/modal)** — new free provider
+- 🆕 **[Baichuan AI](https://free-llm.com/provider/baichuan)** — new free provider
 - 🆕 **[AxForge](https://free-llm.com/provider/axforge)** — new free provider
 - ➖ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — no longer free: GLM 5.3, GLM 5.2
 
