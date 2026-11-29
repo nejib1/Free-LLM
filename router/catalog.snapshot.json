@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-11-29T04:00:05+01:00",
-    "updated_at": "2026-11-28T14:03:02+01:00",
+    "generated_at": "2026-11-29T15:04:54+01:00",
+    "updated_at": "2026-11-29T13:29:34+01:00",
     "provider_count": 76,
-    "model_count": 419,
+    "model_count": 417,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -294,7 +294,7 @@
             "key_help_url": "https://free-llm.com/provider/amd-radeon-cloud-china",
             "models": [
                 {
-                    "id": null,
+                    "id": "GLM-5.3-Flash",
                     "name": "GLM-5.3-Flash",
                     "context": "See provider",
                     "key": "glm-5.3-flash",
@@ -303,7 +303,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "MiMo-V2.6-Flash",
                     "name": "MiMo-V2.6-Flash",
                     "context": "See provider",
                     "key": "mimo-v2.6-flash",
@@ -312,7 +312,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "Qwen3.8-Flash-Next",
                     "name": "Qwen3.8-Flash-Next",
                     "context": "See provider",
                     "key": "qwen3.8-flash-next",
@@ -321,7 +321,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "DeepSeek-V4.1-Flash",
                     "name": "DeepSeek-V4.1-Flash",
                     "context": "See provider",
                     "key": "deepseek-v4.1-flash",
@@ -330,7 +330,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "MiniCPM-V-4.7-35B-A3B",
                     "name": "MiniCPM-V-4.7-35B-A3B",
                     "context": "See provider",
                     "key": "minicpm-v-4.7-35b",
@@ -339,7 +339,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "Gemma-4-31B-IT",
                     "name": "Gemma-4-31B-IT",
                     "context": "See provider",
                     "key": "gemma-4-31b",
@@ -348,7 +348,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "Qwen3.8-27B",
                     "name": "Qwen3.8-27B",
                     "context": "See provider",
                     "key": "qwen3.8-27b",
@@ -623,7 +623,7 @@
             "key_help_url": "https://free-llm.com/provider/cheapllm",
             "models": [
                 {
-                    "id": null,
+                    "id": "deepseek-v4.1-flash-1017",
                     "name": "DeepSeek V4.1 Flash 1017",
                     "context": "131,072",
                     "key": "deepseek-v4.1-flash-1017",
@@ -1195,28 +1195,10 @@
                     "context_tokens": 262000
                 },
                 {
-                    "id": "zai-org/GLM-5.2",
-                    "name": "GLM 5.2",
-                    "context": "1M",
-                    "key": "glm-5.2",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "zai-org/GLM-5.3-Flash",
                     "name": "GLM 5.3 Flash",
                     "context": "1M",
                     "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "zai-org/GLM-5.3",
-                    "name": "GLM 5.3",
-                    "context": "1M",
-                    "key": "glm-5.3",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
@@ -4011,7 +3993,7 @@
             "key_help_url": "https://free-llm.com/provider/plugsky",
             "models": [
                 {
-                    "id": null,
+                    "id": "plugsky-micro",
                     "name": "plugsky-micro",
                     "context": "262,144",
                     "key": "plugsky-micro",
@@ -4020,7 +4002,7 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
+                    "id": "plugsky-lite",
                     "name": "plugsky-lite",
                     "context": "262,144",
                     "key": "plugsky-lite",
@@ -4405,8 +4387,8 @@
             "key_help_url": "https://free-llm.com/provider/runcrate",
             "models": [
                 {
-                    "id": null,
-                    "name": "DeepSeek V4.1 Flash (deepseek-ai/DeepSeek-V4.1-Flash)",
+                    "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+                    "name": "DeepSeek V4.1 Flash",
                     "context": "See provider",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
@@ -4414,8 +4396,8 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
-                    "name": "GLM 5.3 Flash (zai-org/GLM-5.3-Flash)",
+                    "id": "zai-org/GLM-5.3-Flash",
+                    "name": "GLM 5.3 Flash",
                     "context": "See provider",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
@@ -4423,8 +4405,8 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
-                    "name": "GLM 5.3 (zai-org/GLM-5.3)",
+                    "id": "zai-org/GLM-5.3",
+                    "name": "GLM 5.3",
                     "context": "See provider",
                     "key": "glm-5.3",
                     "kind": "chat",
@@ -4432,8 +4414,8 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
-                    "name": "gpt-oss 120B (openai/gpt-oss-120b)",
+                    "id": "openai/gpt-oss-120b",
+                    "name": "gpt-oss 120B",
                     "context": "See provider",
                     "key": "gpt-oss-120b",
                     "kind": "chat",
@@ -4441,8 +4423,8 @@
                     "context_tokens": null
                 },
                 {
-                    "id": null,
-                    "name": "Qwen3.8 Flash (Qwen/Qwen3.8-Flash)",
+                    "id": "Qwen/Qwen3.8-Flash",
+                    "name": "Qwen3.8 Flash",
                     "context": "See provider",
                     "key": "qwen3.8-flash",
                     "kind": "chat",
