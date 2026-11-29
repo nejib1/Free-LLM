@@ -1,0 +1,6 @@
+# One RSS or Atom feed per line. Replace with your own.
+https://hnrss.org/frontpage?points=150
+https://www.theverge.com/rss/index.xml
+https://feeds.arstechnica.com/arstechnica/index
+https://simonwillison.net/atom/everything/
+https://huggingface.co/blog/feed.xml

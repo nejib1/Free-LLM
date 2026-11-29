@@ -1,0 +1,3 @@
+openai>=1.40
+ddgs>=9.0
+trafilatura>=1.12

@@ -1,0 +1,3 @@
+openai>=1.40
+streamlit>=1.38
+pypdf>=4.0
