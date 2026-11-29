@@ -180,6 +180,18 @@ export const AGENTS = {
   },
   crush: {
     name: 'Crush',
+    file: () => path.join(process.env.XDG_CONFIG_HOME || path.join(H, '.config'), 'crush', 'crush.json'),
+    apply(cfg, { remove } = {}) {
+      const file = this.file();
+      const j = readJson(file) || { $schema: 'https://charm.land/crush.json' };
+      backupFile(file);
+      j.providers ||= {};
+      delete j.providers['free-llm'];
+      if (!remove) j.providers['free-llm'] = crushProvider(urls(cfg));
+      if (!Object.keys(j.providers).length) delete j.providers;
+      writeJson(file, j);
+      return { file, note: remove ? 'Crush config cleaned.' : 'Start `crush` and pick a "Free-LLM Router" model (ctrl+p → Switch model).' };
+    },
     launch: (cfg) => { const u = urls(cfg); return { cmd: 'crush', env: { OPENAI_API_BASE_URL: u.v1, OPENAI_API_KEY: u.key } }; },
   },
   goose: {
@@ -187,6 +199,18 @@ export const AGENTS = {
     launch: (cfg) => { const u = urls(cfg); return { cmd: 'goose', env: { GOOSE_PROVIDER: 'openai', OPENAI_HOST: u.root, OPENAI_BASE_PATH: 'v1/chat/completions', OPENAI_API_KEY: u.key, GOOSE_MODEL: 'auto:coding' } }; },
   },
 };
+
+/** Crush (charmbracelet/crush) custom provider block for ~/.config/crush/crush.json. */
+function crushProvider(u) {
+  const m = (id, name) => ({ id, name, context_window: 128000, default_max_tokens: 8192 });
+  return {
+    name: 'Free-LLM Router',
+    type: 'openai-compat',
+    base_url: u.v1,
+    api_key: u.key,
+    models: [m('auto:coding', 'Free · best for coding'), m('auto', 'Free · auto'), m('auto:smart', 'Free · most capable'), m('auto:fast', 'Free · fastest')],
+  };
+}
 
 /** Copy-paste instructions for everything (also used by the dashboard). */
 export function snippets(cfg) {
@@ -197,13 +221,19 @@ export function snippets(cfg) {
     { id: 'cursor', name: 'Cursor', kind: 'editor', text: `Settings → Models → OpenAI API Key\n  • API key:            ${u.key}\n  • Override base URL:  ${u.v1}\n  • Add model:          auto:coding\n\nNote: Cursor calls custom endpoints from its own servers, so a router on localhost\nis not reachable — run the router on a server, or expose it with a tunnel\n(e.g. cloudflared tunnel --url ${u.root}).` },
     { id: 'opencode', name: 'OpenCode', kind: 'agent', auto: true, cmd: 'free-llm setup opencode', text: 'free-llm setup opencode\nopencode   # then /models → "Free-LLM Router"' },
     { id: 'aider', name: 'Aider', kind: 'agent', auto: true, cmd: 'free-llm setup aider', text: `free-llm setup aider\n\n# or:\naider --openai-api-base ${u.v1} --openai-api-key ${u.key} --model openai/auto:coding` },
-    { id: 'cline', name: 'Cline / Roo Code / Kilo Code', kind: 'editor', text: `API Provider: OpenAI Compatible\nBase URL:     ${u.v1}\nAPI Key:      ${u.key}\nModel ID:     auto:coding` },
-    { id: 'continue', name: 'Continue', kind: 'editor', text: `# ~/.continue/config.yaml\nmodels:\n  - name: Free (auto)\n    provider: openai\n    model: auto:coding\n    apiBase: ${u.v1}\n    apiKey: ${u.key}\n    roles: [chat, edit, apply]\n  - name: Free autocomplete\n    provider: openai\n    model: auto:fast\n    apiBase: ${u.v1}\n    apiKey: ${u.key}\n    roles: [autocomplete]` },
-    { id: 'zed', name: 'Zed', kind: 'editor', text: `// settings.json — Zed talks to the router's Ollama-compatible API\n"language_models": {\n  "ollama": { "api_url": "${u.root}" }\n}\n// or OpenAI-compatible:\n"language_models": {\n  "openai_compatible": {\n    "Free-LLM": {\n      "api_url": "${u.v1}",\n      "available_models": [{ "name": "auto:coding", "max_tokens": 128000 }]\n    }\n  }\n}\n// API key: ${u.key}` },
+    { id: 'cline', name: 'Cline', kind: 'editor', text: `Cline → settings (gear icon) → API Configuration\n  • API Provider:  OpenAI Compatible\n  • Base URL:      ${u.v1}\n  • API Key:       ${u.key}\n  • Model ID:      auto:coding\n  • Model info:    tick "Supports images" only if you use auto:vision; context window 128000` },
+    { id: 'roo', name: 'Roo Code', kind: 'editor', text: `Roo Code → settings (gear icon) → Providers → add a profile\n  • API Provider:  OpenAI Compatible\n  • Base URL:      ${u.v1}\n  • API Key:       ${u.key}\n  • Model:         auto:coding\n(Optional: a second profile with auto:fast for cheap modes such as "Ask".)` },
+    { id: 'kilo', name: 'Kilo Code', kind: 'editor', text: `Kilo Code → settings (gear icon) → Providers\n  • API Provider:  OpenAI Compatible\n  • Base URL:      ${u.v1}\n  • API Key:       ${u.key}\n  • Model:         auto:coding` },
+    { id: 'continue', name: 'Continue', kind: 'editor', text: `# ~/.continue/config.yaml\nname: Free-LLM\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: Free (auto)\n    provider: openai\n    model: auto:coding\n    apiBase: ${u.v1}\n    apiKey: ${u.key}\n    roles: [chat, edit, apply]\n  - name: Free autocomplete\n    provider: openai\n    model: auto:fast\n    apiBase: ${u.v1}\n    apiKey: ${u.key}\n    roles: [autocomplete]` },
+    { id: 'zed', name: 'Zed', kind: 'editor', text: `// ~/.config/zed/settings.json — OpenAI-compatible provider\n"language_models": {\n  "openai_compatible": {\n    "Free-LLM": {\n      "api_url": "${u.v1}",\n      "available_models": [\n        { "name": "auto:coding", "display_name": "Free · coding", "max_tokens": 128000, "capabilities": { "tools": true, "images": false, "parallel_tool_calls": false, "prompt_cache_key": false } },\n        { "name": "auto:fast", "display_name": "Free · fast", "max_tokens": 128000 }\n      ]\n    }\n  }\n}\n// Then Agent panel → settings → Free-LLM → paste the API key: ${u.key}\n\n// Or through the router's Ollama-compatible API (no key needed on localhost):\n"language_models": { "ollama": { "api_url": "${u.root}" } }` },
     { id: 'jetbrains', name: 'JetBrains AI Assistant', kind: 'editor', text: `Settings → Tools → AI Assistant → Models → Third-party AI providers\n  • Provider: OpenAI-compatible (LM Studio) or Ollama\n  • URL: ${u.v1}  (Ollama: ${u.root})\n  • API key: ${u.key}` },
     { id: 'qwen', name: 'Qwen Code', kind: 'agent', text: `OPENAI_BASE_URL=${u.v1} OPENAI_API_KEY=${u.key} OPENAI_MODEL=auto:coding qwen\n# or: free-llm launch qwen` },
-    { id: 'goose', name: 'Goose', kind: 'agent', text: 'free-llm launch goose' },
-    { id: 'openwebui', name: 'Open WebUI / LibreChat / LobeChat', kind: 'app', text: `Admin → Connections → OpenAI API\n  • URL: ${u.v1}\n  • Key: ${u.key}\n(Open WebUI in Docker: use http://host.docker.internal:${cfg.port}/v1)` },
+    { id: 'goose', name: 'Goose', kind: 'agent', text: `free-llm launch goose\n\n# or permanently, in ~/.config/goose/config.yaml:\nGOOSE_PROVIDER: openai\nGOOSE_MODEL: auto:coding\nOPENAI_HOST: ${u.root}\nOPENAI_BASE_PATH: v1/chat/completions\n# and the key in your shell profile (or \`goose configure\`):\nexport OPENAI_API_KEY=${u.key}` },
+    { id: 'crush', name: 'Crush', kind: 'agent', auto: true, cmd: 'free-llm setup crush', text: `free-llm setup crush\n\n# or add to ~/.config/crush/crush.json:\n${JSON.stringify({ providers: { 'free-llm': crushProvider(u) } }, null, 2)}\n# Older Crush versions use "type": "openai" instead of "openai-compat".` },
+    { id: 'gemini', name: 'Gemini CLI', kind: 'agent', uncertain: true, text: `Gemini CLI only speaks Google's own Gemini API, not the OpenAI or Anthropic\nformat, so it cannot use the router directly.\n\nUse Qwen Code instead: it is a fork of Gemini CLI (same interface and commands)\nthat accepts any OpenAI-compatible endpoint:\n  npm install -g @qwen-code/qwen-code\n  free-llm launch qwen\n\nOr keep Gemini CLI on its own free tier: add your Gemini key to the router too\n(free-llm keys add gemini <key>) so other tools can share it.` },
+    { id: 'openwebui', name: 'Open WebUI', kind: 'app', text: `Admin Panel → Settings → Connections → OpenAI API → +\n  • URL: ${u.v1}\n  • Key: ${u.key}\n(Open WebUI in Docker: use http://host.docker.internal:${cfg.port}/v1 and start the router with --host 0.0.0.0)\n\n# or when starting the container:\ndocker run -d -p 3000:8080 \\\n  -e OPENAI_API_BASE_URL=http://host.docker.internal:${cfg.port}/v1 \\\n  -e OPENAI_API_KEY=${u.key} \\\n  --add-host=host.docker.internal:host-gateway \\\n  ghcr.io/open-webui/open-webui:main` },
+    { id: 'librechat', name: 'LibreChat', kind: 'app', text: `# librechat.yaml\nendpoints:\n  custom:\n    - name: "Free-LLM"\n      apiKey: "${u.key}"\n      baseURL: "http://host.docker.internal:${cfg.port}/v1"   # LibreChat in Docker; else ${u.v1}\n      models:\n        default: ["auto", "auto:coding", "auto:smart", "auto:fast"]\n        fetch: true\n      titleConvo: true\n      titleModel: "auto:fast"\n      modelDisplayLabel: "Free-LLM"\n# Docker: start the router with --host 0.0.0.0 so the container can reach it.` },
+    { id: 'lobechat', name: 'LobeChat / other chat apps', kind: 'app', text: `Settings → Language Model → OpenAI\n  • API Proxy Address (base URL): ${u.v1}\n  • API Key: ${u.key}\n  • Model list: auto, auto:coding, auto:smart, auto:fast (or click "fetch models")` },
     { id: 'mcp', name: 'MCP (Claude Code, Cursor, ChatGPT…)', kind: 'mcp', text: `# Claude Code: give it free models as tools ("second opinion")\nclaude mcp add --transport http free-llm ${u.root}/mcp --header "Authorization: Bearer ${u.key}"\n\n# generic MCP JSON\n{ "mcpServers": { "free-llm": { "type": "http", "url": "${u.root}/mcp", "headers": { "Authorization": "Bearer ${u.key}" } } } }` },
     { id: 'python', name: 'Python (OpenAI SDK)', kind: 'code', text: `from openai import OpenAI\n\nclient = OpenAI(base_url="${u.v1}", api_key="${u.key}")\nr = client.chat.completions.create(\n    model="auto",  # or auto:coding, auto:fast, deepseek-v4-flash, …\n    messages=[{"role": "user", "content": "Hello!"}],\n)\nprint(r.choices[0].message.content)` },
     { id: 'node', name: 'JavaScript (OpenAI SDK)', kind: 'code', text: `import OpenAI from "openai";\n\nconst client = new OpenAI({ baseURL: "${u.v1}", apiKey: "${u.key}" });\nconst r = await client.chat.completions.create({\n  model: "auto",\n  messages: [{ role: "user", content: "Hello!" }],\n});\nconsole.log(r.choices[0].message.content);` },

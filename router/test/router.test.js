@@ -16,6 +16,7 @@ let base;
 let KEY;
 let server;
 
+const HIDDEN = new Set(); // models the mock catalog stops listing (retired-model tests)
 const MODELS = ['ok-model', 'rl-model', 'quota-model', 'err-model', 'gone-model', 'empty-model', 'strict-model', 'json-model', 'think-model', 'tool-model', 'texttool-model', 'slow-model'];
 
 function catalog() {
@@ -26,7 +27,7 @@ function catalog() {
   });
   return {
     schema_version: 2, generated_at: new Date().toISOString(),
-    providers: [prov('alpha', MODELS), prov('beta', ['ok-model', 'emb-model']), prov('badkey', ['ok-model'])],
+    providers: [prov('alpha', MODELS.filter((m) => !HIDDEN.has(m))), prov('beta', ['ok-model', 'emb-model']), prov('badkey', ['ok-model'])],
   };
 }
 
@@ -464,4 +465,205 @@ test('dashboard translations are listed in the page and served from /i18n/', asy
   assert.equal((await fetch(base + '/i18n/..%2Fdashboard.json')).status === 200, false);
   assert.equal((await fetch(base + '/i18n/xx.json')).status, 404);
   assert.ok(html.includes('free-llm start --host 0.0.0.0'));
+});
+
+// ---------- 1.4.0: chains, ready models, trimming, retired models, proxies, usage ----------
+
+async function getJson(p) {
+  return fetch(base + p, { headers: { authorization: `Bearer ${KEY}` } }).then((x) => x.json());
+}
+
+test('named chain: walked in order, then normal routing; strict chains stop; unknown chains 404', async () => {
+  await post('/admin/api/reset-cooldowns', {});
+  const set = await settings({ chains: { mine: ['alpha/err-model', 'alpha/gone-model', 'beta/ok-model'], strict: { models: ['alpha/err-model'], fallback: false } } });
+  assert.equal(set.status, 200, set.text);
+  const r = await post('/v1/chat/completions', { model: 'chain:mine', messages: [{ role: 'user', content: 'chain please' }] });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.choices[0].message.content, 'Hello from ok-model');
+  const log = (await getJson('/admin/api/logs?n=5')).requests.find((x) => x.requested === 'chain:mine');
+  assert.equal(log.plan, 'chain:mine');
+  assert.deepEqual(log.attempts.map((a) => a.target), ['alpha/err-model', 'alpha/gone-model', 'beta/ok-model']);
+  // auto:<name> reaches the chain too
+  const viaAuto = await post('/v1/chat/completions', { model: 'auto:mine', messages: [{ role: 'user', content: 'x' }] });
+  assert.equal(viaAuto.status, 200);
+  await post('/admin/api/reset-cooldowns', {});
+  const strict = await post('/v1/chat/completions', { model: 'chain:strict', messages: [{ role: 'user', content: 'x' }] });
+  assert.equal(strict.status, 503);
+  assert.match(strict.json.error.message, /err-model/);
+  assert.doesNotMatch(strict.json.error.message, /ok-model/);
+  const unknown = await post('/v1/chat/completions', { model: 'chain:nope', messages: [{ role: 'user', content: 'x' }] });
+  assert.equal(unknown.status, 404);
+  assert.match(unknown.json.error.message, /Unknown chain 'nope'/);
+  const bad = await settings({ chains: { 'no spaces allowed': ['a'] } });
+  assert.equal(bad.status, 400);
+  const models = await getJson('/v1/models');
+  assert.ok(models.data.some((m) => m.id === 'chain:mine' && /alpha\/err-model → alpha\/gone-model → beta\/ok-model → auto/.test(m.description)));
+});
+
+test('chains admin API: add, describe, remove', async () => {
+  const add = await post('/admin/api/chains', { name: 'fast2', models: ['beta/ok-model', 'nosuch/model', 'alpha/ok-model'] });
+  assert.equal(add.status, 200, add.text);
+  assert.deepEqual(add.json.chain.entries.map((e) => e.status), ['ready', 'unknown provider', 'ready']);
+  const list = await getJson('/admin/api/chains');
+  assert.ok(list.chains.some((c) => c.name === 'fast2'));
+  assert.equal((await post('/admin/api/chains', { name: 'x y', models: ['a'] })).status, 400);
+  const del = await fetch(base + '/admin/api/chains', { method: 'DELETE', headers: { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ name: 'fast2' }) });
+  assert.equal(del.status, 200);
+  assert.ok(!(await getJson('/admin/api/chains')).chains.some((c) => c.name === 'fast2'));
+});
+
+test('/v1/models?ready=1 lists only models that can answer now, with capability flags', async () => {
+  await post('/admin/api/models/toggle', { provider: 'alpha', model: 'tool-model', enabled: true });
+  await post('/admin/api/reset-cooldowns', {});
+  await settings({ chain: ['alpha/rl-model', 'beta/ok-model'], strategy: 'order' });
+  await post('/v1/chat/completions', { model: 'auto', messages: [{ role: 'user', content: 'cool rl-model down' }] });
+  const all = await getJson('/v1/models');
+  const ready = await getJson('/v1/models?ready=1');
+  assert.ok(all.data.some((m) => m.id === 'rl-model'));
+  assert.ok(!ready.data.some((m) => m.id === 'rl-model'), 'rate-limited model is not ready');
+  assert.ok(ready.data.some((m) => m.id === 'ok-model' && m.ready === true));
+  const tool = all.data.find((m) => m.id === 'tool-model');
+  assert.deepEqual(Object.keys(tool.capabilities).sort(), ['reasoning', 'tools', 'vision']);
+  assert.equal(tool.capabilities.tools, true, 'learned from a real tool call');
+  assert.equal(tool.context_length, 128000);
+  assert.ok('max_output_tokens' in tool);
+  const full = await getJson('/v1/models?all=1&ready=1');
+  assert.ok(full.data.some((m) => m.id === 'beta/ok-model' && m.ready));
+  assert.ok(!full.data.some((m) => m.id === 'alpha/rl-model'));
+});
+
+test('long tool outputs are trimmed before reaching the provider, and the saving is reported', async () => {
+  await settings({ chain: ['beta/ok-model'], strategy: 'order' });
+  const huge = '\u001b[32mPASS\u001b[0m test\n'.repeat(20) + Array.from({ length: 6000 }, (_, i) => `log line ${i} ${'z'.repeat(40)}`).join('\n') + '\nFINAL: 3 failed';
+  const messages = [
+    { role: 'user', content: 'run the tests' },
+    { role: 'assistant', content: null, tool_calls: [{ id: 'c1', type: 'function', function: { name: 'Bash', arguments: '{"command":"npm test"}' } }] },
+    { role: 'tool', tool_call_id: 'c1', content: huge },
+    { role: 'assistant', content: 'Some failed.' },
+    { role: 'user', content: 'U'.repeat(60000) },
+  ];
+  const r = await post('/v1/chat/completions', { model: 'auto', messages });
+  assert.equal(r.status, 200, r.text);
+  const sent = mock.calls.at(-1).body.messages;
+  const tool = sent.find((m) => m.role === 'tool');
+  assert.ok(tool.content.length < 30 * 1024, `tool output sent: ${tool.content.length} bytes`);
+  assert.match(tool.content, /trimmed by Free-LLM Router/);
+  assert.match(tool.content, /FINAL: 3 failed$/);
+  assert.doesNotMatch(tool.content, /\u001b\[/);
+  assert.equal(sent.at(-1).content, 'U'.repeat(60000), 'the user message is never trimmed');
+  const log = (await getJson('/admin/api/logs?n=3')).requests[0];
+  assert.ok(log.trim_saved_bytes > 200000);
+  const stats = await getJson('/admin/api/stats?days=1');
+  assert.ok(stats.totals.trim_saved_bytes > 200000);
+  // off switch
+  await settings({ trim_tool_outputs: { enabled: false } });
+  await post('/v1/chat/completions', { model: 'auto', messages });
+  assert.equal(mock.calls.at(-1).body.messages.find((m) => m.role === 'tool').content.length, huge.length);
+  await settings({ trim_tool_outputs: { enabled: true } });
+});
+
+test('usage report: today per provider vs daily limits, per model rows', async () => {
+  const u = await getJson('/admin/api/usage?days=7');
+  assert.ok(u.days.length >= 1);
+  const beta = u.today.providers.find((p) => p.provider === 'beta');
+  assert.ok(beta.requests > 0 && beta.tokens > 0);
+  assert.ok('limit_requests' in beta && 'projected_tokens' in beta);
+  assert.ok(u.rows.some((r) => r.provider === 'beta' && r.model === 'ok-model'));
+});
+
+test('a model the live catalog drops is retired: not routed, shown as retired, revived if listed again', async () => {
+  HIDDEN.add('think-model');
+  await post('/admin/api/catalog/refresh', {});
+  const models = (await getJson('/admin/api/models')).models;
+  const m = models.find((x) => x.id === 'alpha/think-model');
+  assert.equal(m?.status, 'retired');
+  assert.ok(m.retired_since);
+  const st = await import('../src/state.js');
+  assert.equal(st.isRetired('alpha', 'think-model'), true);
+  // even an older catalog that still lists it (cache, bundled snapshot) does not bring it back
+  const { allTargets } = await import('../src/router.js');
+  const { loadConfig } = await import('../src/config.js');
+  assert.ok(!allTargets(loadConfig()).some((t) => t.model.id === 'think-model'));
+  const status = await getJson('/admin/api/status');
+  assert.ok(status.retired >= 1);
+  HIDDEN.delete('think-model');
+  await post('/admin/api/catalog/refresh', {});
+  assert.equal(st.isRetired('alpha', 'think-model'), false);
+  assert.notEqual((await getJson('/admin/api/models')).models.find((x) => x.id === 'alpha/think-model')?.status, 'retired');
+});
+
+test('per-provider SOCKS5 proxy: provider requests go through it, the password is never shown', async () => {
+  const { startSocks5 } = await import('./proxies.js');
+  const s5 = await startSocks5({ user: 'me', pass: 'secret' });
+  try {
+    await settings({ chain: ['beta/ok-model'], strategy: 'order', provider_proxies: { beta: `socks5://me:secret@127.0.0.1:${s5.port}` } });
+    const view = await getJson('/admin/api/settings');
+    assert.equal(view.provider_proxies.beta, `socks5://me:••••@127.0.0.1:${s5.port}`);
+    const r = await post('/v1/chat/completions', { model: 'beta/ok-model', messages: [{ role: 'user', content: 'via proxy' }] });
+    assert.equal(r.status, 200, r.text);
+    assert.equal(s5.seen.filter((x) => x.kind === 'connect').length, 1);
+    // saving the settings page back (password masked) keeps the real password
+    await settings({ provider_proxies: view.provider_proxies });
+    const again = await post('/v1/chat/completions', { model: 'beta/ok-model', messages: [{ role: 'user', content: 'via proxy 2' }] });
+    assert.equal(again.status, 200, again.text);
+    assert.equal(s5.seen.filter((x) => x.kind === 'connect').length, 2);
+    assert.equal((await settings({ proxy: 'ftp://nope' })).status, 400);
+  } finally {
+    await settings({ provider_proxies: {} });
+    s5.server.close();
+  }
+  const r = await post('/v1/chat/completions', { model: 'beta/ok-model', messages: [{ role: 'user', content: 'direct again' }] });
+  assert.equal(r.status, 200);
+});
+
+test('setup crush writes and removes its provider block', async () => {
+  const { AGENTS, snippets } = await import('../src/setup.js');
+  const { loadConfig } = await import('../src/config.js');
+  const cfg = loadConfig();
+  const file = AGENTS.crush.file();
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ providers: { mine: { type: 'openai' } }, options: { debug: true } }));
+  AGENTS.crush.apply(cfg, {});
+  let j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(j.providers['free-llm'].api_key, cfg.api_key);
+  assert.equal(j.providers.mine.type, 'openai');
+  AGENTS.crush.apply(cfg, { remove: true });
+  j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(j.providers['free-llm'], undefined);
+  assert.equal(j.options.debug, true);
+  const ids = snippets(cfg).map((x) => x.id);
+  for (const id of ['cline', 'roo', 'kilo', 'continue', 'goose', 'crush', 'gemini', 'zed', 'openwebui', 'librechat']) assert.ok(ids.includes(id), id);
+});
+
+test('cli: chain add/list/rm, models --ready, usage --json', async () => {
+  const { spawn } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const bin = fileURLToPath(new URL('../bin/free-llm.js', import.meta.url));
+  const run = (args, env = {}) => new Promise((resolve) => {
+    const child = spawn(process.execPath, [bin, ...args], { env: { ...process.env, FREE_LLM_HOME: HOME, HOME, FREE_LLM_NO_ENV_IMPORT: '1', NO_COLOR: '1', ...env } });
+    let stdout = '';
+    child.stdout.on('data', (d) => { stdout += d; });
+    child.on('close', (status) => resolve({ status, stdout }));
+  });
+  const live = { FREE_LLM_PORT: String(server.address().port) };
+  const add = await run(['chain', 'add', 'clitest', 'beta/ok-model,', 'alpha/ok-model', '--no-fallback'], live);
+  assert.equal(add.status, 0, add.stdout);
+  assert.match(add.stdout, /chain:clitest/);
+  const r = await post('/v1/chat/completions', { model: 'chain:clitest', messages: [{ role: 'user', content: 'x' }] });
+  assert.equal(r.status, 200, 'the running router uses the new chain right away');
+  const list = await run(['chain', 'list', '--json'], live);
+  const c = JSON.parse(list.stdout).chains.find((x) => x.name === 'clitest');
+  assert.deepEqual(c.models, ['beta/ok-model', 'alpha/ok-model']);
+  assert.equal(c.fallback, false);
+  const rm = await run(['chain', 'rm', 'clitest'], live);
+  assert.equal(rm.status, 0, rm.stdout);
+  assert.equal((await post('/v1/chat/completions', { model: 'chain:clitest', messages: [{ role: 'user', content: 'x' }] })).status, 404);
+  const usage = await run(['usage', '--json'], live);
+  assert.equal(usage.status, 0);
+  assert.ok(Array.isArray(JSON.parse(usage.stdout).today.providers));
+  const ready = await run(['models', '--ready', '--json']);
+  assert.equal(ready.status, 0);
+  assert.ok(JSON.parse(ready.stdout).data.every((m) => m.ready !== false));
+  const bad = await run(['chain', 'add', 'only-name']);
+  assert.equal(bad.status, 1);
 });

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PATHS } from './config.js';
 import { USER_AGENT, modelKey } from './util.js';
+import { fetchVia, proxyFor } from './proxy.js';
+import * as st from './state.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SNAPSHOT = path.join(HERE, '..', 'catalog.snapshot.json');
@@ -87,8 +89,8 @@ let current = null;
 let lastFetchAttempt = 0;
 let lastError = null;
 
-async function fetchJson(url) {
-  const r = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+async function fetchJson(url, proxy = null) {
+  const r = await fetchVia(proxy, url, { headers: { 'user-agent': USER_AGENT, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status} from ${url}`);
   const d = await r.json();
   if (!Array.isArray(d.providers) || !d.providers.length) throw new Error(`No providers in ${url}`);
@@ -99,9 +101,18 @@ function readFileJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
 
+/** A catalog entry that says it is no longer free (forward-compatible flags). */
+export function flaggedRetired(m) {
+  return m.retired === true || m.free === false || /^(retired|deprecated|removed|paid)$/i.test(String(m.status || ''));
+}
+
+const boolOrNull = (v) => (v === true || v === false ? v : null);
+const posInt = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.round(Number(v)) : null);
+
 export function buildIndex(raw, source) {
   const providers = new Map();
   const models = [];
+  const retired = [];
   for (const p of raw.providers || []) {
     const base = p.openai_base_url || (p.openai_compatible !== false ? p.base_url : null);
     const prov = {
@@ -125,6 +136,7 @@ export function buildIndex(raw, source) {
     };
     for (const m of p.models || []) {
       if (!m.id) continue;
+      if (flaggedRetired(m)) { retired.push({ provider: p.slug, id: m.id, name: m.name || m.id }); continue; }
       const model = {
         provider: p.slug,
         id: m.id,
@@ -133,6 +145,9 @@ export function buildIndex(raw, source) {
         kind: m.kind || 'chat',
         vision: Boolean(m.vision),
         ctx: m.context_tokens || null,
+        // Optional capability fields; null = not stated (the router learns them with use).
+        tools: boolOrNull(m.tools ?? m.tool_calling ?? m.function_calling),
+        maxOutput: posInt(m.max_output_tokens ?? m.max_output),
         reasoning: isReasoning(m.id, m.name || ''),
         quality: qualityPrior(m.id, m.name || ''),
         coding: codingPrior(m.id, m.name || ''),
@@ -149,8 +164,11 @@ export function buildIndex(raw, source) {
     loadedAt: new Date().toISOString(),
     providers,
     models,
+    retired,
   };
 }
+
+const idsOf = (index) => new Set((index?.models || []).map((m) => `${m.provider}|${m.id}`));
 
 /** Load from disk cache immediately (fast start), then refresh from the network. */
 export async function loadCatalog(cfg, { force = false } = {}) {
@@ -175,9 +193,17 @@ export async function refreshCatalog(cfg) {
   const urls = [cfg.catalog?.url || 'https://free-llm.com/catalog.json', MIRROR];
   for (const url of urls) {
     try {
-      const raw = await fetchJson(url);
+      const raw = await fetchJson(url, proxyFor(cfg, null));
       fs.writeFileSync(PATHS.catalog, JSON.stringify(raw));
+      const prev = current;
       current = buildIndex(raw, url.includes('free-llm.com') ? 'free-llm.com (live)' : url === MIRROR ? 'GitHub mirror' : 'custom catalog');
+      // Only the primary catalog decides what is retired: the mirror can lag behind.
+      if (url !== MIRROR) {
+        const names = {};
+        for (const m of prev?.models || []) names[`${m.provider}|${m.id}`] = m.name;
+        for (const m of current.retired) names[`${m.provider}|${m.id}`] = m.name;
+        st.noteCatalogChange(idsOf(prev), idsOf(current), names, current.retired.map((m) => `${m.provider}|${m.id}`));
+      }
       lastError = null;
       return current;
     } catch (e) {
@@ -198,6 +224,7 @@ export function catalogStatus() {
     loaded_at: current?.loadedAt || null,
     providers: current?.providers.size || 0,
     models: current?.models.length || 0,
+    retired: st.retiredList().length,
     last_fetch_attempt: lastFetchAttempt ? new Date(lastFetchAttempt).toISOString() : null,
     last_error: lastError,
   };

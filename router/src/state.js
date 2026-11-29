@@ -13,14 +13,19 @@ const S = {
   keys: {}, // "prov|key" → { invalid_until, rl: {remaining_requests, reset_at, ...} }
   days: {}, // "YYYY-MM-DD" → { requests, ok, fail, tokens_in, tokens_out, by_model: {"prov/model": {...}} }
   sticky: {}, // conversation hash → { target, until }
+  retired: {}, // "prov|model" → { since, name, reason } — no longer listed as free by the live catalog
 };
+const RETIRED_KEEP_DAYS = 90; // forget a retired model (and what was learned about it) after this
 let dirty = false;
 
 export function loadState() {
   try {
     const d = JSON.parse(fs.readFileSync(PATHS.state, 'utf8'));
+    const pending = S.retired; // a catalog refresh may already have run in this process
     Object.assign(S, d);
+    S.retired = { ...(d.retired || {}), ...pending };
   } catch { /* fresh start */ }
+  pruneRetired();
   const keep = Object.keys(S.days).sort().slice(-MAX_DAYS);
   for (const k of Object.keys(S.days)) if (!keep.includes(k)) delete S.days[k];
 }
@@ -57,6 +62,84 @@ function keyFacts(p, k) {
 }
 function today() {
   return (S.days[dayKey()] ||= { requests: 0, ok: 0, fail: 0, tokens_in: 0, tokens_out: 0, by_model: {}, by_provider: {} });
+}
+
+// ---------- retired models ----------
+
+/**
+ * Called with the model ids ("prov|model") of the previous catalog and the new
+ * live one. Models that disappeared are retired: the router stops routing to
+ * them even if an older cached or bundled catalog still lists them. A model that
+ * comes back is un-retired. `explicit` lists models the catalog itself flags as
+ * retired / no longer free.
+ */
+export function noteCatalogChange(prevIds, nextIds, names = {}, explicit = []) {
+  const t = now();
+  const next = nextIds instanceof Set ? nextIds : new Set(nextIds);
+  let changed = 0;
+  for (const id of next) if (S.retired[id]) { delete S.retired[id]; changed++; }
+  for (const id of prevIds || []) {
+    if (next.has(id) || S.retired[id]) continue;
+    S.retired[id] = { since: t, name: names[id] || null, reason: 'no longer listed as free' };
+    changed++;
+  }
+  for (const id of explicit) {
+    if (S.retired[id]) continue;
+    S.retired[id] = { since: t, name: names[id] || null, reason: 'no longer free' };
+    changed++;
+  }
+  if (changed) dirty = true;
+  return changed;
+}
+
+export function isRetired(p, m) {
+  return Boolean(S.retired[mk(p, m)]);
+}
+
+export function retiredList() {
+  return Object.entries(S.retired).map(([id, v]) => {
+    const i = id.indexOf('|');
+    return { provider: id.slice(0, i), model: id.slice(i + 1), ...v };
+  });
+}
+
+function pruneRetired() {
+  const cut = now() - RETIRED_KEEP_DAYS * 86400e3;
+  for (const [id, v] of Object.entries(S.retired)) {
+    if ((v.since || 0) >= cut) continue;
+    delete S.retired[id];
+    delete S.models[id];
+    for (const k of Object.keys(S.targets)) if (k.startsWith(id + '|')) delete S.targets[k];
+    dirty = true;
+  }
+}
+
+/** Remember that a model really answered with a tool call (shown as a capability). */
+export function recordToolsOk(p, m) {
+  const mf = modelFacts(p, m);
+  if (!mf.tools_ok || now() - mf.tools_ok > 3600e3) { mf.tools_ok = now(); dirty = true; }
+}
+
+/** What we know about a model's tool calling: true, false or null (unknown). */
+export function toolsKnown(p, m) {
+  const mf = S.models[mk(p, m)];
+  if (!mf) return null;
+  if (mf.no_tools_until > now()) return false;
+  return mf.tools_ok ? true : null;
+}
+
+/** Bytes removed from tool outputs today (see trim.js). */
+export function recordTrim(savedBytes, n = 1) {
+  if (!savedBytes) return;
+  const d = today();
+  d.trim_saved_bytes = (d.trim_saved_bytes || 0) + savedBytes;
+  d.trim_count = (d.trim_count || 0) + n;
+  dirty = true;
+}
+
+/** Raw per-day records (read-only copy), oldest first, for the usage view. */
+export function dayRecords(days = 7) {
+  return Object.keys(S.days).sort().slice(-days).map((k) => ({ day: k, ...structuredClone(S.days[k]) }));
 }
 
 // ---------- queries used by the router ----------
@@ -264,7 +347,7 @@ function pct(arr, q) {
 
 export function stats(days = 7) {
   const keys = Object.keys(S.days).sort().slice(-days);
-  const series = keys.map((k) => ({ day: k, requests: S.days[k].requests, ok: S.days[k].ok, fail: S.days[k].fail, tokens_in: S.days[k].tokens_in, tokens_out: S.days[k].tokens_out }));
+  const series = keys.map((k) => ({ day: k, requests: S.days[k].requests, ok: S.days[k].ok, fail: S.days[k].fail, tokens_in: S.days[k].tokens_in, tokens_out: S.days[k].tokens_out, trim_saved_bytes: S.days[k].trim_saved_bytes || 0 }));
   const agg = {};
   const prov = {};
   for (const k of keys) {
@@ -281,7 +364,7 @@ export function stats(days = 7) {
   }
   const models = Object.entries(agg).map(([id, a]) => ({ id, requests: a.requests, ok: a.ok, fail: a.fail, tokens_in: a.tokens_in, tokens_out: a.tokens_out, p50: pct(a.lat, 0.5), p95: pct(a.lat, 0.95), errors: a.errors }))
     .sort((x, y) => y.requests - x.requests);
-  const tot = series.reduce((a, d) => ({ requests: a.requests + d.requests, ok: a.ok + d.ok, fail: a.fail + d.fail, tokens: a.tokens + d.tokens_in + d.tokens_out }), { requests: 0, ok: 0, fail: 0, tokens: 0 });
+  const tot = series.reduce((a, d) => ({ requests: a.requests + d.requests, ok: a.ok + d.ok, fail: a.fail + d.fail, tokens: a.tokens + d.tokens_in + d.tokens_out, trim_saved_bytes: a.trim_saved_bytes + d.trim_saved_bytes }), { requests: 0, ok: 0, fail: 0, tokens: 0, trim_saved_bytes: 0 });
   return { days: series, models, providers: prov, totals: tot };
 }
 

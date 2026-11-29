@@ -14,10 +14,12 @@ if (major < 18) {
 }
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const { loadConfig, saveConfig, configExists, addKey, removeKey, providerKeys, providerCfg, providerAccountId, hostOf, PATHS, STRATEGIES } = await import('../src/config.js');
+const { loadConfig, saveConfig, configExists, addKey, removeKey, providerKeys, providerCfg, providerAccountId, hostOf, PATHS, STRATEGIES, CHAIN_NAME_RE, chainDef } = await import('../src/config.js');
 const { loadCatalog, catalog, catalogStatus, refreshCatalog, recommendScore } = await import('../src/catalog.js');
 const st = await import('../src/state.js');
-const { runChat, allTargets, listModels, PROFILES } = await import('../src/router.js');
+const { runChat, allTargets, listModels, PROFILES, describeChain } = await import('../src/router.js');
+const { parseProxy, proxyFor, redact } = await import('../src/proxy.js');
+const { usageReport } = await import('../src/usage.js');
 const { testKey } = await import('../src/upstream.js');
 const { AGENTS, snippets, urls, sshTunnelHint } = await import('../src/setup.js');
 const { VERSION, sleep, fmtMs } = await import('../src/util.js');
@@ -41,7 +43,7 @@ for (let i = 0; i < argv.length; i++) {
   if (a.startsWith('--')) {
     const [k, v] = a.slice(2).split('=');
     if (v !== undefined) flags[k] = v;
-    else if (argv[i + 1] && !argv[i + 1].startsWith('-') && ['port', 'host', 'label', 'account-id', 'model', 'days'].includes(k)) flags[k] = argv[++i];
+    else if (argv[i + 1] && !argv[i + 1].startsWith('-') && ['port', 'host', 'label', 'account-id', 'model', 'days', 'provider'].includes(k)) flags[k] = argv[++i];
     else flags[k] = true;
   } else if (a === '-h') flags.help = true;
   else if (a === '-v') flags.version = true;
@@ -106,7 +108,7 @@ async function testProviderKey(cfg, prov, keyId) {
   const value = providerKeys(cfg, prov.slug, hostOf(prov.base)).find((k) => k.id === keyId)?.value;
   if (!value) return { ok: false, ms: 0, error: 'key blocked: the provider address changed since you added it (see free-llm doctor)' };
   const model = prov.models.find((m) => m.kind === 'chat') || prov.models[0];
-  return testKey({ provider: prov, model, key: { id: keyId, value, anonymous: false }, accountId: providerAccountId(cfg, prov.slug) });
+  return testKey({ provider: prov, model, key: { id: keyId, value, anonymous: false }, accountId: providerAccountId(cfg, prov.slug), proxy: proxyFor(cfg, prov.slug) });
 }
 
 // ---------- commands ----------
@@ -130,20 +132,25 @@ ${bold('Keys & providers')}
   free-llm keys test [provider] check that your keys work
 
 ${bold('Use it')}
-  free-llm setup <agent> [--default] [--remove]   claude | codex | opencode | aider | all
+  free-llm setup <agent> [--default] [--remove]   claude | codex | opencode | aider | crush | all
   free-llm launch <agent> [-- args]               run claude / codex / opencode / aider / qwen / goose / crush on free models
-  free-llm connect [tool]       copy-paste settings for Cursor, Cline, Continue, Zed, Open WebUI, SDKs…
+  free-llm connect [tool]       copy-paste settings: cline, roo, kilo, continue, zed, goose, crush,
+                                gemini, openwebui, librechat, cursor, jetbrains, SDKs…
   free-llm chat ["question"] [--model auto:coding]   quick chat in the terminal
-  free-llm models [--all] [--json]  models you can use now
+  free-llm models [--all] [--ready] [--json]  models (--ready: only those that can answer right now)
+  free-llm chain add <name> <provider/model>…  your own fallback order, used as model chain:<name>
+  free-llm chain list [--json] | chain rm <name>   [--no-fallback: never go beyond the chain]
+  free-llm usage [--days 7] [--json]   tokens per provider and model, today vs free daily limits
 
 ${bold('Maintenance')}
   free-llm doctor               diagnose problems
   free-llm update               refresh the model catalog now (it also refreshes on its own)
   free-llm service install      start automatically at login (systemd / launchd)
   free-llm config               where files live, current settings
+  free-llm proxy [set <url> [--provider p] | off [--provider p]]   outgoing HTTP(S)/SOCKS5 proxy
   free-llm completion <shell>   tab completion: bash | zsh | fish (e.g. source <(free-llm completion bash))
 
-Model names you can send: ${Object.keys(PROFILES).join(', ')}, any model id (e.g. deepseek-v4-flash) or provider/model.
+Model names you can send: ${Object.keys(PROFILES).join(', ')}, chain:<name>, any model id (e.g. deepseek-v4-flash) or provider/model.
 Docs: https://free-llm.com/router · Catalog: https://free-llm.com
 `);
 }
@@ -378,15 +385,16 @@ async function cmdModels() {
   const cfg = loadConfig();
   await ensureCatalog(cfg);
   st.loadState();
-  const list = listModels(cfg, { all: Boolean(flags.all) });
+  const list = listModels(cfg, { all: Boolean(flags.all), ready: Boolean(flags.ready) });
   if (flags.json) { outJson(list); return; }
   const data = list.data;
   out(bold('Profiles') + dim(' (send these as the model name)'));
-  for (const m of data.filter((x) => x.id.startsWith('auto'))) out(`  ${cyan(m.id.padEnd(16))} ${dim(m.description || '')}`);
-  const rest = data.filter((x) => !x.id.startsWith('auto'));
-  out(bold(`\n${rest.length} models`) + dim(' (best first)'));
-  for (const m of rest) out(`  ${m.id.padEnd(44)} ${dim((m.context_length ? `${Math.round(m.context_length / 1000)}K ctx  ` : '') + m.owned_by)}`);
-  if (!rest.length) out(yellow('  None yet — add a key: free-llm providers'));
+  for (const m of data.filter((x) => x.id.startsWith('auto') || x.id.startsWith('chain:'))) out(`  ${cyan(m.id.padEnd(16))} ${dim(m.description || '')}`);
+  const rest = data.filter((x) => !x.id.startsWith('auto') && !x.id.startsWith('chain:'));
+  out(bold(`\n${rest.length} models`) + dim(flags.ready ? ' ready right now (best first)' : ' (best first)'));
+  const capText = (m) => [m.context_length ? `${Math.round(m.context_length / 1000)}K ctx` : '', m.capabilities?.tools ? 'tools' : '', m.capabilities?.vision ? 'images' : '', m.capabilities?.reasoning ? 'reasoning' : ''].filter(Boolean).join(' · ');
+  for (const m of rest) out(`  ${m.ready === false ? dim(m.id.padEnd(44)) : m.id.padEnd(44)} ${dim(`${capText(m)}  ${m.owned_by}`)}${m.ready === false ? yellow('  busy') : ''}`);
+  if (!rest.length) out(yellow(flags.ready ? '  None can answer right now: they are rate-limited or cooling down, or no key is set (free-llm doctor)' : '  None yet — add a key: free-llm providers'));
 }
 
 async function cmdSetup() {
@@ -394,7 +402,7 @@ async function cmdSetup() {
   const name = pos.shift();
   const list = name === 'all' ? ['claude', 'codex', 'opencode', 'aider'] : [name];
   if (!name || !list.every((a) => AGENTS[a]?.apply)) {
-    out(red('Usage: free-llm setup <claude|codex|opencode|aider|all> [--default] [--remove]'));
+    out(red('Usage: free-llm setup <claude|codex|opencode|aider|crush|all> [--default] [--remove]'));
     out(dim('For other tools: free-llm connect'));
     process.exit(1);
   }
@@ -498,6 +506,18 @@ async function cmdDoctor() {
       }
     }
   }
+  const px = proxyFor(cfg, null);
+  if (px) {
+    try { parseProxy(px); line(true, 'Outgoing proxy', redact(px)); } catch (e) { line(false, 'Outgoing proxy', e.message); }
+  }
+  if (cat && Object.keys(cfg.chains || {}).length) {
+    st.loadState();
+    for (const n of Object.keys(cfg.chains)) {
+      const d = describeChain(cfg, n);
+      const usable = d.entries.filter((e) => e.status === 'ready' || e.status === 'busy').length;
+      line(usable > 0, `Chain chain:${n}`, `${usable}/${d.entries.length} models usable${usable < d.entries.length ? ' — see free-llm chain list' : ''}`);
+    }
+  }
   const up = await routerRunning(cfg);
   line(up, 'Router running', up ? urls(cfg).root : 'start it: free-llm start');
   const tunnel = sshTunnelHint(cfg);
@@ -575,6 +595,122 @@ async function cmdConfig() {
   out(`${bold('Catalog')}    ${cfg.catalog.url}  ${dim(`refresh every ${cfg.catalog.refresh_hours} h`)}`);
 }
 
+/** Call the running router's admin API (null when it is not running). */
+async function adminApi(cfg, p, method = 'GET', body) {
+  if (!(await routerRunning(cfg))) return null;
+  const r = await fetch(`${urls(cfg).root}/admin/api/${p}`, { method, headers: { authorization: `Bearer ${cfg.api_key}`, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error?.message || `HTTP ${r.status}`);
+  return j;
+}
+
+const CHAIN_STATUS = { ready: green('ready'), busy: yellow('busy'), retired: red('retired'), 'no key': yellow('no key'), 'not in catalog': red('not in catalog'), 'unknown provider': red('unknown provider'), unavailable: red('unavailable') };
+
+async function cmdChain() {
+  const cfg = loadConfig();
+  const sub = pos.shift() || 'list';
+  if (sub === 'add' || sub === 'set') {
+    const name = pos.shift();
+    const models = chainDef(pos.join(' ')).models;
+    if (!name || !CHAIN_NAME_RE.test(name) || !models.length) {
+      out(red('Usage: free-llm chain add <name> <provider/model> [<provider/model> …] [--no-fallback]'));
+      out(dim('Example: free-llm chain add mycode groq-cloud/openai/gpt-oss-120b cerebras/qwen-3-coder-480b openrouter/qwen/qwen3-coder:free'));
+      process.exit(1);
+    }
+    const fallback = flags['no-fallback'] ? false : flags.fallback ? true : undefined;
+    const live = await adminApi(cfg, 'chains', 'POST', { name, models, fallback });
+    if (!live) {
+      cfg.chains = { ...(cfg.chains || {}), [name]: fallback === undefined ? models : { models, fallback } };
+      saveConfig(cfg);
+    }
+    out(green(`Chain "${name}" saved: ${models.join(' → ')}${fallback === false ? '' : (fallback ?? cfg.chain_fallback !== false) ? dim(' → then normal routing') : ''}`));
+    out(`Use it as the model name: ${cyan(`chain:${name}`)}${PROFILES[`auto:${name}`] ? dim(` (auto:${name} stays the built-in profile)`) : dim(` (or auto:${name})`)}`);
+    if (!live) out(dim('The router is not running; the chain is used from its next start.'));
+    else if (live) out(dim('The running router uses it right away.'));
+    return;
+  }
+  if (sub === 'rm' || sub === 'remove' || sub === 'delete') {
+    const name = pos.shift();
+    if (!name) { out(red('Usage: free-llm chain rm <name>')); process.exit(1); }
+    if (!cfg.chains?.[name]) { out(red(`No chain named "${name}".`)); process.exit(1); }
+    const live = await adminApi(cfg, 'chains', 'DELETE', { name });
+    if (!live) { delete cfg.chains[name]; saveConfig(cfg); }
+    out(green(`Chain "${name}" removed.`));
+    return;
+  }
+  if (sub !== 'list' && sub !== 'ls') { out(red(`Unknown: chain ${sub}`)); out(dim('free-llm chain add|list|rm')); process.exit(1); }
+  await ensureCatalog(cfg);
+  st.loadState();
+  const list = Object.keys(cfg.chains || {}).map((n) => describeChain(cfg, n));
+  if (flags.json) { outJson({ chains: list, chain_fallback: cfg.chain_fallback !== false }); return; }
+  if (!list.length) {
+    out('No chain yet. A chain is your own order of models, tried one after the other:');
+    out(dim('  free-llm chain add mycode groq-cloud/openai/gpt-oss-120b cerebras/qwen-3-coder-480b'));
+    out(dim('  then send the model name chain:mycode'));
+    return;
+  }
+  for (const c of list) {
+    out(`${bold(cyan(`chain:${c.name}`))}  ${dim(c.fallback ? 'then normal routing' : 'stops at the end of the chain')}`);
+    c.entries.forEach((e, i) => out(`  ${dim(String(i + 1).padStart(2) + '.')} ${e.entry.padEnd(52)} ${CHAIN_STATUS[e.status] || e.status}`));
+  }
+}
+
+const fmtNum = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}K` : String(n));
+
+async function cmdUsage() {
+  const cfg = loadConfig();
+  const days = Math.min(31, Math.max(1, Number(flags.days) || 7));
+  let rep = await adminApi(cfg, `usage?days=${days}`).catch(() => null);
+  if (!rep) {
+    const cat = await ensureCatalog(cfg);
+    st.loadState();
+    rep = usageReport(st.dayRecords(days), cat.providers);
+  }
+  if (flags.json) { outJson(rep); return; }
+  out(bold(`Today (${rep.today.day}, UTC)`) + dim(`  — ${Math.round(rep.today.fraction_of_day * 100)}% of the day gone; "pace" = projected use by midnight UTC`));
+  if (!rep.today.providers.length) out(dim('  No request yet today.'));
+  for (const p of rep.today.providers) {
+    const lim = [p.limit_requests ? `${fmtNum(p.requests)}/${fmtNum(p.limit_requests)} req (${p.pct_requests}%)` : `${fmtNum(p.requests)} req`, p.limit_tokens ? `${fmtNum(p.tokens)}/${fmtNum(p.limit_tokens)} tokens (${p.pct_tokens}%)` : `${fmtNum(p.tokens)} tokens`].join(' · ');
+    const pace = `pace ${fmtNum(p.projected_requests)} req, ${fmtNum(p.projected_tokens)} tokens`;
+    out(`  ${bold(p.name.padEnd(26))} ${lim}  ${p.at_risk ? yellow(pace + ' — may run out today') : dim(pace)}`);
+    if (!p.limit_requests && !p.limit_tokens && p.limit_text) out(`  ${''.padEnd(26)} ${dim(`daily limit: ${p.limit_text}`)}`);
+  }
+  out(bold(`\nLast ${rep.days.length} day(s)`));
+  for (const d of rep.days) out(`  ${d.day}  ${String(d.requests).padStart(6)} requests  ${fmtNum(d.tokens_in).padStart(7)} in  ${fmtNum(d.tokens_out).padStart(7)} out${d.trim_saved_bytes ? dim(`  · ${fmtNum(Math.round(d.trim_saved_bytes / 1024))} KB of tool output trimmed`) : ''}`);
+  const top = new Map();
+  for (const r of rep.rows) { const k = `${r.provider}/${r.model}`; const a = top.get(k) || { requests: 0, tokens: 0 }; a.requests += r.requests; a.tokens += r.tokens_in + r.tokens_out; top.set(k, a); }
+  if (top.size) {
+    out(bold('\nBy model'));
+    for (const [k, a] of [...top.entries()].sort((x, y) => y[1].tokens - x[1].tokens).slice(0, 15)) out(`  ${k.padEnd(52)} ${String(a.requests).padStart(6)} req  ${fmtNum(a.tokens).padStart(7)} tokens`);
+  }
+  out(dim('\nLimits come from the free-llm.com catalog and are estimates; providers count in their own way.'));
+}
+
+async function cmdProxy() {
+  const cfg = loadConfig();
+  const sub = pos.shift();
+  const slug = flags.provider ? String(flags.provider) : null;
+  if (sub === 'set') {
+    const v = pos.shift();
+    try { if (!/^(direct|none|off)$/i.test(String(v)) || !slug) parseProxy(v); } catch (e) { out(red(e.message)); process.exit(1); }
+    if (!v) { out(red('Usage: free-llm proxy set <http://host:port | socks5://user:pass@host:port | direct> [--provider slug]')); process.exit(1); }
+    if (slug) providerCfg(cfg, slug).proxy = v; else cfg.proxy = v;
+    saveConfig(cfg);
+    out(green(`Proxy ${slug ? `for ${slug}` : '(all providers)'}: ${redact(v)}`) + dim('  — restart the router to apply: free-llm stop && free-llm start --daemon'));
+    return;
+  }
+  if (sub === 'off' || sub === 'clear' || sub === 'unset') {
+    if (slug) { if (cfg.providers[slug]) delete cfg.providers[slug].proxy; } else cfg.proxy = null;
+    saveConfig(cfg);
+    out(green(`Proxy ${slug ? `for ${slug} ` : ''}removed.`) + dim(' Restart the router to apply.'));
+    return;
+  }
+  out(`${bold('Global')}     ${cfg.proxy ? redact(cfg.proxy) : dim('none')}${process.env.FREE_LLM_PROXY ? dim(`   (FREE_LLM_PROXY=${redact(process.env.FREE_LLM_PROXY)}${cfg.proxy ? ', overridden by the config' : ''})`) : ''}`);
+  const own = Object.entries(cfg.providers).filter(([, p]) => p.proxy);
+  for (const [s, p] of own) out(`${bold(s.padEnd(10))} ${redact(p.proxy)}`);
+  out(dim('\nSet: free-llm proxy set socks5://127.0.0.1:1080   ·   one provider: --provider groq-cloud   ·   bypass for one: free-llm proxy set direct --provider x'));
+}
+
 // ---------- dispatch ----------
 
 if (flags.version) { out(VERSION); process.exit(0); }
@@ -593,6 +729,9 @@ try {
     case 'providers': await cmdProviders(); break;
     case 'keys': case 'key': await cmdKeys(); break;
     case 'models': await cmdModels(); break;
+    case 'chain': case 'chains': await cmdChain(); break;
+    case 'usage': await cmdUsage(); break;
+    case 'proxy': await cmdProxy(); break;
     case 'setup': await cmdSetup(); break;
     case 'launch': await cmdLaunch(); break;
     case 'connect': await cmdConnect(); break;

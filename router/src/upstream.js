@@ -1,6 +1,7 @@
 // Talking to one provider: request shaping, provider quirks, stream parsing,
 // and error classification (which decides whether we fail over).
 import { USER_AGENT, parseDuration, contentText, sha1 } from './util.js';
+import { fetchVia } from './proxy.js';
 
 export class UpstreamError extends Error {
   constructor(kind, status, message, extra = {}) {
@@ -213,11 +214,11 @@ export async function callChat(target, body, { signal, timeoutMs = 300000, conne
 
   let res;
   try {
-    res = await fetch(`${baseUrl(target)}/chat/completions`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal: ctrl.signal });
+    res = await fetchVia(target.proxy, `${baseUrl(target)}/chat/completions`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal: ctrl.signal });
   } catch (e) {
     cleanup();
     if (signal?.aborted) throw new UpstreamError('aborted', 499, 'client disconnected');
-    const m = String(e?.cause?.code || e?.message || e);
+    const m = String(e?.cause?.code || (e?.code && e?.message ? `${e.code}: ${e.message}` : '') || e?.message || e);
     throw new UpstreamError(/timeout/i.test(m) ? 'timeout' : 'network', 0, m);
   }
   clearTimeout(connectTimer);
@@ -335,7 +336,7 @@ async function* parseSse(res, ctrl, cleanup) {
 export async function callJson(target, path, body, { signal, timeoutMs = 120000 } = {}) {
   let res;
   try {
-    res = await fetch(`${baseUrl(target)}${path}`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)].filter(Boolean)) : signal });
+    res = await fetchVia(target.proxy, `${baseUrl(target)}${path}`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal: AbortSignal.any ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)].filter(Boolean)) : signal });
   } catch (e) {
     throw new UpstreamError(/timeout/i.test(String(e?.message)) ? 'timeout' : 'network', 0, String(e?.cause?.code || e?.message || e));
   }
@@ -348,7 +349,7 @@ export async function callJson(target, path, body, { signal, timeoutMs = 120000 
 export async function callRaw(target, path, body, { signal } = {}) {
   let res;
   try {
-    res = await fetch(`${baseUrl(target)}${path}`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal });
+    res = await fetchVia(target.proxy, `${baseUrl(target)}${path}`, { method: 'POST', headers: upstreamHeaders(target), body: JSON.stringify(body), signal });
   } catch (e) {
     throw new UpstreamError('network', 0, String(e?.cause?.code || e?.message || e));
   }
@@ -360,7 +361,7 @@ export async function callRaw(target, path, body, { signal } = {}) {
 export async function testKey(target) {
   const t0 = Date.now();
   try {
-    const r = await fetch(`${baseUrl(target)}/models`, { headers: upstreamHeaders(target), signal: AbortSignal.timeout(15000) });
+    const r = await fetchVia(target.proxy, `${baseUrl(target)}/models`, { headers: upstreamHeaders(target), signal: AbortSignal.timeout(15000) });
     if (r.ok) return { ok: true, ms: Date.now() - t0, via: 'models' };
     if (r.status === 401 || r.status === 403) return { ok: false, ms: Date.now() - t0, error: extractMessage(await r.text()) || `HTTP ${r.status}` };
   } catch { /* fall through */ }
