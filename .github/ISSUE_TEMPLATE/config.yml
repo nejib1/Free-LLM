@@ -5,7 +5,7 @@ contact_links:
     about: How to use a provider, a free model or the router. Questions get answered faster in Discussions.
   - name: Submit a provider on the website
     url: https://free-llm.com/submit
-    about: The fastest way to suggest a provider; every submission is reviewed by hand.
+    about: The fastest way to suggest a provider (2 minutes). Every submission is checked against the provider's official pages.
   - name: Report an issue on a provider page
     url: https://free-llm.com
     about: Each provider page has a "Report an Issue" button that goes straight to moderation.
