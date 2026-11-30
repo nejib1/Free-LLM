@@ -33,6 +33,8 @@
 - 🧩 **直接拿来用**：[10 个免费 AI 应用](apps/)，每个只有一个短文件（PDF 问答、联网研究助手、Telegram 机器人、代码审查、YouTube 摘要、语音笔记…）
 - 📡 **今天还能用吗**：每天实测每个服务商，见 [STATUS.md](STATUS.md) 或 [free-llm.com/status](https://free-llm.com/status)
 
+> ⭐ **如果这份清单帮你节省了时间，请给仓库点个 Star。** 这是其他开发者发现它的方式，也让这份清单得以持续维护。
+
 <details>
 <summary><strong>目录</strong></summary>
 
@@ -87,7 +89,7 @@
 | 模型 | 免费提供商数 | 推荐入口 | 上下文 |
 |:---|:---|:---|:---|
 | **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 14 家 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[全部 14 家 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
-| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14 家 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Inferbase](https://free-llm.com/provider/inferbase) 🟢<br><sub>[全部 14 家 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
+| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14 家 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢<br><sub>[全部 14 家 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 14 家 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[全部 14 家 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
 | **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 11 家 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china)<br><sub>[全部 11 家 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
 | **[Gemma 4 31B IT](https://free-llm.com/free-models/gemma-4-31b)** | 11 家 | [OpenRouter](https://free-llm.com/provider/openrouter) 🟢 · [Google AI Studio](https://free-llm.com/provider/google-ai-studio) 🟢 · [Requesty](https://free-llm.com/provider/requesty) 🟢<br><sub>[全部 11 家 →](https://free-llm.com/free-models/gemma-4-31b)</sub> | 262K |

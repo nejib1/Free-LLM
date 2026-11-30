@@ -33,6 +33,8 @@ Free LLM APIs come and go every week: a model is retired, a free tier starts ask
 - 🧩 **Build on it**: [10 free AI apps](apps/), one short file each (chat with a PDF, web research agent, Telegram bot, code review, YouTube summarizer, voice notes…)
 - 📡 **Check it works today**: every provider is tested daily, see [STATUS.md](STATUS.md) or [free-llm.com/status](https://free-llm.com/status)
 
+> ⭐ **If this list saves you time, star the repo.** It is how other developers find it, and it keeps the list maintained.
+
 <details>
 <summary><strong>Contents</strong></summary>
 
@@ -87,7 +89,7 @@ The same open model is often free at several providers. If one of them rate-limi
 | Model | Free on | Where to start | Context |
 |:---|:---|:---|:---|
 | **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 14 providers | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[all 14 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
-| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14 providers | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Inferbase](https://free-llm.com/provider/inferbase) 🟢<br><sub>[all 14 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
+| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14 providers | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢<br><sub>[all 14 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 14 providers | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[all 14 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
 | **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 11 providers | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china)<br><sub>[all 11 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
 | **[Gemma 4 31B IT](https://free-llm.com/free-models/gemma-4-31b)** | 11 providers | [OpenRouter](https://free-llm.com/provider/openrouter) 🟢 · [Google AI Studio](https://free-llm.com/provider/google-ai-studio) 🟢 · [Requesty](https://free-llm.com/provider/requesty) 🟢<br><sub>[all 11 →](https://free-llm.com/free-models/gemma-4-31b)</sub> | 262K |
