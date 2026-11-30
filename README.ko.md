@@ -33,6 +33,8 @@
 - 🧩 **바로 쓰는 앱**: [무료 AI 앱 10개](apps/), 각각 짧은 파일 하나 (PDF와 대화, 웹 리서치 에이전트, 텔레그램 봇, 코드 리뷰, YouTube 요약, 음성 메모…)
 - 📡 **오늘도 작동하나**: 모든 제공업체를 매일 실제로 테스트, [STATUS.md](STATUS.md) 또는 [free-llm.com/status](https://free-llm.com/status)
 
+> ⭐ **이 목록이 시간을 아껴 줬다면 저장소에 Star를 눌러 주세요.** 다른 개발자들이 이 목록을 찾는 방법이자, 목록을 계속 관리하는 힘이 됩니다.
+
 <details>
 <summary><strong>목차</strong></summary>
 
@@ -87,7 +89,7 @@
 | 모델 | 무료 제공처 | 추천 제공처 | 컨텍스트 |
 |:---|:---|:---|:---|
 | **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 14곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
-| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Inferbase](https://free-llm.com/provider/inferbase) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
+| **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 14곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[전체 14곳 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
 | **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 11곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china)<br><sub>[전체 11곳 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
 | **[Gemma 4 31B IT](https://free-llm.com/free-models/gemma-4-31b)** | 11곳 | [OpenRouter](https://free-llm.com/provider/openrouter) 🟢 · [Google AI Studio](https://free-llm.com/provider/google-ai-studio) 🟢 · [Requesty](https://free-llm.com/provider/requesty) 🟢<br><sub>[전체 11곳 →](https://free-llm.com/free-models/gemma-4-31b)</sub> | 262K |
