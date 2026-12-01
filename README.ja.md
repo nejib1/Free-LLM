@@ -595,4 +595,4 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 
 ---
 
-<p align="center"><sub>表はライブディレクトリから自動で再生成 — 最終更新：<!--LASTSYNC:START-->2026-11-30<!--LASTSYNC:END--></sub></p>
+<p align="center"><sub>表はライブディレクトリから自動で再生成 — 最終更新：<!--LASTSYNC:START-->2026-12-01<!--LASTSYNC:END--></sub></p>
