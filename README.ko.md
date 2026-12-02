@@ -88,7 +88,7 @@
 <!--TOPMODELS:START-->
 | 모델 | 무료 제공처 | 추천 제공처 | 컨텍스트 |
 |:---|:---|:---|:---|
-| **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 14곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
+| **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 14곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
 | **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 14곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢<br><sub>[전체 14곳 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 14곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[전체 14곳 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
 | **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 11곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [AMD Radeon Cloud (Token Factory)](https://free-llm.com/provider/amd-radeon-cloud-china)<br><sub>[전체 11곳 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
@@ -98,7 +98,7 @@
 | **[GLM 5.3](https://free-llm.com/free-models/glm-5.3)** | 7곳 | [Runcrate (free inference)](https://free-llm.com/provider/runcrate) 🟢 · [LLMTR](https://free-llm.com/provider/llmtr) · [Baseten](https://free-llm.com/provider/baseten) 🟢<br><sub>[전체 7곳 →](https://free-llm.com/free-models/glm-5.3)</sub> | 512K |
 | **[DeepSeek V4 Flash 0731](https://free-llm.com/free-models/deepseek-v4-flash-0731)** | 6곳 | [ModelScope](https://free-llm.com/provider/modelscope) · [Gonka Broker](https://free-llm.com/provider/gonka-broker) · [BazaarLink](https://free-llm.com/provider/bazaarlink)<br><sub>[전체 6곳 →](https://free-llm.com/free-models/deepseek-v4-flash-0731)</sub> | — |
 | **[Llama 3.3 70B Instruct](https://free-llm.com/free-models/llama-3.3-70b)** | 6곳 | [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai) · [Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)<br><sub>[전체 6곳 →](https://free-llm.com/free-models/llama-3.3-70b)</sub> | 24K |
-| **[DeepSeek V4 Flash](https://free-llm.com/free-models/deepseek-v4-flash)** | 5곳 | [Inferbase](https://free-llm.com/provider/inferbase) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[전체 5곳 →](https://free-llm.com/free-models/deepseek-v4-flash)</sub> | 1M |
+| **[DeepSeek V4 Flash](https://free-llm.com/free-models/deepseek-v4-flash)** | 5곳 | [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢 · [Inferbase](https://free-llm.com/provider/inferbase) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢<br><sub>[전체 5곳 →](https://free-llm.com/free-models/deepseek-v4-flash)</sub> | 1M |
 | **[GPT-OSS 20B](https://free-llm.com/free-models/gpt-oss-20b)** | 4곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[전체 4곳 →](https://free-llm.com/free-models/gpt-oss-20b)</sub> | 131K |
 <!--TOPMODELS:END-->
 
@@ -595,4 +595,4 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 
 ---
 
-<p align="center"><sub>표는 실시간 디렉터리에서 자동으로 다시 생성됩니다 — 마지막 업데이트: <!--LASTSYNC:START-->2026-12-01<!--LASTSYNC:END--></sub></p>
+<p align="center"><sub>표는 실시간 디렉터리에서 자동으로 다시 생성됩니다 — 마지막 업데이트: <!--LASTSYNC:START-->2026-12-02<!--LASTSYNC:END--></sub></p>
