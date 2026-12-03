@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-02T03:58:17+01:00",
-    "updated_at": "2026-11-29T15:49:36+01:00",
+    "generated_at": "2026-12-03T03:53:20+01:00",
+    "updated_at": "2026-12-02T17:12:30+01:00",
     "provider_count": 84,
-    "model_count": 456,
+    "model_count": 454,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -1816,15 +1816,6 @@
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "moonshotai/kimi-k3.1-pro",
-                    "name": "Kimi K3.1 Pro",
-                    "context": "1M",
-                    "key": "kimi-k3.1-pro",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "nvidia/nemotron-3-ultra-550b-a55b",
                     "name": "Nemotron 3 Ultra",
                     "context": "262K",
@@ -3559,15 +3550,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
-                },
-                {
-                    "id": "moonshotai/kimi-k3",
-                    "name": "Kimi K3",
-                    "context": "Long context",
-                    "key": "kimi-k3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 },
                 {
                     "id": "qwen/qwen3.8-27b",
