@@ -6,6 +6,13 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 > Spotted a change we missed? [Open an issue](https://github.com/nejib1/Free-LLM/issues/new/choose) or report it on the provider page of the site.
 
+## December 2026
+
+### December 2, 2026
+
+- ➖ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — no longer free: Kimi K3.1 Pro
+- ➖ **[Novita AI](https://free-llm.com/provider/novita-ai)** — no longer free: Kimi K3
+
 ## November 2026
 
 ### November 29, 2026
