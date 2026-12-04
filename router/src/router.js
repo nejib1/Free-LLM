@@ -269,16 +269,41 @@ function rank(targets, plan, cfg, req) {
     .map((x) => x.t);
 }
 
-/** Filter by what the request needs; returns { list, notes } */
+/** "cooling down (quota: You exceeded…)" → "cooling down (quota)", for summaries. */
+function shortReason(why) {
+  return why.replace(/\(([^:)]*):[\s\S]*$/, '($1)').replace(/_/g, ' ');
+}
+
+/** "google-ai-studio: 8× cooling down (quota); kilo-gateway: 11× no tool calling" */
+function skippedSummary(skipped, max = 6) {
+  const rows = Object.entries(skipped)
+    .map(([slug, reasons]) => ({ slug, reasons, n: Object.values(reasons).reduce((a, b) => a + b, 0) }))
+    .sort((a, b) => b.n - a.n);
+  const shown = rows.slice(0, max).map((r) => `${r.slug}: ${Object.entries(r.reasons).map(([w, n]) => `${n}× ${w}`).join(', ')}`);
+  if (rows.length > max) shown.push(`${rows.length - max} more provider${rows.length - max > 1 ? 's' : ''}`);
+  return shown.join('; ');
+}
+
+/** Filter by what the request needs; returns { list, notes, skipped } */
 function eligible(targets, req) {
   const needs = { tools: req._hasTools, vision: req._hasImages };
   const ok = [];
   const notes = {};
+  const skipped = {}; // provider → short reason → count
+  const skip = (t, why) => {
+    notes[why] = (notes[why] || 0) + 1;
+    const r = (skipped[t.provider.slug] ||= {});
+    const s = shortReason(why);
+    r[s] = (r[s] || 0) + 1;
+  };
   for (const t of targets) {
     const why = st.unavailableReason(t.provider.slug, t.model.id, t.key.id, needs);
-    if (why) { notes[why] = (notes[why] || 0) + 1; continue; }
+    if (why) { skip(t, why); continue; }
     const ctx = st.learnedContext(t.provider.slug, t.model.id) || t.model.ctx;
-    if (ctx && req._promptTokens + 256 > ctx) { notes['context too small'] = (notes['context too small'] || 0) + 1; continue; }
+    if (ctx && req._promptTokens + 256 > ctx) { skip(t, 'context too small'); continue; }
+    // This key already had a request of this size refused here (e.g. a free tier's per-request cap).
+    const cap = st.promptCap(t.provider.slug, t.model.id, t.key.id);
+    if (cap && req._promptTokens > cap) { skip(t, 'request too large for this key'); continue; }
     ok.push(t);
   }
   let dropImages = false;
@@ -287,7 +312,41 @@ function eligible(targets, req) {
     const vis = ok.filter((t) => t.model.vision);
     if (vis.length) list = vis; else dropImages = true;
   }
-  return { list, notes, dropImages };
+  return { list, notes, skipped, dropImages };
+}
+
+/**
+ * After a "request too large" answer, a smaller max_tokens is often all it takes: many
+ * providers count the prompt plus max_tokens against the window or a per-request cap.
+ * Returns the max_tokens to retry with, or 0 when the prompt itself is too big.
+ */
+function contextRetryTokens(e, maxTok, req) {
+  let room = 0;
+  if (e.requestCap && e.requested) {
+    // "Limit 8000, Requested 23456": Requested = prompt + max_tokens (or the provider's default).
+    const prompt = maxTok && e.requested > maxTok ? e.requested - maxTok : Math.ceil(req._promptTokens * 1.25);
+    room = e.requestCap - prompt - 64;
+  } else if (e.exceededBy && maxTok) {
+    room = maxTok - e.exceededBy - 256;
+  } else if (!maxTok || maxTok > 4096) {
+    room = 4096;
+  }
+  if (maxTok && room >= maxTok) return 0;
+  return room >= 512 ? Math.floor(room) : 0;
+}
+
+/** The largest prompt (router estimate) worth sending again to a target that refused this one. */
+function learnedPromptCap(e, maxTok, req) {
+  const est = req._promptTokens;
+  if (e.requestCap && e.requested) {
+    const prompt = maxTok && e.requested > maxTok ? e.requested - maxTok : null;
+    // The provider counts with its own tokenizer: convert its cap into the router's estimate.
+    const ratio = prompt ? Math.min(1.5, est / prompt) : 0.8;
+    return Math.floor((e.requestCap - 512) * ratio);
+  }
+  // No numbers in the error: only a big prompt says something about size (a small one
+  // refused as "too long" is more likely a misread error than a tiny window).
+  return est >= 2048 ? Math.floor(est * 0.9) : null;
 }
 
 // ---------- the main loop ----------
@@ -349,7 +408,10 @@ export async function* runChat(cfg, req, ctx = {}) {
   }
 
   // Order: sticky target → exact model targets → profile ranking.
-  const { list, notes, dropImages } = eligible(all, req);
+  const { list, skipped: skippedAll, dropImages } = eligible(all, req);
+  // Without a fallback, only the models asked for matter when explaining a failure.
+  const scope = plan.profile ? null : plan.exact || (plan.chain ? all.filter((t) => plan.chainModels.some((e) => chainEntryMatches(e, t))) : null);
+  const skipped = scope ? eligible(scope, req).skipped : skippedAll;
   let ordered = [];
   if (plan.exact) {
     const exactIds = new Set(plan.exact.map((t) => t.id));
@@ -366,12 +428,25 @@ export async function* runChat(cfg, req, ctx = {}) {
     const i = ordered.findIndex((t) => t.id === stickyId);
     if (i > 0 && !plan.exact && !plan.chain) ordered.unshift(...ordered.splice(i, 1));
   }
+  const sizeNote = () => `This request is about ${Math.max(1, Math.round(req._promptTokens / 1000))}k tokens: more than the models that are free right now accept (some free tiers cap one request well below the model's context window). Larger-window models come back when their limits reset; a new or compacted conversation also helps.`;
+  // Mostly skipped for their size rather than for limits that reset soon? Then say so.
+  const sizeBound = (sk) => {
+    let size = 0;
+    let temp = 0;
+    for (const r of Object.values(sk)) {
+      for (const [w, n] of Object.entries(r)) {
+        if (w === 'context too small' || w === 'request too large for this key') size += n;
+        else if (/^cooling down|^rate limit/.test(w)) temp += n;
+      }
+    }
+    return size > 0 && size >= temp;
+  };
   if (!ordered.length) {
-    const why = Object.entries(notes).map(([k, n]) => `${n}× ${k}`).join(', ');
+    const why = skippedSummary(skipped);
     log.status = 503; log.error = 'no available model'; log.ms = Date.now() - started;
     logRequest(cfg, log);
     if (plan.chain) throw new HttpError(503, `No model of chain '${plan.chain}' is available right now (${why || 'none of its models has a key or is in the catalog'}) and the chain does not fall back to other models. Check it with: free-llm chain list`, 'all_busy');
-    throw new HttpError(503, `Every configured free model is busy or unsuitable right now (${why || 'none match'}). Add more free providers in the dashboard to widen the pool.`, 'all_busy');
+    throw new HttpError(503, `Every configured free model is busy or unsuitable right now (${why || 'none match'}). ${sizeBound(skipped) ? sizeNote() : 'Add more free providers in the dashboard to widen the pool.'}`, 'all_busy');
   }
 
   // A chain is walked to its end (up to 16 tries), even if it is longer than max_attempts.
@@ -379,7 +454,9 @@ export async function* runChat(cfg, req, ctx = {}) {
   const providerCap = plan.chain ? 6 : 3;
   const deadProviders = new Set();
   const perProvider = {};
-  let badRequests = 0;
+  const badProviders = new Set();
+  const attempted = new Set();
+  let contextFails = 0;
   let lastErr = null;
   let tries = 0;
 
@@ -390,11 +467,13 @@ export async function* runChat(cfg, req, ctx = {}) {
     if ((perProvider[slug] || 0) >= providerCap) continue;
     perProvider[slug] = (perProvider[slug] || 0) + 1;
     tries++;
+    attempted.add(t.id);
 
     let strict = false;
+    let shrunk = false;
     let streamUp = !st.modelFacts(slug, t.model.id).no_stream;
     let maxTok = maxTokensFor(req, t);
-    for (let sub = 0; sub < 3; sub++) {
+    for (let sub = 0; sub < 4; sub++) {
       const t0 = Date.now();
       try {
         const body = buildBody(req, t, { strict, stream: streamUp, dropImages, maxTokens: maxTok });
@@ -490,26 +569,43 @@ export async function* runChat(cfg, req, ctx = {}) {
         // Same-target retries for fixable problems.
         if (kind === 'bad_request' && !strict) { strict = true; if (e.maxTokens) maxTok = Math.min(maxTok || e.maxTokens, e.maxTokens); continue; }
         if (kind === 'context' && e.maxTokens && (!maxTok || maxTok > e.maxTokens)) { st.recordFailure(slug, t.model.id, t.key.id, 'context', { maxTokens: e.maxTokens, ctx: e.ctx }); maxTok = e.maxTokens; continue; }
+        if (kind === 'context' && !shrunk) {
+          const retryWith = contextRetryTokens(e, maxTok, req);
+          if (retryWith) { shrunk = true; maxTok = retryWith; continue; }
+        }
         if (kind === 'bad_request' && /stream/i.test(e.message) && streamUp) { st.modelFacts(slug, t.model.id).no_stream = true; streamUp = false; continue; }
-        st.recordFailure(slug, t.model.id, t.key.id, kind, { message: e.message, retryAfterMs: e.retryAfterMs, maxTokens: e.maxTokens, ctx: e.ctx });
+        st.recordFailure(slug, t.model.id, t.key.id, kind, { message: e.message, retryAfterMs: e.retryAfterMs, maxTokens: e.maxTokens, ctx: e.ctx, promptCap: kind === 'context' ? learnedPromptCap(e, maxTok, req) : null });
         // A provider that is down is skipped for the rest of this request — but in a chain the
         // user listed each model on purpose, so one model's server error does not skip its siblings.
         if (kind === 'network' || kind === 'timeout' || (kind === 'server' && e.status !== 503 && !plan.chain)) deadProviders.add(slug);
-        if (kind === 'bad_request') badRequests++;
+        if (kind === 'bad_request') badProviders.add(slug);
+        // A model the provider shut down, or one too small for this request, says nothing about
+        // the others: it does not use up the attempt budget (both are answered instantly).
+        if (kind === 'gone') { tries--; perProvider[slug]--; }
+        if (kind === 'context' && ++contextFails <= 12) tries--;
         break;
       }
     }
     // Three different providers rejecting the same request → it's the request.
-    if (badRequests >= 3) break;
+    if (badProviders.size >= 3) break;
   }
 
-  log.status = lastErr?.kind === 'bad_request' && badRequests >= 3 ? 400 : 503;
+  log.status = lastErr?.kind === 'bad_request' && badProviders.size >= 3 ? 400 : 503;
   log.error = lastErr ? `${lastErr.kind}: ${lastErr.message}` : 'no attempt possible';
   log.ms = Date.now() - started;
   logRequest(cfg, log);
   const tried = log.attempts.map((a) => `${a.target} → ${a.kind}${a.status ? ' ' + a.status : ''}`).join('; ');
   if (log.status === 400) throw new HttpError(400, `Providers rejected this request: ${lastErr.message} (tried: ${tried})`, 'invalid_request_error');
-  throw new HttpError(503, `All free models failed for this request (tried: ${tried || 'none'}). They usually recover within a minute; adding more providers in the dashboard makes this rarer.`, 'all_failed');
+  const failed = log.attempts.filter((a) => !a.ok).map((a) => a.kind);
+  const notReached = ordered.filter((t) => !attempted.has(t.id)).length;
+  const sk = skippedSummary(skipped);
+  let msg = `All free models failed for this request (tried: ${tried || 'none'}).`;
+  if (sk) msg += ` Not tried: ${sk}.`;
+  if (notReached && tries >= maxAttempts) msg += ` ${notReached} other model${notReached > 1 ? 's were' : ' was'} not reached (max_attempts is ${maxAttempts}).`;
+  if (failed.includes('context') && failed.every((k) => k === 'context' || k === 'gone')) msg += ` ${sizeNote()}`;
+  else if (failed.length && failed.every((k) => k === 'rate_limit' || k === 'quota')) msg += ' Free limits reset over time (daily ones usually at midnight UTC); adding more providers in the dashboard makes this rarer.';
+  else msg += ' They usually recover within a minute; adding more providers in the dashboard makes this rarer.';
+  throw new HttpError(503, msg, 'all_failed');
 }
 
 function withTimeout(p, ms) {

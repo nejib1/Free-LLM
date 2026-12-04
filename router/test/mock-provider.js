@@ -92,6 +92,30 @@ export function startMock(catalog) {
       case 'slow-model':
         await new Promise((r) => setTimeout(r, 3000));
         return sse(res, [delta({ content: 'late' }), delta({}, 'stop')]);
+      case 'dep1-model': case 'dep2-model': case 'dep3-model': // Cloudflare's answer for a retired model (issue #55)
+        res.writeHead(410, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ errors: [{ message: `AiError: Model has been deprecated: @cf/x/${m} was deprecated on 2026-11-20. See the model catalog for alternatives. (a46478f4)`, code: 5028 }], success: false, result: {}, messages: [] }));
+        return;
+      case 'badreq1-model': case 'badreq2-model': case 'badreq3-model':
+        res.writeHead(400, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ error: { message: 'Invalid value for field "foo"' } }));
+        return;
+      case 'tpm-model': { // Groq free tier: one request may not exceed 8000 tokens, prompt + max_tokens
+        const requested = Math.ceil(JSON.stringify(body.messages).length / 4) + (body.max_tokens ?? 1024);
+        if (requested > 8000) {
+          res.writeHead(413, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ error: { message: `Request too large for model \`tpm-model\` in organization \`org_x\` service tier \`on_demand\` on tokens per minute (TPM): Limit 8000, Requested ${requested}, please reduce your message size and try again.`, type: 'tokens', code: 'rate_limit_exceeded' } }));
+          return;
+        }
+        return sse(res, [delta({ content: `Hello from tpm-model (max_tokens ${body.max_tokens ?? 'unset'})` }), delta({}, 'stop')], { usage });
+      }
+      case 'sum-model': // counts prompt + max_tokens against its window, with no number in the error
+        if ((body.max_tokens ?? 0) > 4096) {
+          res.writeHead(400, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ message: 'too many tokens: total number of tokens (prompt + max_tokens) exceeds the model limit. Try using a shorter prompt or a smaller max_tokens value.' }));
+          return;
+        }
+        return sse(res, [delta({ content: `Hello from sum-model (max_tokens ${body.max_tokens})` }), delta({}, 'stop')], { usage });
       default: // ok-model and anything else
         if (!body.stream) {
           res.writeHead(200, { 'content-type': 'application/json' });

@@ -21,7 +21,7 @@
   },
   "scripts": {
     "start": "node router/bin/free-llm.js start",
-    "test": "node --test router/test/router.test.js router/test/features.test.js router/test/filters.test.js router/test/completion.test.js router/test/i18n.test.js"
+    "test": "node --test router/test/router.test.js router/test/features.test.js router/test/filters.test.js router/test/completion.test.js router/test/i18n.test.js router/test/limits.test.js"
   },
   "keywords": ["llm", "free", "openai", "anthropic", "router", "gateway", "proxy", "claude-code", "codex", "cursor", "groq", "gemini", "openrouter", "failover", "free-llm-api"],
   "homepage": "https://free-llm.com/router",
