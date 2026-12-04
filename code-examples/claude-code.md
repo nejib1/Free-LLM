@@ -2,14 +2,40 @@
 
 Claude Code can run on free models, but there's one catch that most guides get wrong: **Claude Code speaks the Anthropic Messages API (`/v1/messages`), not the OpenAI Chat Completions API.** If you point `ANTHROPIC_BASE_URL` at an OpenAI-style URL such as `https://api.groq.com/openai/v1`, you'll get 404s or schema errors.
 
-So there are two ways to do it:
+So there are three ways to do it:
 
+0. **Let the Free-LLM Router do it** (the short way, below). One command, no key needed to start, and it moves to another free model when one runs out of quota.
 1. **Use a provider that has a native Anthropic-compatible endpoint.** Two environment variables and you're done.
 2. **Put a small translation proxy in front of an OpenAI-only provider** (Groq, Cerebras, NVIDIA NIM, Gemini, Cloudflare…). LiteLLM or claude-code-router do the conversion.
 
 Always set `ANTHROPIC_MODEL` too. Otherwise Claude Code sends its own model names (`claude-sonnet-…`), which other providers don't know.
 
-> Last checked: November 26, 2026. Free tiers change often, so check the live directory at [free-llm.com](https://free-llm.com) before you rely on one.
+> Last checked: December 4, 2026. Free tiers change often, so check the live directory at [free-llm.com](https://free-llm.com) before you rely on one.
+
+---
+
+## The short way: Free-LLM Router
+
+The [Free-LLM Router](../router/README.md) from this repo runs on your computer and speaks the Anthropic Messages API itself, so Claude Code talks to it directly. It works before you add any key, and each free key you add later (Gemini, Groq, OpenRouter, NVIDIA…) gives it more models to fall back on. When one provider hits its limit in the middle of a session, the next one answers and Claude Code keeps going.
+
+```powershell
+irm https://free-llm.com/install.ps1 | iex        # Windows (PowerShell)
+```
+
+```bash
+curl -fsSL https://free-llm.com/install.sh | sh   # macOS / Linux
+```
+
+Then:
+
+```bash
+free-llm setup claude     # points Claude Code at the router (and can undo it)
+claude
+```
+
+No admin rights, and no Node.js to install first: the installer brings its own copy when you have none. Your keys stay on your computer. Full walkthrough with screenshots: [Claude Code for free](https://free-llm.com/guides/claude-code-free).
+
+If you would rather wire one provider by hand, the two options below still work.
 
 ---
 
@@ -124,10 +150,12 @@ The router then serves Claude Code on `http://127.0.0.1:3456`. See the [project 
 The [Free-LLM Router](../router/README.md) runs locally, speaks the Anthropic Messages API itself, and spreads requests over all the free keys you add (Gemini, Groq, OpenRouter, NVIDIA…), switching provider when one hits its limit:
 
 ```bash
-npm install -g github:nejib1/Free-LLM
-free-llm keys add groq gsk_your_groq_key     # add as many free keys as you like
-free-llm setup claude                        # points Claude Code at the router
+curl -fsSL https://free-llm.com/install.sh | sh    # Windows: irm https://free-llm.com/install.ps1 | iex
+free-llm keys add groq gsk_your_groq_key           # add as many free keys as you like
+free-llm setup claude                              # points Claude Code at the router
 ```
+
+With Node.js 18+ already installed, `npm install -g github:nejib1/Free-LLM` works too.
 
 ---
 
