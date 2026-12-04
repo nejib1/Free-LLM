@@ -132,7 +132,9 @@ The same open model is often free at several providers. If one of them rate-limi
 Every provider above gives a *small* free plan, each with its own key and limits. The router stacks them: your app or coding agent talks to **one** OpenAI- and Anthropic-compatible address on your computer, and every request goes to a free model that is up right now. When one provider is busy or out of quota, the next one answers.
 
 ```bash
-npm install -g github:nejib1/Free-LLM   # installs the `free-llm` command
+irm https://free-llm.com/install.ps1 | iex        # Windows (PowerShell)
+curl -fsSL https://free-llm.com/install.sh | sh    # macOS / Linux
+# no Node.js to set up, no admin rights; with Node.js 18+: npm install -g github:nejib1/Free-LLM
 free-llm                                # guided setup, then open http://localhost:4000
 free-llm setup claude                   # Claude Code on free models (also: codex, opencode, aider)
 ```

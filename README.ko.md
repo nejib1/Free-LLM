@@ -132,7 +132,9 @@
 위의 제공업체들은 각자 *작은* 무료 플랜만 주고, 키와 한도도 제각각입니다. Router는 이것들을 겹쳐 쌓습니다. 앱이나 코딩 에이전트는 내 컴퓨터의 OpenAI / Anthropic 호환 주소 **하나**에만 연결하면 되고, 모든 요청은 지금 사용 가능한 무료 모델로 전달됩니다. 한 제공업체가 바쁘거나 한도를 다 쓰면 다음 제공업체가 바로 응답합니다.
 
 ```bash
-npm install -g github:nejib1/Free-LLM   # `free-llm` 명령어 설치
+irm https://free-llm.com/install.ps1 | iex        # Windows (PowerShell)
+curl -fsSL https://free-llm.com/install.sh | sh    # macOS / Linux
+# Node.js 설치도 관리자 권한도 필요 없음. Node.js 18+가 있다면 npm install -g github:nejib1/Free-LLM 도 가능
 free-llm                                # 안내에 따라 설정한 뒤 http://localhost:4000 열기
 free-llm setup claude                   # Claude Code를 무료 모델로 (codex, opencode, aider도 지원)
 ```
@@ -334,6 +336,7 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | C/C++ 엔진 | 모든 GGUF 실행, 의존성 최소화 |
 | [GPT4All](https://gpt4all.io/) | 데스크톱 앱 | CPU만으로 동작, GPU 불필요, 오픈소스 (2025년 2월 이후 새 릴리스 없음) |
 | [Jan.ai](https://jan.ai/) | 데스크톱 앱 | 프라이버시 중심, 100% 오프라인 ChatGPT 대안 |
+| [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) | 데스크톱 앱 | 로컬 GGUF 모델로 채팅·이미지 생성·파일 검색, OpenAI 호환 로컬 API, 코어는 AGPL-3.0 |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | 단일 실행 파일 | 창작·롤플레이에 최적화, GGUF 지원 |
 | [llamafile](https://github.com/mozilla-ai/llamafile) | 단일 실행 파일 | 크로스 플랫폼, llama.cpp + Cosmopolitan Libc 결합 |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio UI | 높은 커스터마이징, 고급 로컬 실험용 |

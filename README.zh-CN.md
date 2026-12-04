@@ -132,7 +132,9 @@
 上面每个提供商都只给一个*小*的免费套餐，各有各的密钥和限制。Router 把它们叠加起来：你的应用或编程代理只需连接你电脑上的**一个** OpenAI / Anthropic 兼容地址，每个请求都会发往此刻可用的免费模型。某家繁忙或额度用完时，下一家立即接上。
 
 ```bash
-npm install -g github:nejib1/Free-LLM   # 安装 `free-llm` 命令
+irm https://free-llm.com/install.ps1 | iex        # Windows（PowerShell）
+curl -fsSL https://free-llm.com/install.sh | sh    # macOS / Linux
+# 无需安装 Node.js，无需管理员权限；已有 Node.js 18+ 也可用：npm install -g github:nejib1/Free-LLM
 free-llm                                # 引导式设置，然后打开 http://localhost:4000
 free-llm setup claude                   # 让 Claude Code 使用免费模型（也支持 codex、opencode、aider）
 ```
@@ -334,6 +336,7 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | C/C++ 引擎 | 运行任意 GGUF 模型，依赖极少 |
 | [GPT4All](https://gpt4all.io/) | 桌面应用 | 纯 CPU 运行，无需 GPU，开源（自 2025 年 2 月起未再发布新版本） |
 | [Jan.ai](https://jan.ai/) | 桌面应用 | 注重隐私，100% 离线的 ChatGPT 替代品 |
+| [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) | 桌面应用 | 用本地 GGUF 模型聊天、生成图像和搜索文件，提供兼容 OpenAI 的本地 API，核心采用 AGPL-3.0 |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | 单文件可执行程序 | 针对创意写作优化，支持 GGUF |
 | [llamafile](https://github.com/mozilla-ai/llamafile) | 单文件可执行程序 | 跨平台，llama.cpp + Cosmopolitan Libc 结合体 |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio 界面 | 高度可定制，适合高级本地实验 |
