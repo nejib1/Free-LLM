@@ -599,6 +599,7 @@ Every contribution we use is credited: your name here and in [CONTRIBUTORS.md](C
 - 🌐 [free-llm.com](https://free-llm.com) · 🧠 [Free models](https://free-llm.com/models) · 🆚 [Compare](https://free-llm.com/compare) · 📚 [Guides](https://free-llm.com/guides/) · 📰 [Changelog](https://free-llm.com/changelog) ([RSS](https://free-llm.com/changelog-feed))
 - 🧩 [JSON catalog](https://free-llm.com/catalog.json) · ⚡ [Router](https://free-llm.com/router) · ➕ [Submit a provider](https://free-llm.com/submit) · 🏆 [Hall of Fame](https://free-llm.com/hall-of-fame)
 - 💬 Questions and ideas: [GitHub Discussions](https://github.com/nejib1/Free-LLM/discussions) · 🐛 Bugs and corrections: [issues](https://github.com/nejib1/Free-LLM/issues/new/choose) ([which form?](SUPPORT.md)) · 🔒 Security: [SECURITY.md](SECURITY.md) · 🤝 [Code of conduct](CODE_OF_CONDUCT.md)
+- 🤝 Sponsor the project: [how it works](https://free-llm.com/advertise). Sponsors are always labelled and never change a ranking.
 
 If this list saved you time, a ⭐ helps other people find it.
 
