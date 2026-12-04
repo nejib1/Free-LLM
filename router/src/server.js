@@ -311,7 +311,7 @@ async function admin(cfg, req, res, p, body) {
     return sendJson(res, 200, { requests: recentRequests(Math.min(300, n)) });
   }
   if (p === 'catalog/refresh' && m === 'POST') {
-    await refreshCatalog(cfg);
+    await refreshCatalog(cfg, { manual: true });
     return sendJson(res, 200, { ok: true, catalog: catalogStatus() });
   }
   if (p === 'reset-cooldowns' && m === 'POST') { st.resetCooldowns(); return sendJson(res, 200, { ok: true }); }

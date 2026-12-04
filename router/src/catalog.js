@@ -88,6 +88,19 @@ export function isReasoning(id, name = '') {
 let current = null;
 let lastFetchAttempt = 0;
 let lastError = null;
+let inFlight = null;
+// Automatic refreshes are at least this far apart, whatever calls them.
+const MIN_FETCH_GAP_MS = 60e3;
+
+/**
+ * Hours between catalog refreshes, kept between 1 hour and 7 days. Above about
+ * 596 hours setInterval overflows and fires every millisecond, and a value that is
+ * not a number (e.g. "24h") did the same.
+ */
+export function refreshHours(cfg) {
+  const h = Number(cfg.catalog?.refresh_hours ?? 6);
+  return Number.isFinite(h) ? Math.min(168, Math.max(1, h)) : 6;
+}
 
 async function fetchJson(url, proxy = null) {
   const r = await fetchVia(proxy, url, { headers: { 'user-agent': USER_AGENT, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
@@ -178,7 +191,7 @@ export async function loadCatalog(cfg, { force = false } = {}) {
     if (cached) current = buildIndex(cached, 'cache');
     else if (snap) current = buildIndex(snap, 'bundled snapshot');
   }
-  const maxAge = (cfg.catalog?.refresh_hours ?? 6) * 3600e3;
+  const maxAge = refreshHours(cfg) * 3600e3;
   let age = Infinity;
   try { age = Date.now() - fs.statSync(PATHS.catalog).mtimeMs; } catch { /* none yet */ }
   if (force || age > maxAge || !current || current.source === 'bundled snapshot') {
@@ -188,7 +201,19 @@ export async function loadCatalog(cfg, { force = false } = {}) {
   return current;
 }
 
-export async function refreshCatalog(cfg) {
+/**
+ * Fetch the live catalog. Calls made while a fetch is running share it, and
+ * automatic calls within a minute of the last attempt reuse what is loaded;
+ * `manual` (free-llm update, the dashboard button) skips only that minute.
+ */
+export function refreshCatalog(cfg, { manual = false } = {}) {
+  if (inFlight) return inFlight;
+  if (!manual && Date.now() - lastFetchAttempt < MIN_FETCH_GAP_MS) return Promise.resolve(current);
+  inFlight = fetchCatalog(cfg).finally(() => { inFlight = null; });
+  return inFlight;
+}
+
+async function fetchCatalog(cfg) {
   lastFetchAttempt = Date.now();
   const urls = [cfg.catalog?.url || 'https://free-llm.com/catalog.json', MIRROR];
   for (const url of urls) {
@@ -232,7 +257,7 @@ export function catalogStatus() {
 
 /** Background refresh loop. */
 export function startCatalogRefresh(cfg, onUpdate) {
-  const every = Math.max(1, cfg.catalog?.refresh_hours ?? 6) * 3600e3;
+  const every = refreshHours(cfg) * 3600e3;
   const t = setInterval(async () => {
     const before = current?.generatedAt;
     await refreshCatalog(cfg);
