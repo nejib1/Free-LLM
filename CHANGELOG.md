@@ -11,6 +11,8 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-04
+
 ### Fixed
 
 - **A model the provider has shut down no longer stops the request** (#55, thanks @Pazaak). Cloudflare answers `410 Model has been deprecated` for the Workers AI models it retired on 2026-11-20; the router counted that as "the request is invalid", and three such models on the same provider ended the request with a 400 even though other providers could serve it. Such answers (HTTP 410, or "deprecated" / "decommissioned" / "no longer available" about the model) are now recognised: the model is parked for 30 days, shown as *retired by the provider*, and does not use up the attempt budget. "Three providers rejected it, so it's the request" now really needs three different providers. The six retired models were also removed from the live catalog, so routers drop them at their next catalog refresh even without updating.
@@ -18,6 +20,8 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 - Error messages say why the other models were not tried (for example `Not tried: google-ai-studio: 8× cooling down (quota); cohere: 2× context too small`), how big the request was when size is the problem, and whether more models were left when `max_attempts` was reached. "They usually recover within a minute" is only said when it is likely to be true.
 - OpenRouter's `No endpoints found that support tool use` now only rules the model out for requests with tools, instead of parking it for 6 hours for every request.
 - Cloudflare's error format (`{"errors":[{"message":…}]}`) is read properly, so its messages show in full.
+- Windows installer: Node.js was reported as too old on Windows PowerShell 5.1 (it strips the inner quotes of `node -p`); the version is now read from `node -v`. TLS 1.2 is forced, a failed archive extraction stops the install, and an empty user PATH is handled.
+- The 1.4.0 release had no `free-llm.tgz` archive, so `install.sh` and `install.ps1` failed with a 404; 1.4.1 ships it again.
 
 ## [1.4.0] - 2026-11-29
 
@@ -126,7 +130,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...HEAD
+[1.4.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...router-v1.4.1
 [1.4.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.3.0...router-v1.4.0
 [1.3.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.2.1...router-v1.3.0
 [1.2.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.2.0...router-v1.2.1
