@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { loadConfig, saveConfig, addKey, removeKey, providerCfg, providerKeys, providerAccountId, blockedKeys, hostOf, PATHS, STRATEGIES, cleanChains, CHAIN_NAME_RE, chainDef } from './config.js';
 import { parseProxy, proxyFor, redact } from './proxy.js';
-import { usageReport } from './usage.js';
+import { usageReport, pausedProviders } from './usage.js';
 import { loadCatalog, catalog, catalogStatus, routerUpdate, refreshCatalog, startCatalogRefresh, recommendScore } from './catalog.js';
 import * as st from './state.js';
 import { allTargets, listModels, recentRequests, runEmbeddings, PROFILES, cacheStats, cacheClear, probeGuests, capabilities, describeChain, toolConnected } from './router.js';
@@ -315,6 +315,9 @@ async function admin(cfg, req, res, p, body) {
   if (p === 'stats' && m === 'GET') {
     const days = Number(new URL(req.url, 'http://x').searchParams.get('days') || 7);
     return sendJson(res, 200, st.stats(Math.min(31, Math.max(1, days))));
+  }
+  if (p === 'activity' && m === 'GET') {
+    return sendJson(res, 200, { today: st.outcomesToday(), paused: pausedProviders(allTargets(cfg, 'chat'), st.unavailableInfo), now: Date.now() });
   }
   if (p === 'health' && m === 'GET') return sendJson(res, 200, { targets: st.healthSnapshot() });
   if (p === 'logs' && m === 'GET') {

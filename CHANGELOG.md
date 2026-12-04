@@ -11,6 +11,19 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-04
+
+### Added
+
+- **Guided key setup** on the Free keys page. Each provider without a key now shows three numbered steps (get the key on the provider's site, paste it, add and test) and says what the key unlocks before you add it: how many free chat models, and whether signing up needs a card or a phone number. After adding, the row itself says whether it works, how fast, and how many more models are ready, or shows the provider's own error message with what to do next.
+- **Where you stand**: a three-step indicator at the top of the Free keys page (no key and guest mode, 1–2 keys, 3 keys or more).
+- **Activity page that explains itself.** Three figures for today: requests answered, errors avoided by switching to another provider, and providers paused right now with the reason (daily quota used up, rate limited, key rejected…) and when they come back if that is known. Every line of the request log now says why that model answered: first try for the profile, first available model of a chain, the exact model asked for, or after how many switches and what went wrong with each model tried before.
+- `GET /admin/api/activity` returns the same summary (today's outcomes and paused providers) for scripts.
+
+### Changed
+
+- Requests are now also counted once per request, as the app saw them (answered or not, rescued by a switch or not). The existing per-model counters are unchanged. Everything stays on your computer, as before.
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
@@ -156,7 +169,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.5.0...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.0...HEAD
+[1.6.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.5.0...router-v1.6.0
 [1.5.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.2...router-v1.5.0
 [1.4.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...router-v1.4.2
 [1.4.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...router-v1.4.1

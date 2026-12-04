@@ -91,3 +91,32 @@ export function usageReport(records, providers = new Map(), { now = Date.now() }
     totals,
   };
 }
+
+/**
+ * Providers that cannot answer right now: every one of their routes (model × key)
+ * is paused. `targets` are the router's targets, `info(slug, modelId, keyId)` is
+ * state.unavailableInfo. Returns [{ slug, name, kind, reason, until, routes }],
+ * soonest back first; `until` is when the first route comes back. Providers with
+ * only some routes paused are not listed: they still answer.
+ */
+export function pausedProviders(targets, info) {
+  const by = new Map();
+  for (const t of targets) {
+    const g = by.get(t.provider.slug) || { slug: t.provider.slug, name: t.provider.name, routes: 0, paused: [] };
+    g.routes++;
+    const i = info(t.provider.slug, t.model.id, t.key.id);
+    if (i) g.paused.push(i);
+    by.set(t.provider.slug, g);
+  }
+  const out = [];
+  for (const g of by.values()) {
+    if (!g.routes || g.paused.length < g.routes) continue;
+    const count = {};
+    for (const i of g.paused) count[i.kind] = (count[i.kind] || 0) + 1;
+    const kind = Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+    const same = g.paused.filter((i) => i.kind === kind);
+    const untils = g.paused.map((i) => i.until).filter((u) => Number.isFinite(u));
+    out.push({ slug: g.slug, name: g.name, kind, reason: same[0].reason, until: untils.length ? Math.min(...untils) : null, routes: g.routes });
+  }
+  return out.sort((a, b) => (a.until ?? Infinity) - (b.until ?? Infinity));
+}

@@ -45,6 +45,10 @@ function noteClient(entry) {
 export function logRequest(cfg, entry) {
   RING.push(entry);
   noteClient(entry);
+  // Count what the app saw, once per request (drafts of auto:fusion are internal).
+  if (entry.endpoint !== 'fusion-draft' && !entry.cached && Array.isArray(entry.attempts)) {
+    st.recordOutcome(entry.status === 200, entry.attempts.filter((x) => !x.ok).length);
+  }
   if (RING.length > RING_MAX) RING.shift();
   if (!cfg.log_requests) return;
   try {

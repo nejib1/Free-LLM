@@ -137,6 +137,27 @@ export function recordTrim(savedBytes, n = 1) {
   dirty = true;
 }
 
+/**
+ * One finished request, as the user's app saw it (bumpDay counts attempts, one
+ * per model tried). `switches` is how many models failed before one answered.
+ */
+export function recordOutcome(ok, switches = 0) {
+  const d = today();
+  d.asked = (d.asked || 0) + 1;
+  if (ok) {
+    d.served = (d.served || 0) + 1;
+    if (switches > 0) { d.rescued = (d.rescued || 0) + 1; d.switches = (d.switches || 0) + switches; }
+  }
+  dirty = true;
+}
+
+/** Today's request outcomes; null for the counters when nothing was recorded yet (older versions did not count them). */
+export function outcomesToday() {
+  const d = S.days[dayKey()];
+  if (!d || d.asked == null) return null;
+  return { asked: d.asked, served: d.served || 0, rescued: d.rescued || 0, switches: d.switches || 0 };
+}
+
 /** Raw per-day records (read-only copy), oldest first, for the usage view. */
 export function dayRecords(days = 7) {
   return Object.keys(S.days).sort().slice(-days).map((k) => ({ day: k, ...structuredClone(S.days[k]) }));
@@ -146,16 +167,25 @@ export function dayRecords(days = 7) {
 
 /** Why a target can't be used right now (null = available). */
 export function unavailableReason(p, m, k, needs = {}) {
+  return unavailableInfo(p, m, k, needs)?.reason ?? null;
+}
+
+/**
+ * Same as unavailableReason, with what the dashboard needs to explain a pause:
+ * { reason, kind, until } where `kind` is a short stable word (key, rate_limit,
+ * retired, not_found, quota, server…) and `until` the time (ms) it ends.
+ */
+export function unavailableInfo(p, m, k, needs = {}) {
   const t = now();
   const kf = S.keys[kk(p, k)];
-  if (kf?.invalid_until > t) return `key rejected (${kf.invalid_reason || 'unauthorized'})`;
-  if (kf?.rl?.reset_at > t && kf.rl.remaining_requests === 0) return 'rate limit reached';
+  if (kf?.invalid_until > t) return { reason: `key rejected (${kf.invalid_reason || 'unauthorized'})`, kind: kf.invalid_reason === 'out of free credits' ? 'credits' : 'key', until: kf.invalid_until };
+  if (kf?.rl?.reset_at > t && kf.rl.remaining_requests === 0) return { reason: 'rate limit reached', kind: 'rate_limit', until: kf.rl.reset_at };
   const mf = S.models[mk(p, m)];
-  if (mf?.dead_until > t) return mf.dead_reason || 'model unavailable';
-  if (needs.tools && mf?.no_tools_until > t) return 'no tool calling';
-  if (needs.vision && mf?.no_vision_until > t) return 'no image input';
+  if (mf?.dead_until > t) return { reason: mf.dead_reason || 'model unavailable', kind: /retired/.test(mf.dead_reason || '') ? 'retired' : 'not_found', until: mf.dead_until };
+  if (needs.tools && mf?.no_tools_until > t) return { reason: 'no tool calling', kind: 'no_tools', until: mf.no_tools_until };
+  if (needs.vision && mf?.no_vision_until > t) return { reason: 'no image input', kind: 'no_vision', until: mf.no_vision_until };
   const tg = S.targets[tk(p, m, k)];
-  if (tg?.cooldown_until > t) return `cooling down (${tg.last_error || 'error'})`;
+  if (tg?.cooldown_until > t) return { reason: `cooling down (${tg.last_error || 'error'})`, kind: String(tg.last_error || 'error').split(':')[0], until: tg.cooldown_until };
   return null;
 }
 

@@ -385,3 +385,46 @@ test('free-llm upgrade swaps the installed files and refuses other kinds of inst
   assert.deepEqual(fs.readdirSync(path.join(dir, 'home')), ['app']);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// ---------- 1.6.0: activity summary (request outcomes, paused providers) ----------
+test('request outcomes: served, rescued and switches are counted once per request', async () => {
+  const st = await import('../src/state.js');
+  const before = st.outcomesToday() || { asked: 0, served: 0, rescued: 0, switches: 0 };
+  st.recordOutcome(true, 0);
+  st.recordOutcome(true, 2);
+  st.recordOutcome(false, 3);
+  const o = st.outcomesToday();
+  assert.equal(o.asked - before.asked, 3);
+  assert.equal(o.served - before.served, 2);
+  assert.equal(o.rescued - before.rescued, 1);
+  assert.equal(o.switches - before.switches, 2, 'switches of a failed request did not avoid an error');
+});
+
+test('unavailableInfo gives the reason, a stable kind and the time the pause ends', async () => {
+  const st = await import('../src/state.js');
+  assert.equal(st.unavailableInfo('act-prov', 'm1', 'k1'), null);
+  st.recordFailure('act-prov', 'm1', 'k1', 'quota', { retryAfterMs: 3600e3 });
+  const i = st.unavailableInfo('act-prov', 'm1', 'k1');
+  assert.equal(i.kind, 'quota');
+  assert.match(i.reason, /^cooling down \(quota/);
+  assert.ok(i.until > Date.now() + 3500e3 && i.until < Date.now() + 3700e3);
+  assert.equal(st.unavailableReason('act-prov', 'm1', 'k1'), i.reason);
+  st.recordFailure('act-prov', 'm2', 'k1', 'gone');
+  assert.equal(st.unavailableInfo('act-prov', 'm2', 'k1').kind, 'retired');
+  st.recordFailure('act-prov2', 'm1', 'k9', 'auth', { message: 'invalid api key' });
+  assert.equal(st.unavailableInfo('act-prov2', 'm1', 'k9').kind, 'key');
+});
+
+test('pausedProviders lists a provider only when every route is paused', async () => {
+  const { pausedProviders } = await import('../src/usage.js');
+  const T = (slug, model, key = 'k') => ({ provider: { slug, name: slug.toUpperCase() }, model: { id: model }, key: { id: key } });
+  const targets = [T('a', 'm1'), T('a', 'm2'), T('b', 'm1'), T('b', 'm2'), T('c', 'm1')];
+  const paused = {
+    'a|m1': { reason: 'cooling down (quota)', kind: 'quota', until: 5000 },
+    'a|m2': { reason: 'cooling down (quota)', kind: 'quota', until: 3000 },
+    'b|m1': { reason: 'rate limit reached', kind: 'rate_limit', until: 1000 }, // b/m2 still answers
+  };
+  const out = pausedProviders(targets, (p, m) => paused[`${p}|${m}`] || null);
+  assert.deepEqual(out, [{ slug: 'a', name: 'A', kind: 'quota', reason: 'cooling down (quota)', until: 3000, routes: 2 }]);
+  assert.deepEqual(pausedProviders([], () => null), []);
+});
