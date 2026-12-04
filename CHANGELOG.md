@@ -11,6 +11,9 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+### Added
+- Activity page: on a day the router avoided a few errors, one line invites you to star the project on GitHub. "Hide" removes it for good.
+
 ## [1.6.1] - 2026-12-04
 
 ### Fixed

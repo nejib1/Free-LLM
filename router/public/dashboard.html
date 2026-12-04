@@ -674,6 +674,18 @@ function whyLine(r) {
   if (!/^auto(:|$)/.test(asked)) return t('{model} could not answer right now: another free model did.', { model: `<code>${esc(asked)}</code>` });
   return t('Best free model available for {plan}, first try.', { plan: `<code>${esc(asked)}</code>` });
 }
+// One quiet line on a day the router visibly helped; "Hide" removes it for good in this browser.
+function starNudge(today) {
+  let hidden = null; try { hidden = localStorage.getItem('fllm_star'); } catch {}
+  if (hidden || !today || !(today.rescued >= 3)) return '';
+  return `<div class="result ok mb" style="align-items:center;margin-top:0;flex-wrap:wrap">${I('swap')}<div style="flex:1">${t('The router is free and open source. If it saved you a few errors today, a star on GitHub helps other people find it.')}</div><a class="btn s" href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener">${t('Star on GitHub')}</a><button class="btn s ghost" data-starhide>${t('Hide')}</button></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-starhide]');
+  if (!b) return;
+  try { localStorage.setItem('fllm_star', '1'); } catch {}
+  b.closest('.result').remove();
+});
 pages.activity = async () => {
   const [{ requests }, stats, usage, act] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7'), api('/admin/api/usage?days=7'), api('/admin/api/activity')]);
   const today = act.today;
@@ -690,6 +702,7 @@ pages.activity = async () => {
   $('#main').innerHTML = `
     ${header(t('Activity'), t('Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.'), `${trimToday ? `<span class="chip ac" title="${t('Long tool outputs from coding agents are shortened before they reach a free model (Settings).')}">${t('{kb} KB of tool output trimmed today', { kb: kb(trimToday) })}</span>` : ''}<span class="live"><span class="pulse"></span>${t('Live')}</span>`)}
     <div class="grid ${kpis.length === 3 ? 'g3' : ''} mb">${kpis.join('')}</div>
+    ${starNudge(today)}
     <div class="card tw mb"><div class="ch"><div><h2>${t('Usage today vs free daily limits')}</h2><p>${t('Limits come from the free-llm.com catalog and are estimates. “Pace” is where you will be at midnight UTC at the current rate.')}</p></div></div><table><thead><tr><th>${t('Provider')}</th><th>${t('Requests')}</th><th>${t('Tokens')}</th><th>${t('Daily limit')}</th><th>${t('Pace')}</th></tr></thead><tbody>
       ${usage.today.providers.map((p) => {
         const share = Math.max(p.pct_requests || 0, p.pct_tokens || 0);
