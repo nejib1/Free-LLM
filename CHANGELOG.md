@@ -11,6 +11,14 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+### Fixed
+
+- **A model the provider has shut down no longer stops the request** (#55, thanks @Pazaak). Cloudflare answers `410 Model has been deprecated` for the Workers AI models it retired on 2026-11-20; the router counted that as "the request is invalid", and three such models on the same provider ended the request with a 400 even though other providers could serve it. Such answers (HTTP 410, or "deprecated" / "decommissioned" / "no longer available" about the model) are now recognised: the model is parked for 30 days, shown as *retired by the provider*, and does not use up the attempt budget. "Three providers rejected it, so it's the request" now really needs three different providers. The six retired models were also removed from the live catalog, so routers drop them at their next catalog refresh even without updating.
+- **Long requests and per-request token caps** (#55). Some free tiers cap a single request far below the model's context window (Groq: 8,000 tokens per minute on the free plan, counting the prompt plus `max_tokens`), and some providers count `max_tokens` against the window. After a "request too large" answer the router now retries the same model once with a smaller `max_tokens` when the prompt itself fits (using the provider's own `Limit` / `Requested` / `exceeded by N tokens` figures when it gives them, otherwise 4096). When the prompt alone is too big, the router remembers it for that key and model and stops sending requests that large there for 7 days (*Clear cooldowns* resets it), instead of failing on the same models every time. These answers no longer count against `max_attempts`.
+- Error messages say why the other models were not tried (for example `Not tried: google-ai-studio: 8× cooling down (quota); cohere: 2× context too small`), how big the request was when size is the problem, and whether more models were left when `max_attempts` was reached. "They usually recover within a minute" is only said when it is likely to be true.
+- OpenRouter's `No endpoints found that support tool use` now only rules the model out for requests with tools, instead of parking it for 6 hours for every request.
+- Cloudflare's error format (`{"errors":[{"message":…}]}`) is read properly, so its messages show in full.
+
 ## [1.4.0] - 2026-11-29
 
 ### Added

@@ -216,9 +216,10 @@ Then send `chain:mycode` as the model name (or `auto:mycode`, as long as no buil
 - Reads `Retry-After` and `x-ratelimit-*` headers to stop *before* hitting a limit; tells per-minute limits from daily quotas.
 - Bad keys are detected and parked; several keys per provider are rotated.
 - Learns each model's real speed, reliability, max output and context — and its tool-calling / image support.
+- Long requests: when a provider says a request is too large, the router retries once with a smaller `max_tokens` if the prompt fits, and otherwise remembers that size for that key (free tiers such as Groq's cap one request far below the model's context window), so the next long request goes straight to a model that can take it.
 - Sticky conversations: a chat stays on the same model (consistent style, better caching).
 - Five strategies: balanced, smart, fast, spread, or your own order — plus named fallback chains (`chain:<name>`).
-- Retired models are dropped automatically: when the live catalog stops listing a model as free, the router stops using it, even if an older cached catalog still lists it (and picks it up again if it comes back). The dashboard shows it as *retired*.
+- Retired models are dropped automatically: when the live catalog stops listing a model as free, the router stops using it, even if an older cached catalog still lists it (and picks it up again if it comes back). The dashboard shows it as *retired*. A model the provider itself has shut down (`410`, "model deprecated") is parked at once, without waiting for the catalog.
 - Optional outgoing proxy, HTTP(S) or SOCKS5, for all providers or per provider (see the FAQ).
 
 **Saves your free context**
@@ -281,6 +282,8 @@ free-llm completion bash     tab completion (also zsh, fish): source <(free-llm 
 **How close am I to a provider's daily limit?** `free-llm usage` (or the *Activity* page) shows today's requests and tokens per provider against the daily limit published on free-llm.com, and the pace you are on. Those limits are estimates: providers count in their own way, and the router switches to another provider anyway when one runs out.
 
 **A model I used is gone. Why?** When a free tier ends or a model stops being free, free-llm.com removes it from the catalog the same day, and the router stops sending requests to it. It appears as *retired* in the dashboard (and in `free-llm chain list` if one of your chains names it).
+
+**"All free models failed" on long requests only?** The error lists what was tried and why the other models were not (`Not tried: …`: cooling down after a quota, no tool calling, too small for this request…). Free tiers often cap one request well below the model's context window (Groq's free plan: 8,000 tokens per minute, prompt plus `max_tokens`), so coding agents with big contexts depend on large-window models (Gemini, OpenRouter and Kilo free models…); when those are on cooldown, wait for their limits to reset, start a new or compacted conversation, or add another provider with a large window. *Clear cooldowns* in the dashboard forgets what was learned.
 
 **Does it work offline / with local models?** The catalog also lists local tools (Ollama, LM Studio…); the router itself focuses on hosted free APIs. You can run both side by side.
 

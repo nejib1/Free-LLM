@@ -156,6 +156,12 @@ function retryAfterFrom(headers, text) {
   return ms;
 }
 
+// The provider shut the model down for good ("Model has been deprecated", "has been
+// decommissioned", HTTP 410). Not the request's fault, and retrying will not help.
+const GONE_RE = /\bmodel\b.{0,80}?\b(?:deprecated|decommissioned|retired|discontinued|sunset)\b|\b(?:deprecated|decommissioned|retired|discontinued) model\b|\bmodel\b.{0,80}?\bno longer (?:available|supported|served|offered|exists)/i;
+// …unless the deprecation is about a request parameter, not the model.
+const PARAM_RE = /\b(?:param(?:eter)?s?|argument|field|property|option)\b/i;
+
 export function classify(status, text, headers, { hasTools, hasImages, anonymous } = {}) {
   const msg = extractMessage(text) || `HTTP ${status}`;
   const extra = {};
@@ -163,6 +169,21 @@ export function classify(status, text, headers, { hasTools, hasImages, anonymous
   if (mt) extra.maxTokens = Number(mt[1]);
   const cx = msg.match(/(?:context length|context window|maximum context)[^\d]{0,40}(\d{3,8})/i);
   if (cx) extra.ctx = Number(cx[1]);
+  // A per-request ceiling, e.g. Groq's free tier: "Request too large … on tokens per minute
+  // (TPM): Limit 8000, Requested 23456" (Requested counts the prompt plus max_tokens).
+  const cap = msg.match(/\bLimit\s*:?\s*(\d{3,9}),?\s*Requested\s*:?\s*(\d{3,9})/i);
+  if (cap) { extra.requestCap = Number(cap[1]); extra.requested = Number(cap[2]); }
+  const over = msg.match(/exceeded by (\d{1,9}) tokens?/i);
+  if (over) extra.exceededBy = Number(over[1]);
+
+  if (status === 410 || (status >= 400 && status < 500 && status !== 429 && status !== 413 && GONE_RE.test(msg) && !PARAM_RE.test(msg))) {
+    return new UpstreamError('gone', status, msg);
+  }
+  // OpenRouter-style "No endpoints found that support tool use" (404): the model is fine
+  // without tools, so don't park it for every request.
+  if (hasTools && (status === 400 || status === 404 || status === 422) && /support(?:s|ing)? tool|tool use|tool calling|function calling/i.test(msg)) {
+    return new UpstreamError('no_tools', status, msg);
+  }
 
   if (status === 401 || status === 403) {
     if (anonymous || /model|entitl|access to|not allowed|permission/i.test(msg)) return new UpstreamError(anonymous ? 'rate_limit' : 'not_found', status, msg, { retryAfterMs: anonymous ? 24 * 3600e3 : undefined });
@@ -191,7 +212,9 @@ function extractMessage(text) {
   if (!text) return '';
   try {
     const j = JSON.parse(text);
-    const e = j.error ?? j.detail?.error ?? j.detail ?? j;
+    // Cloudflare's API wraps errors as {"errors":[{"message":…,"code":…}],"success":false}.
+    const cf = Array.isArray(j.errors) && j.errors.length ? j.errors[0] : null;
+    const e = j.error ?? j.detail?.error ?? j.detail ?? cf ?? j;
     const m = typeof e === 'string' ? e : e.message ?? e.msg ?? e.error ?? j.message;
     if (m) return String(typeof m === 'string' ? m : JSON.stringify(m)).slice(0, 500);
   } catch { /* not JSON */ }

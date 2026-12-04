@@ -201,11 +201,24 @@ export function recordSuccess(p, m, k, { latency, ttft, tokensIn = 0, tokensOut 
   bumpDay(p, m, true, tokensIn, tokensOut, latency);
 }
 
+const CAP_DAYS = 7; // a learned request-size ceiling is re-tested after this (keys get upgraded)
+
 /**
- * kind: 'rate_limit' | 'quota' | 'auth' | 'credits' | 'not_found' | 'server' | 'network' |
- *       'timeout' | 'bad_request' | 'no_tools' | 'no_vision' | 'context' | 'empty'
+ * The largest prompt (in the router's own token estimate) this key is known to get
+ * through on this model, or null when nothing was learned. Below a model's context
+ * window when a free tier caps the size of one request (Groq: tokens per minute).
  */
-export function recordFailure(p, m, k, kind, { message = '', retryAfterMs = null, maxTokens = null, ctx = null } = {}) {
+export function promptCap(p, m, k) {
+  const tg = S.targets[tk(p, m, k)];
+  return tg?.prompt_cap && tg.cap_until > now() ? tg.prompt_cap : null;
+}
+
+/**
+ * kind: 'rate_limit' | 'quota' | 'auth' | 'credits' | 'not_found' | 'gone' | 'server' | 'network' |
+ *       'timeout' | 'bad_request' | 'no_tools' | 'no_vision' | 'context' | 'empty'
+ * For 'context', promptCap is the largest prompt (estimated tokens) worth sending again.
+ */
+export function recordFailure(p, m, k, kind, { message = '', retryAfterMs = null, maxTokens = null, ctx = null, promptCap: cap = null } = {}) {
   dirty = true;
   const t = now();
   const tg = target(p, m, k);
@@ -237,6 +250,10 @@ export function recordFailure(p, m, k, kind, { message = '', retryAfterMs = null
       mf.dead_until = t + 6 * 3600e3;
       mf.dead_reason = 'model not found at provider';
       break;
+    case 'gone': // shut down by the provider: it is not coming back
+      mf.dead_until = t + 30 * 24 * 3600e3;
+      mf.dead_reason = 'retired by the provider';
+      break;
     case 'no_tools':
       mf.no_tools_until = t + 7 * 24 * 3600e3;
       break;
@@ -246,6 +263,12 @@ export function recordFailure(p, m, k, kind, { message = '', retryAfterMs = null
     case 'context':
       if (ctx) mf.ctx = ctx;
       if (maxTokens) mf.max_tokens = maxTokens;
+      if (cap > 0) {
+        // Per key: a free tier may cap one request well below the model's context window.
+        const known = tg.prompt_cap && tg.cap_until > t ? tg.prompt_cap : Infinity;
+        tg.prompt_cap = Math.max(256, Math.min(known, Math.floor(cap)));
+        tg.cap_until = t + CAP_DAYS * 24 * 3600e3;
+      }
       break;
     case 'bad_request':
       if (maxTokens) mf.max_tokens = maxTokens;
@@ -299,7 +322,7 @@ export function clearKeyState(p, k) {
 }
 
 export function resetCooldowns() {
-  for (const t of Object.values(S.targets)) { t.cooldown_until = 0; t.streak = 0; }
+  for (const t of Object.values(S.targets)) { t.cooldown_until = 0; t.streak = 0; delete t.prompt_cap; delete t.cap_until; }
   for (const k of Object.values(S.keys)) { delete k.invalid_until; if (k.rl) k.rl.remaining_requests = null; }
   for (const m of Object.values(S.models)) { delete m.dead_until; delete m.no_tools_until; delete m.no_vision_until; }
   dirty = true;
