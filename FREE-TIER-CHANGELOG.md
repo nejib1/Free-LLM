@@ -8,6 +8,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 3, 2026
+
+- 🆕 **[Kado](https://free-llm.com/provider/kado)** — new free provider
+- 🆕 **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — new free provider
+
 ### December 2, 2026
 
 - ➖ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — no longer free: Kimi K3.1 Pro
