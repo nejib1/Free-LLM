@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://free-llm.com" target="_blank" rel="noopener"><strong>🌐 Live directory: free-llm.com</strong></a> ·
   <a href="https://free-llm.com/models" target="_blank" rel="noopener">Free models</a> ·
-  <a href="https://free-llm.com/compare" target="_blank" rel="noopener">Compare</a> ·
+  <a href="https://free-llm.com/router" target="_blank" rel="noopener">⚡ Router</a> ·
+  <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">Integrations</a> ·
   <a href="https://free-llm.com/guides" target="_blank" rel="noopener">Guides</a> ·
   <a href="https://free-llm.com/changelog" target="_blank" rel="noopener">Changelog</a> ·
   <a href="https://free-llm.com/submit" target="_blank" rel="noopener">Submit a provider</a>

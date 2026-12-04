@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://free-llm.com" target="_blank" rel="noopener"><strong>🌐 在线目录：free-llm.com</strong></a> ·
   <a href="https://free-llm.com/models" target="_blank" rel="noopener">免费模型</a> ·
-  <a href="https://free-llm.com/compare" target="_blank" rel="noopener">对比</a> ·
+  <a href="https://free-llm.com/router" target="_blank" rel="noopener">⚡ Router</a> ·
+  <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">工具接入</a> ·
   <a href="https://free-llm.com/guides" target="_blank" rel="noopener">指南</a> ·
   <a href="https://free-llm.com/changelog" target="_blank" rel="noopener">更新日志</a> ·
   <a href="https://free-llm.com/submit" target="_blank" rel="noopener">提交提供商</a>

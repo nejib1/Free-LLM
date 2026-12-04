@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://free-llm.com" target="_blank" rel="noopener"><strong>🌐 ライブディレクトリ：free-llm.com</strong></a> ·
   <a href="https://free-llm.com/models" target="_blank" rel="noopener">無料モデル</a> ·
-  <a href="https://free-llm.com/compare" target="_blank" rel="noopener">比較</a> ·
+  <a href="https://free-llm.com/router" target="_blank" rel="noopener">⚡ Router</a> ·
+  <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">ツール連携</a> ·
   <a href="https://free-llm.com/guides" target="_blank" rel="noopener">ガイド</a> ·
   <a href="https://free-llm.com/changelog" target="_blank" rel="noopener">変更履歴</a> ·
   <a href="https://free-llm.com/submit" target="_blank" rel="noopener">プロバイダーを提案</a>

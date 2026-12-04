@@ -6,7 +6,8 @@
 <p align="center">
   <a href="https://free-llm.com" target="_blank" rel="noopener"><strong>🌐 실시간 디렉터리: free-llm.com</strong></a> ·
   <a href="https://free-llm.com/models" target="_blank" rel="noopener">무료 모델</a> ·
-  <a href="https://free-llm.com/compare" target="_blank" rel="noopener">비교</a> ·
+  <a href="https://free-llm.com/router" target="_blank" rel="noopener">⚡ Router</a> ·
+  <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">도구 연동</a> ·
   <a href="https://free-llm.com/guides" target="_blank" rel="noopener">가이드</a> ·
   <a href="https://free-llm.com/changelog" target="_blank" rel="noopener">변경 기록</a> ·
   <a href="https://free-llm.com/submit" target="_blank" rel="noopener">제공업체 제안</a>
