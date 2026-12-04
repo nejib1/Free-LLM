@@ -1,5 +1,6 @@
 // Unit tests for 1.4.0 features: tool-output trimming, usage/quota report,
-// outgoing proxies (HTTP CONNECT, absolute-form, SOCKS5), named chains, retired models.
+// outgoing proxies (HTTP CONNECT, absolute-form, SOCKS5), named chains, retired models,
+// and catalog refresh spacing (1.4.2).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -287,4 +288,34 @@ test('retired: a model that leaves the live catalog is retired, and comes back i
   assert.equal(st.isRetired('p', 'b'), false);
   st.noteCatalogChange(new Set(), new Set(['p|a']), {}, ['p|c']);
   assert.equal(st.isRetired('p', 'c'), true);
+});
+
+// ---------- catalog refresh ----------
+
+test('catalog refresh: a huge or invalid refresh_hours never makes a 1 ms timer', async () => {
+  const { refreshHours } = await import('../src/catalog.js');
+  assert.equal(refreshHours({}), 6);
+  assert.equal(refreshHours({ catalog: { refresh_hours: 12 } }), 12);
+  assert.equal(refreshHours({ catalog: { refresh_hours: 8760 } }), 168);
+  assert.equal(refreshHours({ catalog: { refresh_hours: '24h' } }), 6);
+  assert.equal(refreshHours({ catalog: { refresh_hours: 0 } }), 1);
+  assert.ok(refreshHours({ catalog: { refresh_hours: 1e12 } }) * 3600e3 < 2 ** 31 - 1);
+});
+
+test('catalog refresh: simultaneous and repeated calls make one request', async () => {
+  let hits = 0;
+  const body = JSON.stringify({ schema_version: 2, generated_at: new Date().toISOString(), providers: [{ slug: 'p', name: 'P', base_url: 'https://p.example/v1', models: [{ id: 'm', name: 'M' }] }] });
+  const srv = http.createServer((req, res) => { hits++; setTimeout(() => { res.setHeader('content-type', 'application/json'); res.end(body); }, 30); });
+  servers.push(srv);
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const { refreshCatalog, catalogStatus } = await import('../src/catalog.js');
+  const cfg = { catalog: { url: `http://127.0.0.1:${srv.address().port}/catalog.json` } };
+  await Promise.all(Array.from({ length: 20 }, () => refreshCatalog(cfg)));
+  assert.equal(hits, 1, 'calls made during a fetch share it');
+  for (let i = 0; i < 20; i++) await refreshCatalog(cfg);
+  assert.equal(hits, 1, 'automatic refreshes are at least a minute apart');
+  await refreshCatalog(cfg, { manual: true });
+  assert.equal(hits, 2, 'free-llm update and the dashboard button still fetch');
+  assert.equal(catalogStatus().last_error, null);
+  assert.equal(catalogStatus().models, 1);
 });

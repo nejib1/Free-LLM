@@ -11,6 +11,12 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-04
+
+### Fixed
+
+- **The router could download the catalog continuously.** A `catalog.refresh_hours` above about 596 hours (24.8 days), or a value that is not a number such as `"24h"`, overflowed Node's timer, which then fired every millisecond. The value is now kept between 1 hour and 7 days. Calls made while a download is running share it, and automatic refreshes are at least a minute apart; `free-llm update` and the dashboard's refresh button still download at once.
+
 ## [1.4.1] - 2026-12-04
 
 ### Fixed
@@ -130,7 +136,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.2...HEAD
+[1.4.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...router-v1.4.2
 [1.4.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...router-v1.4.1
 [1.4.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.3.0...router-v1.4.0
 [1.3.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.2.1...router-v1.3.0

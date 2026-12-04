@@ -15,7 +15,7 @@ if (major < 18) {
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const { loadConfig, saveConfig, configExists, addKey, removeKey, providerKeys, providerCfg, providerAccountId, hostOf, PATHS, STRATEGIES, CHAIN_NAME_RE, chainDef } = await import('../src/config.js');
-const { loadCatalog, catalog, catalogStatus, refreshCatalog, recommendScore } = await import('../src/catalog.js');
+const { loadCatalog, catalog, catalogStatus, refreshCatalog, refreshHours, recommendScore } = await import('../src/catalog.js');
 const st = await import('../src/state.js');
 const { runChat, allTargets, listModels, PROFILES, describeChain } = await import('../src/router.js');
 const { parseProxy, proxyFor, redact } = await import('../src/proxy.js');
@@ -592,7 +592,7 @@ async function cmdConfig() {
   out(`${bold('Address')}    ${urls(cfg).root}`);
   out(`${bold('API key')}    ${cfg.api_key}`);
   out(`${bold('Strategy')}   ${cfg.strategy}  ${dim(`(${STRATEGIES.join(' | ')}) — change it in the dashboard`)}`);
-  out(`${bold('Catalog')}    ${cfg.catalog.url}  ${dim(`refresh every ${cfg.catalog.refresh_hours} h`)}`);
+  out(`${bold('Catalog')}    ${cfg.catalog.url}  ${dim(`refresh every ${refreshHours(cfg)} h`)}`);
 }
 
 /** Call the running router's admin API (null when it is not running). */
@@ -739,7 +739,7 @@ try {
     case 'doctor': await cmdDoctor(); break;
     case 'update': {
       const cfg = loadConfig();
-      await refreshCatalog(cfg);
+      await refreshCatalog(cfg, { manual: true });
       const s = catalogStatus();
       out(s.last_error ? red(`Update failed: ${s.last_error}`) : green(`Catalog updated: ${s.providers} providers, ${s.models} models (${s.source}).`));
       break;
