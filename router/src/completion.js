@@ -31,6 +31,7 @@ export const COMMANDS = {
   ask: { about: 'same as chat', flags: ['--model'] },
   doctor: { about: 'diagnose problems' },
   update: { about: 'refresh the model catalog now' },
+  upgrade: { about: 'install the newest router version', flags: ['--force'] },
   service: { about: 'start automatically at login', subs: ['install', 'uninstall'] },
   config: { about: 'where files live, current settings' },
   version: { about: 'print the version' },

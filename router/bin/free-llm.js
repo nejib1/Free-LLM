@@ -15,7 +15,8 @@ if (major < 18) {
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const { loadConfig, saveConfig, configExists, addKey, removeKey, providerKeys, providerCfg, providerAccountId, hostOf, PATHS, STRATEGIES, CHAIN_NAME_RE, chainDef } = await import('../src/config.js');
-const { loadCatalog, catalog, catalogStatus, refreshCatalog, refreshHours, recommendScore } = await import('../src/catalog.js');
+const { loadCatalog, catalog, catalogStatus, refreshCatalog, refreshHours, recommendScore, routerUpdate } = await import('../src/catalog.js');
+const { upgradeInstall, installMethod, upgradeHint } = await import('../src/update.js');
 const st = await import('../src/state.js');
 const { runChat, allTargets, listModels, PROFILES, describeChain } = await import('../src/router.js');
 const { parseProxy, proxyFor, redact } = await import('../src/proxy.js');
@@ -145,7 +146,8 @@ ${bold('Use it')}
 ${bold('Maintenance')}
   free-llm doctor               diagnose problems
   free-llm update               refresh the model catalog now (it also refreshes on its own)
-  free-llm service install      start automatically at login (systemd / launchd)
+  free-llm upgrade              install the newest router version (keys and settings are kept)
+  free-llm service install      start automatically at login, in the background (uninstall to undo)
   free-llm config               where files live, current settings
   free-llm proxy [set <url> [--provider p] | off [--provider p]]   outgoing HTTP(S)/SOCKS5 proxy
   free-llm completion <shell>   tab completion: bash | zsh | fish (e.g. source <(free-llm completion bash))
@@ -155,33 +157,51 @@ Docs: https://free-llm.com/router · Catalog: https://free-llm.com
 `);
 }
 
-async function onboarding() {
-  const cfg = loadConfig();
-  const cat = await ensureCatalog(cfg);
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const hasGuest = [...cat.providers.values()].some((p) => p.usable && p.anonymousKey !== null);
-  out(`
-${bold('⚡ Welcome to Free-LLM Router')}
+/** One real question, answered by whatever free model is up: proof that the install works. */
+async function firstAnswer(cfg) {
+  st.loadState();
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 30000);
+  const started = Date.now();
+  let text = '';
+  let meta = null;
+  try {
+    for await (const ev of runChat(cfg, { model: 'auto:fast', messages: [{ role: 'user', content: 'Say hello and tell me one fun fact, in two short sentences.' }], stream: true, max_tokens: 200 }, { stream: true, endpoint: 'cli', signal: ac.signal })) {
+      if (ev.t === 'meta') meta = ev;
+      if (ev.t === 'text') text += ev.v;
+    }
+  } catch (e) {
+    return { ok: false, error: ac.signal.aborted ? 'no free model answered within 30 seconds' : e.message };
+  } finally {
+    clearTimeout(timer);
+  }
+  text = text.replace(/\s+/g, ' ').trim();
+  return text ? { ok: true, text, served: `${meta?.provider}/${meta?.model}`, ms: Date.now() - started } : { ok: false, error: 'the model sent an empty answer' };
+}
 
-${bold('What it does, in one sentence:')} you give it a few ${green('free')} API keys, and it gives you
-${bold('one')} address that works like the OpenAI / Anthropic API. Behind it, it always picks
-a free model that is up, and switches instantly when one is slow, down or out of quota.
+/** Can a browser be opened from here? (not over SSH, not on a server without a display) */
+function canOpenBrowser() {
+  if (process.env.SSH_CONNECTION || process.env.SSH_TTY) return false;
+  if (process.platform === 'win32' || process.platform === 'darwin') return true;
+  return Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+}
 
-${dim(hasGuest ? 'It already works right now with no key at all ("guest mode", slower).' : 'It needs at least one free key to answer. Most take 1 minute and no credit card.')}
-${dim('Each free key you add makes it faster and stronger.')}
-`);
-  out(green(bold('🔒 100% local and private')));
-  out(`   • Your keys are stored ${bold('only on this computer')}, encrypted (AES-256-GCM), in ${PATHS.home}`);
-  out(`   • Each key is sent ${bold('only to its own provider')} (your Groq key only to api.groq.com…), and locked to that address`);
-  out('   • Nothing goes through free-llm.com: no account, no telemetry, no tracking');
-  out(`   • Open source — read the code: ${dim('https://github.com/nejib1/Free-LLM/tree/main/router')}\n`);
-  const recs = recommended(cat, 8);
-  out(bold('Best free providers to start with:'));
+/** Can the router be started at login on this system? */
+function serviceSupported() {
+  if (process.platform === 'win32') return Boolean(process.env.APPDATA);
+  if (process.platform === 'darwin') return true;
+  if (process.platform === 'linux') return spawnSync('systemctl', ['--user', 'show-environment'], { stdio: 'ignore' }).status === 0;
+  return false;
+}
+
+const yes = (answer, dflt) => { const a = answer.trim().toLowerCase(); return a ? ['y', 'yes', 'o', 'oui', 's', 'si', 'j', 'ja'].includes(a) : dflt; };
+
+async function askKeys(rl, cfg, cat, recs) {
+  out(bold('\nBest free providers to start with:'));
   recs.forEach((p, i) => {
     out(`  ${cyan(String(i + 1).padStart(2))}. ${bold(p.name.padEnd(26))} ${(SIGNUP[p.signup] || '').padEnd(color ? 24 : 15)} ${dim(p.helpUrl)}`);
   });
   out(dim('\n  (the link shows exactly how to get the key; full list: free-llm providers)\n'));
-
   for (const p of recs) {
     const has = providerKeys(cfg, p.slug).length;
     if (has) { out(`  ${green('✓')} ${p.name}: key already saved`); continue; }
@@ -206,21 +226,121 @@ ${dim('Each free key you add makes it faster and stronger.')}
       if (k) { const id = addKey(cfg, p.slug, k, 'setup'); saveConfig(cfg); const r = await testProviderKey(cfg, p, id); out(r.ok ? green('  works') : red(`  problem: ${r.error}`)); }
     }
   }
+}
 
-  const agents = ['claude', 'codex', 'opencode', 'aider'].filter((a) => which(a === 'claude' ? 'claude' : a));
+/**
+ * First run. Shows a real answer before asking for anything, then three short
+ * questions. Returns true when the router was left running in the background.
+ */
+async function onboarding({ keysOnly = false } = {}) {
+  const cfg = loadConfig();
+  const cat = await ensureCatalog(cfg);
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const hasGuest = [...cat.providers.values()].some((p) => p.usable && p.anonymousKey !== null);
+  const recs = recommended(cat, 8);
+  out(`
+${bold('⚡ Welcome to Free-LLM Router')} ${dim(VERSION)}
+
+One local address that works like the OpenAI and Anthropic APIs. Behind it, the router
+picks a ${green('free')} model that is up, and switches the moment a provider is slow or out of quota.
+
+${green('🔒 Local and private.')} Keys stay on this computer, encrypted, and each one is only sent to
+its own provider. No account, no tracking. ${dim('Code: github.com/nejib1/Free-LLM')}
+`);
+  if (keysOnly) {
+    await askKeys(rl, cfg, cat, recs);
+    rl.close();
+    saveConfig(cfg);
+    return false;
+  }
+
+  let works = false;
+  if (hasGuest) {
+    out(bold('Checking that it works, before any key or sign-up…'));
+    out(`  ${dim('You    ')} Say hello and tell me one fun fact, in two short sentences.`);
+    process.stdout.write(`  ${dim('Model  ')} ${dim('…')}`);
+    const r = await firstAnswer(cfg);
+    process.stdout.write(color ? '\r\x1b[K' : '\n');
+    if (r.ok) {
+      works = true;
+      out(`  ${dim('Model  ')} ${r.text.length > 300 ? r.text.slice(0, 300) + '…' : r.text}`);
+      out(`  ${green('✓ It works.')} ${dim(`Answered by ${r.served} in ${fmtMs(r.ms)}, with no key at all (guest mode).`)}\n`);
+    } else {
+      out(`  ${yellow('No answer yet')} ${dim(`(${r.error})`)}. The no-key models are busy right now: a free key fixes that.\n`);
+    }
+  } else {
+    out(`${yellow('One thing is needed:')} a free key from at least one provider. Most take a minute and no credit card.`);
+  }
+
+  if (!works) await askKeys(rl, cfg, cat, recs);
+  else {
+    out(dim('  Guest mode is shared and slow. A few free keys (a minute each, most need no card) unlock dozens of strong models.'));
+    if (yes(await rl.question(`  Add free keys now? ${dim('You can also do it later in the dashboard. [y/N]')} `), false)) await askKeys(rl, cfg, cat, recs);
+  }
+
+  const agents = ['claude', 'codex', 'opencode', 'aider'].filter((a) => which(a));
   if (agents.length) {
     out(`\n${bold('Coding tools found on this computer:')} ${agents.map((a) => AGENTS[a].name).join(', ')}`);
     for (const a of agents) {
-      const yes = (await rl.question(`  Make ${bold(AGENTS[a].name)} use free models? ${dim('[y/N]')} `)).trim().toLowerCase();
-      if (yes === 'y' || yes === 'yes' || yes === 'o' || yes === 'oui') {
+      if (yes(await rl.question(`  Make ${bold(AGENTS[a].name)} use free models? ${dim('(a backup of its settings is kept) [y/N]')} `), false)) {
         const r = AGENTS[a].apply(cfg, {});
         out(`  ${green('✓')} ${r.note} ${dim(`(${r.file}, backup in ${PATHS.backups})`)}`);
       }
     }
   }
+
+  let background = false;
+  if (serviceSupported()) {
+    out('');
+    if (yes(await rl.question(`  Keep the router running in the background and start it when you log in? ${dim('(undo: free-llm service uninstall) [Y/n]')} `), true)) {
+      saveConfig(cfg);
+      background = await serviceInstall(cfg, { quiet: true });
+      if (!background) out(yellow('  Could not set that up here; the router will run in this window instead.'));
+    }
+  }
   rl.close();
   saveConfig(cfg);
-  out(`\n${green('All set.')} Starting the router…  ${dim('(next time just run: free-llm)')}\n`);
+  if (!background) {
+    out(`\n${green('All set.')} Starting the router…  ${dim('(next time just run: free-llm)')}\n`);
+    if (canOpenBrowser()) flags.open = true;
+    return false;
+  }
+  for (let i = 0; i < 40 && !(await routerRunning(cfg)); i++) await sleep(250);
+  if (!(await routerRunning(cfg))) {
+    out(yellow(`\nThe background router is not answering yet (see ${path.join(PATHS.home, 'router.log')}). Starting it in this window instead…\n`));
+    if (canOpenBrowser()) flags.open = true;
+    return false;
+  }
+  const u = urls(cfg);
+  const opened = canOpenBrowser();
+  if (opened) openUrl(u.root);
+  out(`
+${green(bold('✓ Free-LLM Router is running in the background.'))} ${dim('You can close this window.')}
+
+  Dashboard   ${cyan(u.root)}${opened ? dim('   (opening in your browser)') : ''}
+  OpenAI API  ${u.v1}
+  API key     ${cfg.api_key}
+  Model       auto ${dim('(or auto:coding, auto:fast, auto:smart)')}
+
+  ${bold('Next')}  add free keys in the dashboard for speed · ${bold('free-llm setup claude')} (codex, opencode, aider)
+        ${dim('free-llm status · free-llm stop · free-llm help')}
+`);
+  return true;
+}
+
+async function startDaemon(cfg, { quiet = false } = {}) {
+  fs.mkdirSync(PATHS.home, { recursive: true });
+  const logFile = path.join(PATHS.home, 'router.log');
+  const fd = fs.openSync(logFile, 'a');
+  const args = [path.join(HERE, 'free-llm.js'), 'start'];
+  if (flags.port) args.push('--port', String(flags.port));
+  if (flags.host) args.push('--host', String(flags.host));
+  const child = spawn(process.execPath, args, { detached: true, windowsHide: true, stdio: ['ignore', fd, fd], env: process.env });
+  child.unref();
+  for (let i = 0; i < 40; i++) { await sleep(250); if (await routerRunning(cfg)) break; }
+  const up = await routerRunning(cfg);
+  if (!quiet) out(up ? green(`Router started in the background → ${urls(cfg).root}`) : red(`Router did not start — see ${logFile}`));
+  return up;
 }
 
 async function cmdStart() {
@@ -233,20 +353,12 @@ async function cmdStart() {
   }
   const cfg = base;
   if (await routerRunning(cfg)) {
-    out(yellow(`The router is already running at ${urls(cfg).root}`));
+    out(green(`The router is already running → ${urls(cfg).root}`) + dim('   (free-llm status · free-llm stop)'));
+    if (flags.open) openUrl(urls(cfg).root);
     return;
   }
   if (flags.daemon) {
-    fs.mkdirSync(PATHS.home, { recursive: true });
-    const logFile = path.join(PATHS.home, 'router.log');
-    const fd = fs.openSync(logFile, 'a');
-    const args = [path.join(HERE, 'free-llm.js'), 'start'];
-    if (flags.port) args.push('--port', String(flags.port));
-    if (flags.host) args.push('--host', String(flags.host));
-    const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', fd, fd], env: process.env });
-    child.unref();
-    for (let i = 0; i < 40; i++) { await sleep(250); if (await routerRunning(cfg)) break; }
-    out((await routerRunning(cfg)) ? green(`Router started in the background → ${urls(cfg).root}`) : red(`Router did not start — see ${logFile}`));
+    await startDaemon(cfg);
     return;
   }
   const { startServer } = await import('../src/server.js');
@@ -279,7 +391,7 @@ async function cmdStatus() {
   const up = await routerRunning(cfg);
   const r = up ? await fetch(`${urls(cfg).root}/admin/api/status`, { headers: { authorization: `Bearer ${cfg.api_key}` } }).then((x) => x.json()) : null;
   if (flags.json) {
-    outJson(r ? { running: true, version: r.version, root_url: r.root_url, models: r.models, targets: r.targets, healthy_targets: r.healthy_targets, guest_mode: r.guest_mode, today: r.today, catalog: r.catalog, strategy: r.strategy } : { running: false, root_url: urls(cfg).root });
+    outJson(r ? { running: true, version: r.version, root_url: r.root_url, models: r.models, targets: r.targets, healthy_targets: r.healthy_targets, guest_mode: r.guest_mode, update: r.update || null, today: r.today, catalog: r.catalog, strategy: r.strategy } : { running: false, root_url: urls(cfg).root });
     return;
   }
   out(`${bold('Router')}      ${up ? green('running') : red('not running')}  ${dim(urls(cfg).root)}`);
@@ -288,6 +400,7 @@ async function cmdStatus() {
   out(`${bold('Today')}       ${r.today.requests} requests · ${r.today.ok} ok · ${r.today.fail} retried · ${r.today.tokens.toLocaleString()} tokens`);
   out(`${bold('Catalog')}     ${r.catalog.providers} providers, ${r.catalog.models} models — ${r.catalog.source}`);
   out(`${bold('Strategy')}    ${r.strategy}`);
+  if (r.update?.available) out(`${bold('Update')}      ${yellow(`version ${r.update.latest} is out`)} (you have ${r.version})  ${dim(r.update.command)}`);
   const tunnel = sshTunnelHint(cfg);
   if (tunnel) out(`${bold('SSH tunnel')}  ${tunnel.command}  ${dim(`→ ${tunnel.url}`)}`);
 }
@@ -493,7 +606,12 @@ async function cmdDoctor() {
       try { providerKeys(cfg, slug); } catch { line(false, `Key ${k.id} for ${slug} cannot be decrypted`, 'master.key changed?'); }
     }
   }
-  line(keys > 0, `${keys} API key(s) saved`, keys ? '' : 'the router needs at least one free key — run: free-llm providers');
+  const guest = Boolean(cat) && [...cat.providers.values()].some((p) => p.usable && p.anonymousKey !== null);
+  if (keys > 0) line(true, `${keys} API key${keys === 1 ? '' : 's'} saved`);
+  else if (guest) out(`  ${dim('·')} No API key yet: guest mode answers without one, slowly  ${dim('add free keys for speed — free-llm providers')}`);
+  else line(false, 'No API key saved', 'the router needs at least one free key — run: free-llm providers');
+  const upd = routerUpdate();
+  if (upd.available) out(`  ${yellow('↑')} Version ${upd.latest} is out (you have ${VERSION})  ${dim(upd.command)}`);
   if (cat) {
     for (const [slug, v] of Object.entries(cfg.providers)) {
       const p = cat.providers.get(slug);
@@ -532,57 +650,106 @@ async function cmdDoctor() {
   out(ok ? green('\nEverything looks good.') : yellow('\nSome things need attention (see ✗ above).'));
 }
 
+/** Start the router at login and right now. Returns true when it is in place. */
+async function serviceInstall(cfg, { quiet = false } = {}) {
+  const node = process.execPath;
+  const script = path.join(HERE, 'free-llm.js');
+  const say = (m) => { if (!quiet) out(m); };
+  if (process.platform === 'linux') {
+    const dir = path.join(os.homedir(), '.config', 'systemd', 'user');
+    const file = path.join(dir, 'free-llm-router.service');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, `[Unit]\nDescription=Free-LLM Router\nAfter=network-online.target\n\n[Service]\nExecStart="${node}" "${script}" start\nRestart=on-failure\nRestartSec=5\nEnvironment=FREE_LLM_HOME=${PATHS.home}\n\n[Install]\nWantedBy=default.target\n`);
+    const io = quiet ? 'ignore' : 'inherit';
+    spawnSync('systemctl', ['--user', 'daemon-reload'], { stdio: io });
+    const r = spawnSync('systemctl', ['--user', 'enable', '--now', 'free-llm-router'], { stdio: io });
+    say(r.status === 0 ? green(`Installed: the router now starts at login → ${urls(cfg).root}`) : yellow(`Unit written to ${file}; enable it with: systemctl --user enable --now free-llm-router`));
+    return r.status === 0;
+  }
+  if (process.platform === 'darwin') {
+    const file = path.join(os.homedir(), 'Library', 'LaunchAgents', 'com.free-llm.router.plist');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>\n<key>Label</key><string>com.free-llm.router</string>\n<key>ProgramArguments</key><array><string>${node}</string><string>${script}</string><string>start</string></array>\n<key>EnvironmentVariables</key><dict><key>FREE_LLM_HOME</key><string>${PATHS.home}</string></dict>\n<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>\n<key>StandardOutPath</key><string>${path.join(PATHS.home, 'router.log')}</string>\n<key>StandardErrorPath</key><string>${path.join(PATHS.home, 'router.log')}</string>\n</dict></plist>\n`);
+    spawnSync('launchctl', ['unload', file], { stdio: 'ignore' });
+    const r = spawnSync('launchctl', ['load', file], { stdio: quiet ? 'ignore' : 'inherit' });
+    say(green(`Installed: the router now starts at login → ${urls(cfg).root}`));
+    return r.status === 0;
+  }
+  if (process.platform === 'win32') {
+    const startup = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'free-llm-router.vbs');
+    try {
+      fs.mkdirSync(path.dirname(startup), { recursive: true });
+      fs.writeFileSync(startup, `CreateObject("Wscript.Shell").Run """${node}"" ""${script}"" start", 0, False\n`);
+    } catch (e) {
+      say(red(`Could not write ${startup}: ${e.message}`));
+      return false;
+    }
+    say(green('Added to Windows startup. Starting now…'));
+    if (!(await routerRunning(cfg))) await startDaemon(cfg, { quiet });
+    return routerRunning(cfg);
+  }
+  say(yellow('Automatic start is not supported on this system; use: free-llm start --daemon'));
+  return false;
+}
+
+function serviceUninstall() {
+  if (process.platform === 'linux') {
+    spawnSync('systemctl', ['--user', 'disable', '--now', 'free-llm-router'], { stdio: 'inherit' });
+    try { fs.unlinkSync(path.join(os.homedir(), '.config', 'systemd', 'user', 'free-llm-router.service')); } catch { /* ignore */ }
+    out(green('Service removed.'));
+  } else if (process.platform === 'darwin') {
+    const file = path.join(os.homedir(), 'Library', 'LaunchAgents', 'com.free-llm.router.plist');
+    spawnSync('launchctl', ['unload', file]);
+    try { fs.unlinkSync(file); } catch { /* ignore */ }
+    out(green('Service removed.'));
+  } else if (process.platform === 'win32') {
+    try { fs.unlinkSync(path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'free-llm-router.vbs')); } catch { /* ignore */ }
+    out(green('Removed from startup.') + dim('  (a router that is running keeps running: free-llm stop)'));
+  } else out(yellow('Nothing to remove on this system.'));
+}
+
 async function cmdService() {
   const cfg = loadConfig();
   const sub = pos.shift();
   if (sub !== 'install' && sub !== 'uninstall') {
-    out(`Usage: free-llm service install     ${dim('start the router automatically at login')}
+    out(`Usage: free-llm service install     ${dim('start the router automatically at login, in the background')}
        free-llm service uninstall   ${dim('stop doing that')}`);
     return;
   }
-  const node = process.execPath;
-  const script = path.join(HERE, 'free-llm.js');
-  if (process.platform === 'linux') {
-    const dir = path.join(os.homedir(), '.config', 'systemd', 'user');
-    const file = path.join(dir, 'free-llm-router.service');
-    if (sub === 'uninstall') {
-      spawnSync('systemctl', ['--user', 'disable', '--now', 'free-llm-router'], { stdio: 'inherit' });
-      try { fs.unlinkSync(file); } catch { /* ignore */ }
-      out(green('Service removed.'));
-      return;
-    }
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(file, `[Unit]\nDescription=Free-LLM Router\nAfter=network-online.target\n\n[Service]\nExecStart=${node} ${script} start\nRestart=on-failure\nRestartSec=5\nEnvironment=FREE_LLM_HOME=${PATHS.home}\n\n[Install]\nWantedBy=default.target\n`);
-    spawnSync('systemctl', ['--user', 'daemon-reload'], { stdio: 'inherit' });
-    const r = spawnSync('systemctl', ['--user', 'enable', '--now', 'free-llm-router'], { stdio: 'inherit' });
-    out(r.status === 0 ? green(`Installed: the router now starts at login → ${urls(cfg).root}`) : yellow(`Unit written to ${file}; enable it with: systemctl --user enable --now free-llm-router`));
+  if (sub === 'uninstall') return serviceUninstall();
+  await serviceInstall(cfg);
+}
+
+async function cmdUpgrade() {
+  const cfg = loadConfig();
+  const method = installMethod();
+  if (method !== 'installer') {
+    out(`This copy of the router was installed another way (${method}). To get the newest version:\n  ${bold(upgradeHint(method))}`);
     return;
   }
-  if (process.platform === 'darwin') {
-    const file = path.join(os.homedir(), 'Library', 'LaunchAgents', 'com.free-llm.router.plist');
-    if (sub === 'uninstall') {
-      spawnSync('launchctl', ['unload', file]);
-      try { fs.unlinkSync(file); } catch { /* ignore */ }
-      out(green('Service removed.'));
-      return;
-    }
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>\n<key>Label</key><string>com.free-llm.router</string>\n<key>ProgramArguments</key><array><string>${node}</string><string>${script}</string><string>start</string></array>\n<key>RunAtLoad</key><true/><key>KeepAlive</key><true/>\n<key>StandardOutPath</key><string>${path.join(PATHS.home, 'router.log')}</string>\n<key>StandardErrorPath</key><string>${path.join(PATHS.home, 'router.log')}</string>\n</dict></plist>\n`);
-    spawnSync('launchctl', ['unload', file]);
-    spawnSync('launchctl', ['load', file], { stdio: 'inherit' });
-    out(green(`Installed: the router now starts at login → ${urls(cfg).root}`));
+  await loadCatalog(cfg).catch(() => null);
+  await refreshCatalog(cfg, { manual: true }).catch(() => null);
+  const up = routerUpdate();
+  if (up.latest && !up.available && !flags.force) {
+    out(green(`You already have the newest version (${VERSION}).`) + dim('  Reinstall anyway: free-llm upgrade --force'));
     return;
   }
-  if (process.platform === 'win32') {
-    const startup = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup', 'free-llm-router.vbs');
-    if (sub === 'uninstall') { try { fs.unlinkSync(startup); } catch { /* ignore */ } out(green('Removed from startup.')); return; }
-    fs.writeFileSync(startup, `CreateObject("Wscript.Shell").Run """${node}"" ""${script}"" start", 0, False\n`);
-    out(green(`Added to Windows startup. Starting now…`));
-    flags.daemon = true;
-    await cmdStart();
-    return;
+  const wasRunning = await routerRunning(cfg);
+  if (wasRunning) { out(dim('Stopping the running router…')); await cmdStop(); await sleep(800); }
+  const r = await upgradeInstall({ log: (m) => out(dim(m)) });
+  if (!r.ok) {
+    out(red(`Upgrade failed: ${r.error}`));
+    out(dim(`Nothing was changed. You can also run the installer again: ${upgradeHint('other')}`));
+    if (wasRunning) await startDaemon(cfg);
+    process.exit(1);
   }
-  out(yellow('Automatic start is not supported on this system; use: free-llm start --daemon'));
+  out(green(`Free-LLM Router ${r.version} is installed.`) + dim(`  (was ${VERSION}; keys and settings are untouched)`));
+  out(dim(`What changed: ${up.notes_url}`));
+  if (wasRunning) {
+    // Start the new files, not the ones this process has loaded.
+    const child = spawnSync(process.execPath, [path.join(HERE, 'free-llm.js'), 'start', '--daemon'], { stdio: 'inherit' });
+    if (child.status !== 0) out(yellow('Start it again with: free-llm start'));
+  }
 }
 
 async function cmdConfig() {
@@ -719,11 +886,11 @@ if (flags.help || cmd === 'help') { help(); process.exit(0); }
 try {
   switch (cmd) {
     case undefined:
-      if (!configExists()) { if (process.stdin.isTTY) await onboarding(); }
+      if (!configExists() && process.stdin.isTTY && (await onboarding())) break;
       await cmdStart();
       break;
     case 'start': case 'serve': case 'run': await cmdStart(); break;
-    case 'init': case 'onboard': await onboarding(); break;
+    case 'init': case 'onboard': await onboarding({ keysOnly: true }); break;
     case 'stop': await cmdStop(); break;
     case 'status': await cmdStatus(); break;
     case 'providers': await cmdProviders(); break;
@@ -745,6 +912,7 @@ try {
       break;
     }
     case 'service': await cmdService(); break;
+    case 'upgrade': await cmdUpgrade(); break;
     case 'config': await cmdConfig(); break;
     case 'version': out(VERSION); break;
     case 'completion': {

@@ -319,3 +319,69 @@ test('catalog refresh: simultaneous and repeated calls make one request', async 
   assert.equal(catalogStatus().last_error, null);
   assert.equal(catalogStatus().models, 1);
 });
+
+// ---------- 1.5.0: update notice, upgrade, catalog User-Agent ----------
+test('compareVersions orders releases', async () => {
+  const { compareVersions } = await import('../src/util.js');
+  assert.equal(compareVersions('1.5.0', '1.4.2'), 1);
+  assert.equal(compareVersions('1.4.2', '1.4.10'), -1);
+  assert.equal(compareVersions('v1.5.0', '1.5.0'), 0);
+  assert.equal(compareVersions('garbage', '0.0.0'), 0);
+});
+
+test('the catalog User-Agent says version, system, Node major and install method, nothing else', async () => {
+  const { catalogUserAgent, VERSION } = await import('../src/util.js');
+  const ua = catalogUserAgent('installer', {});
+  assert.match(ua, new RegExp(`^free-llm-router/${VERSION.replace(/\./g, '\\.')} \\(${process.platform}; node \\d+; installer; \\+https://free-llm\\.com/router\\)$`));
+  assert.match(catalogUserAgent('../../etc', {}), /; other; /);
+  assert.equal(catalogUserAgent('npm', { FREE_LLM_UA: 'minimal' }), `free-llm-router/${VERSION} (+https://free-llm.com/router)`);
+});
+
+test('updateInfo: a newer release in the catalog is announced, junk is ignored', async () => {
+  const { updateInfo } = await import('../src/update.js');
+  const { VERSION } = await import('../src/util.js');
+  assert.equal(updateInfo({ latest: '99.0.0' }).available, true);
+  assert.equal(updateInfo({ latest: VERSION }).available, false);
+  assert.equal(updateInfo({ latest: '0.0.1' }).available, false);
+  assert.equal(updateInfo(null).available, false);
+  assert.equal(updateInfo({ latest: '99.0.0; rm -rf' }).latest, null);
+  assert.match(updateInfo({ latest: '99.0.0', notes_url: 'https://evil.example/x' }).notes_url, /^https:\/\/github\.com\/nejib1\/Free-LLM\//);
+});
+
+test('free-llm upgrade swaps the installed files and refuses other kinds of install', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const { upgradeInstall, installMethod } = await import('../src/update.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fl-upg-'));
+  const mk = (root, version) => {
+    fs.mkdirSync(path.join(root, 'router', 'bin'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ name: 'free-llm', version }));
+    fs.writeFileSync(path.join(root, 'router', 'bin', 'free-llm.js'), `// ${version}\n`);
+  };
+  const app = path.join(dir, 'home', 'app');
+  mk(app, '1.0.0');
+  // not marked as an installer install: refused
+  let r = await upgradeInstall({ url: path.join(dir, 'none.tgz'), root: app });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /not installed by the installer/);
+  fs.writeFileSync(path.join(app, '.install-method'), 'installer\n');
+  assert.equal(installMethod(app), 'installer');
+  // a release archive, as npm pack makes it
+  mk(path.join(dir, 'src', 'package'), '9.9.9');
+  const tgz = path.join(dir, 'free-llm.tgz');
+  assert.equal(spawnSync('tar', ['-czf', tgz, '-C', path.join(dir, 'src'), 'package']).status, 0);
+  r = await upgradeInstall({ url: tgz, root: app });
+  assert.deepEqual(r, { ok: true, version: '9.9.9' });
+  assert.equal(JSON.parse(fs.readFileSync(path.join(app, 'package.json'), 'utf8')).version, '9.9.9');
+  assert.equal(fs.readFileSync(path.join(app, '.install-method'), 'utf8').trim(), 'installer');
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'home')), ['app']);
+  // a broken archive leaves the install as it was
+  fs.writeFileSync(path.join(dir, 'bad.tgz'), 'not a tarball');
+  r = await upgradeInstall({ url: path.join(dir, 'bad.tgz'), root: app });
+  assert.equal(r.ok, false);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(app, 'package.json'), 'utf8')).version, '9.9.9');
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'home')), ['app']);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

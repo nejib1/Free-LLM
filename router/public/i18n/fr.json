@@ -262,5 +262,9 @@
   "Trim long tool outputs": "Raccourcir les longues sorties d'outils",
   "Keeps the start and end of very long command outputs from coding agents, to save free context. Your own messages are never changed.": "Garde le début et la fin des très longues sorties de commandes des agents de code, pour économiser le contexte gratuit. Vos propres messages ne sont jamais modifiés.",
   "After a chain, use other free models": "Après une chaîne, utiliser d'autres modèles gratuits",
-  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "Quand tous les modèles d'une chaîne sont occupés, revenir au routage normal au lieu de renvoyer une erreur."
+  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "Quand tous les modèles d'une chaîne sont occupés, revenir au routage normal au lieu de renvoyer une erreur.",
+  "It works ({time}): {n} more models ready": "Ça marche ({time}) : {n} modèles de plus disponibles",
+  "Version {v} is out": "La version {v} est sortie",
+  "You have {v}. Keys and settings are kept when you upgrade.": "Vous avez la {v}. Les clés et les réglages sont conservés lors de la mise à jour.",
+  "What changed": "Ce qui change"
 }

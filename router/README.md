@@ -13,11 +13,14 @@ Use Claude Code, Codex, Cursor, OpenCode, Aider, Open WebUI or your own code on 
 
 </div>
 
+```powershell
+irm https://free-llm.com/install.ps1 | iex          # Windows (PowerShell)
+```
 ```bash
-npx github:nejib1/Free-LLM
+curl -fsSL https://free-llm.com/install.sh | sh     # macOS / Linux
 ```
 
-<sub>That's the whole install (Node.js 18+). It opens a 1-minute guided setup, then the router runs at <code>http://localhost:4000</code>.</sub>
+<sub>That's the whole install: no admin rights, and no Node.js to set up (the installer brings a private copy when you have none). It shows a first answer from a free model before asking for anything, then the router runs at <code>http://localhost:4000</code>. Already have Node.js 18+? <code>npx github:nejib1/Free-LLM</code> works too.</sub>
 
 ---
 
@@ -52,7 +55,7 @@ Dozens of companies give away AI for free: Google, Groq, NVIDIA, Cloudflare, Coh
 - 🚀 **Running in a minute.** One command installs it, a guided setup shows where to get the best free keys (most need no credit card), tests each one, and connects your tools. 2–3 keys already give you dozens of strong models.
 - 🔌 **One command per tool.** `free-llm setup claude` — Claude Code now runs on free models. Same for Codex, OpenCode, Aider; ready-made recipes for Cursor, Cline, Roo, Kilo, Continue, Zed, JetBrains, Open WebUI, LibreChat…
 - 🔒 **100% local and private.** Your keys stay on your computer, encrypted, and each one is only ever sent to its own provider — [details below](#-is-it-safe-yes--100-local-and-private).
-- 🪶 **Tiny.** Zero dependencies, a download under 200 KB, Node 18+. No Docker required (but supported).
+- 🪶 **Tiny.** Zero dependencies, a download under 300 KB, Node 18+ (the installer brings a private copy when you have none). No Docker required (but supported).
 
 ---
 
@@ -65,7 +68,7 @@ The router asks for your API keys, so here is exactly what happens to them:
 | 🏠 **Runs on your computer** | It's a small program on your own machine (listening on `localhost` only, by default). There is no Free-LLM server in the middle. |
 | 🔐 **Keys stored only on your computer** | In `~/.free-llm/config.json`, encrypted with AES-256-GCM. Never uploaded anywhere — not to free-llm.com, not to any cloud. No account to create. |
 | 🎯 **Each key goes only to its own provider** | Your Groq key is only ever sent to `api.groq.com`, your Gemini key only to Google, and so on. Each key is **locked** to its provider's address the first time it's used: if that address ever changed, the router would refuse to send the key and warn you. |
-| 🙈 **No telemetry, no tracking** | Your prompts and answers go straight from your computer to the provider. The only other download is the public list of free models ([catalog.json](https://free-llm.com/catalog.json)) — the router sends nothing about you to get it. |
+| 🙈 **No telemetry, no tracking** | Your prompts and answers go straight from your computer to the provider. The only other download is the public list of free models ([catalog.json](https://free-llm.com/catalog.json)) — that request carries no identifier, only the router version, the operating system family, the Node.js major version and how the router was installed, so a broken installer or release can be spotted (`FREE_LLM_UA=minimal` sends the version alone). The same file tells the router when a newer version is out. |
 | 🔎 **Open source, MIT** | Every line is here. Every network call is in [`src/upstream.js`](src/upstream.js) (providers) and [`src/catalog.js`](src/catalog.js) (public catalog) — check them, or watch the traffic yourself. |
 | 🧹 **Easy to remove** | Delete a key from the dashboard or with `free-llm keys remove`. Uninstall = delete `~/.free-llm`. |
 
@@ -86,7 +89,7 @@ npm install -g github:nejib1/Free-LLM
 <details><summary>Other ways: one-line installer, Docker, Windows</summary>
 
 ```bash
-# macOS / Linux one-liner (checks Node.js, installs, starts the guided setup)
+# macOS / Linux one-liner (no sudo; brings its own Node.js when you have none)
 curl -fsSL https://free-llm.com/install.sh | sh
 
 # Windows (PowerShell)
@@ -252,6 +255,7 @@ free-llm chain add <name> <provider/model>…   your own fallback order → mode
 free-llm usage [--days 7]    tokens per provider and model, today vs free daily limits
 free-llm proxy set socks5://127.0.0.1:1080 [--provider groq-cloud]   outgoing proxy
 free-llm update              refresh the catalog now
+free-llm upgrade             install the newest router version (keys and settings are kept)
 free-llm completion bash     tab completion (also zsh, fish): source <(free-llm completion bash)
 ```
 
@@ -267,7 +271,7 @@ free-llm completion bash     tab completion (also zsh, fish): source <(free-llm 
 
 **Where do my keys go?** Into `~/.free-llm/config.json`, encrypted with a key stored next to it (`master.key`, or `FREE_LLM_MASTER_KEY`). Requests go directly from your computer to each provider.
 
-**What leaves my computer?** Your requests (to the provider that answers them) and one download of the public catalog every few hours. Nothing else: no telemetry, no account.
+**What leaves my computer?** Your requests (to the provider that answers them) and one download of the public catalog every few hours (it says which router version, system family, Node.js major and install method asked, and nothing else). No telemetry, no account.
 
 **Installed it on a server or a machine you reach over SSH?** The dashboard only answers on that machine by default. Open a tunnel from your own computer, `ssh -L 4000:127.0.0.1:4000 you@server`, then browse to http://localhost:4000 (the router prints this command for you when it starts in an SSH session).
 

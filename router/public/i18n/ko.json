@@ -262,5 +262,9 @@
   "Trim long tool outputs": "긴 도구 출력 축소",
   "Keeps the start and end of very long command outputs from coding agents, to save free context. Your own messages are never changed.": "코딩 에이전트의 매우 긴 명령 출력의 앞부분과 끝부분을 남겨 무료 컨텍스트를 절약합니다. 직접 쓴 메시지는 절대 바뀌지 않습니다.",
   "After a chain, use other free models": "체인 이후 다른 무료 모델 사용",
-  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "체인의 모든 모델이 바쁠 때 오류를 반환하지 않고 일반 라우팅으로 돌아갑니다."
+  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "체인의 모든 모델이 바쁠 때 오류를 반환하지 않고 일반 라우팅으로 돌아갑니다.",
+  "It works ({time}): {n} more models ready": "작동합니다 ({time}): 사용 가능한 모델 {n}개 추가",
+  "Version {v} is out": "버전 {v}이(가) 출시되었습니다",
+  "You have {v}. Keys and settings are kept when you upgrade.": "현재 버전은 {v}입니다. 업그레이드해도 키와 설정은 유지됩니다.",
+  "What changed": "변경 사항"
 }

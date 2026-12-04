@@ -7,16 +7,16 @@ import crypto from 'node:crypto';
 import { loadConfig, saveConfig, addKey, removeKey, providerCfg, providerKeys, providerAccountId, blockedKeys, hostOf, PATHS, STRATEGIES, cleanChains, CHAIN_NAME_RE, chainDef } from './config.js';
 import { parseProxy, proxyFor, redact } from './proxy.js';
 import { usageReport } from './usage.js';
-import { loadCatalog, catalog, catalogStatus, refreshCatalog, startCatalogRefresh, recommendScore } from './catalog.js';
+import { loadCatalog, catalog, catalogStatus, routerUpdate, refreshCatalog, startCatalogRefresh, recommendScore } from './catalog.js';
 import * as st from './state.js';
-import { allTargets, listModels, recentRequests, runEmbeddings, PROFILES, cacheStats, cacheClear, probeGuests, capabilities, describeChain } from './router.js';
+import { allTargets, listModels, recentRequests, runEmbeddings, PROFILES, cacheStats, cacheClear, probeGuests, capabilities, describeChain, toolConnected } from './router.js';
 import { handleChat, handleCompletions } from './adapters/openai.js';
 import { handleMessages, handleCountTokens, anthropicError } from './adapters/anthropic.js';
 import { handleResponses, handleGetResponse } from './adapters/responses.js';
 import { handleOllama } from './adapters/ollama.js';
 import { handleMcp } from './mcp.js';
 import { testKey } from './upstream.js';
-import { snippets, urls, sshTunnelHint } from './setup.js';
+import { snippets, urls, sshTunnelHint, AGENTS } from './setup.js';
 import { readJson, sendJson, HttpError, VERSION, uid } from './util.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -187,6 +187,15 @@ function setProxies(cfg, body) {
   }
 }
 
+/** Is one of the coding agents' config files already pointing at this router? */
+function agentConfigured(cfg) {
+  for (const a of Object.values(AGENTS)) {
+    if (!a.file) continue;
+    try { const txt = fs.readFileSync(a.file(), 'utf8'); if (txt.includes(String(cfg.port)) && txt.includes(cfg.api_key)) return true; } catch { /* not there */ }
+  }
+  return false;
+}
+
 async function admin(cfg, req, res, p, body) {
   const m = req.method;
   if (p === 'status' && m === 'GET') {
@@ -200,7 +209,7 @@ async function admin(cfg, req, res, p, body) {
       guest_mode: targets.length > 0 && targets.every((t) => t.key.anonymous),
       targets: targets.length, healthy_targets: healthy, models: new Set(targets.map((t) => t.model.key)).size,
       today: st.stats(1).totals, strategy: cfg.strategy, profiles: PROFILES, cache: cacheStats(),
-      chains: Object.keys(cfg.chains || {}), retired: st.retiredList().length, proxy: proxyFor(cfg, null) ? redact(proxyFor(cfg, null)) : null,
+      update: routerUpdate(), tool_connected: toolConnected() || agentConfigured(cfg), chains: Object.keys(cfg.chains || {}), retired: st.retiredList().length, proxy: proxyFor(cfg, null) ? redact(proxyFor(cfg, null)) : null,
     });
   }
   if (p === 'providers' && m === 'GET') {
@@ -212,6 +221,8 @@ async function admin(cfg, req, res, p, body) {
     const prov = catalog()?.providers.get(slug);
     if (!prov) throw new HttpError(404, `Unknown provider '${slug}'`);
     if (!body.key && !body.account_id) throw new HttpError(400, 'key is required');
+    const readyModels = () => new Set(allTargets(cfg, 'chat').map((t) => t.model.key)).size;
+    const modelsBefore = readyModels();
     if (body.account_id) providerCfg(cfg, slug).account_id = String(body.account_id).trim();
     let id = null;
     if (body.key) id = addKey(cfg, slug, body.key, body.label || '');
@@ -223,7 +234,7 @@ async function admin(cfg, req, res, p, body) {
       if (model) test = await testKey({ provider: prov, model, key: { id, value, anonymous: false }, accountId: providerAccountId(cfg, slug), proxy: proxyFor(cfg, slug) });
       if (test && test.ok) st.clearKeyState(slug, id);
     }
-    return sendJson(res, 200, { ok: true, id, test });
+    return sendJson(res, 200, { ok: true, id, test, models_before: modelsBefore, models_after: readyModels() });
   }
   if (p === 'keys' && m === 'DELETE') {
     removeKey(cfg, body.provider, body.id);
@@ -487,6 +498,8 @@ function printBanner(cfg) {
     '  Use it with:  free-llm setup claude | codex | opencode | aider   (or see the dashboard → Connect)',
     '',
   ];
+  const up = routerUpdate();
+  if (up.available) lines.push(`  Update      version ${up.latest} is out (you have ${up.current}) → ${up.command}`, '');
   const tunnel = sshTunnelHint(cfg);
   if (tunnel) {
     lines.push(
