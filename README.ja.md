@@ -132,7 +132,9 @@
 上のプロバイダーはどれも*小さな*無料枠しかなく、キーも制限もばらばらです。Router はそれらを重ね合わせます。アプリやコーディングエージェントは、あなたの PC 上の OpenAI / Anthropic 互換アドレス**ひとつ**に接続するだけ。各リクエストはその時点で使える無料モデルに送られ、あるプロバイダーが混雑したり上限に達したりすると、次のプロバイダーがすぐに応答します。
 
 ```bash
-npm install -g github:nejib1/Free-LLM   # `free-llm` コマンドをインストール
+irm https://free-llm.com/install.ps1 | iex        # Windows（PowerShell）
+curl -fsSL https://free-llm.com/install.sh | sh    # macOS / Linux
+# Node.js の準備も管理者権限も不要。Node.js 18+ があれば npm install -g github:nejib1/Free-LLM でも可
 free-llm                                # ガイド付きセットアップ後、http://localhost:4000 を開く
 free-llm setup claude                   # Claude Code を無料モデルで（codex、opencode、aider も対応）
 ```
@@ -334,6 +336,7 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | C/C++ エンジン | 任意の GGUF を実行、依存関係が最小限 |
 | [GPT4All](https://gpt4all.io/) | デスクトップアプリ | CPU のみで動作、GPU 不要、オープンソース（2025 年 2 月以降リリースなし） |
 | [Jan.ai](https://jan.ai/) | デスクトップアプリ | プライバシー重視、100% オフラインの ChatGPT 代替 |
+| [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) | デスクトップアプリ | ローカルの GGUF モデルでチャット・画像生成・ファイル検索、OpenAI 互換のローカル API、コアは AGPL-3.0 |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | 単一実行ファイル | 創作・ロールプレイ向けに最適化、GGUF 対応 |
 | [llamafile](https://github.com/mozilla-ai/llamafile) | 単一実行ファイル | クロスプラットフォーム、llama.cpp + Cosmopolitan Libc |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio UI | 高度にカスタマイズ可能、上級者向けローカル実験に |
