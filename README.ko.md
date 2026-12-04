@@ -594,6 +594,7 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 - 🌐 [free-llm.com](https://free-llm.com) · 🧠 [무료 모델](https://free-llm.com/models) · 🆚 [비교](https://free-llm.com/compare) · 📚 [가이드](https://free-llm.com/guides/) · 📰 [변경 기록](https://free-llm.com/changelog) ([RSS](https://free-llm.com/changelog-feed))
 - 🧩 [JSON 카탈로그](https://free-llm.com/catalog.json) · ⚡ [Router](https://free-llm.com/router) · ➕ [제공업체 제안](https://free-llm.com/submit) · 🏆 [명예의 전당](https://free-llm.com/hall-of-fame)
 - 💬 질문과 아이디어: [GitHub Discussions](https://github.com/nejib1/Free-LLM/discussions) · 🐛 버그와 수정: [이슈](https://github.com/nejib1/Free-LLM/issues/new/choose) ([어떤 양식?](SUPPORT.md)) · 🔒 보안: [SECURITY.md](SECURITY.md) · 🤝 [행동 강령](CODE_OF_CONDUCT.md)
+- 🤝 프로젝트 후원: [안내 보기](https://free-llm.com/advertise). 후원 자리는 항상 표시되며 순위에는 영향을 주지 않습니다.
 
 이 목록이 시간을 아껴 줬다면 ⭐를 눌러 다른 사람도 찾을 수 있게 해 주세요.
 

@@ -594,6 +594,7 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 - 🌐 [free-llm.com](https://free-llm.com) · 🧠 [免费模型](https://free-llm.com/models) · 🆚 [对比](https://free-llm.com/compare) · 📚 [指南](https://free-llm.com/guides/) · 📰 [更新日志](https://free-llm.com/changelog)（[RSS](https://free-llm.com/changelog-feed)）
 - 🧩 [JSON 目录](https://free-llm.com/catalog.json) · ⚡ [Router](https://free-llm.com/router) · ➕ [提交提供商](https://free-llm.com/submit) · 🏆 [名人堂](https://free-llm.com/hall-of-fame)
 - 💬 问题与想法：[GitHub Discussions](https://github.com/nejib1/Free-LLM/discussions) · 🐛 问题与更正：[issues](https://github.com/nejib1/Free-LLM/issues/new/choose)（[用哪个表单？](SUPPORT.md)） · 🔒 安全问题：[SECURITY.md](SECURITY.md) · 🤝 [行为准则](CODE_OF_CONDUCT.md)
+- 🤝 赞助本项目：[了解方式](https://free-llm.com/advertise)。赞助位始终明确标注，绝不影响排名。
 
 如果这份列表为你节省了时间，点一个 ⭐ 能帮助更多人找到它。
 
