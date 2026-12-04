@@ -15,9 +15,9 @@ export function dashboardStrings() {
   for (const m of html.matchAll(/\bt\(('(?:[^'\\]|\\.)*')/g)) out.add(lit(m[1]));
   // data-t / data-tt attributes (static menu)
   for (const m of html.matchAll(/data-tt?="([^"]+)"/g)) out.add(m[1]);
-  // tables rendered through t(): strategies, switches, sign-up labels
+  // tables rendered through t(): strategies, switches, sign-up labels, failure kinds
   const block = (re) => (html.match(re) || [''])[0];
-  for (const src of [block(/const STRAT = \{[\s\S]*?\n\};/), block(/const SIGNUP = \{[^\n]*\};/)]) {
+  for (const src of [block(/const STRAT = \{[\s\S]*?\n\};/), block(/const SIGNUP = \{[^\n]*\};/), block(/const KIND = \{[^\n]*\};/)]) {
     for (const m of src.matchAll(/'((?:[^'\\]|\\.)*)'/g)) if (/[A-Z ]/.test(m[1]) && m[1].length > 2) out.add(m[1].replace(/\\'/g, "'"));
   }
   for (const m of html.matchAll(/\$\{SW\('\w+', [^,]+, ('(?:[^'\\]|\\.)*'), ('(?:[^'\\]|\\.)*')\)\}/g)) { out.add(lit(m[1])); out.add(lit(m[2])); }

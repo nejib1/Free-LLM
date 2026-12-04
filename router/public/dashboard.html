@@ -121,6 +121,18 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box
 .prov h3{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.prov .meta{margin:2px 0 0;color:var(--muted);font-size:12.5px}
 .keyline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}
 .keyrow{display:flex;gap:8px;margin-top:10px}.keyrow input{flex:1}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:7px;min-width:0}.steps li.grow{flex:1 1 220px}.steps li.grow input{flex:1;min-width:0;width:100%}
+.steps .n{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--accentsoft);color:var(--accent)}
+.result{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 11px;border-radius:9px;font-size:12.5px;border:1px solid transparent}
+.result svg{width:16px;height:16px;flex:none;margin-top:1px}.result b,.result span{display:block}.result span{color:var(--text2)}
+.result.ok{background:var(--oksoft);color:var(--ok)}.result.bad{background:var(--badsoft);color:var(--bad)}
+.level{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.level div{padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);font-size:12.5px}
+.level b{display:block;font-size:13.5px;color:var(--text2)}.level small{display:block;font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.level div.on{border-color:var(--accent);background:var(--accentsoft);color:var(--text2);box-shadow:0 0 0 1px var(--accent) inset}.level div.on b{color:var(--text)}.level div.on small{color:var(--accent)}
+.kpi ul{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;color:var(--text2)}.kpi ul li{margin-top:3px}.kpi ul .muted{font-size:12px}
+.why{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}.why code{font-size:11.5px}
 .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .sec{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px}
 
@@ -253,6 +265,9 @@ const ICONS = {
   ext: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  pause: '<path d="M10 4H6v16h4zM18 4h-4v16h4z"/>',
+  swap: '<path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>',
   zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
   cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
   coins: '<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/>',
@@ -420,6 +435,17 @@ const TRUST = () => `<div class="trust">${I('shield')}<div class="grow"><b>${t('
   <li>${t('<b>Each key goes only to its own provider</b> (your Groq key only to <code>api.groq.com</code>) and is locked to that address: if it ever changed, the router would refuse to send it.')}</li>
   <li>${t('<b>No telemetry, no analytics.</b> The only other download is the public list of free models; nothing about you is sent.')}</li>
   <li>${t('<b>Open source</b>: every line is on <a href="https://github.com/nejib1/Free-LLM/tree/main/router" target="_blank" rel="noopener">GitHub</a>.')}</li></ul></details></div></div>`;
+// Where you stand: guest mode, a couple of keys, or enough providers to never get stuck.
+const LEVEL = (n, guest) => {
+  const at = n >= 3 ? 2 : n >= 1 ? 1 : 0;
+  const cells = [
+    [t('No key'), guest ? t('Guest mode') : t('Cannot answer yet'), guest ? t('It answers, slowly, with a few shared models.') : t('Add one free key and the router starts answering.')],
+    [t('1–2 keys'), t('Good'), t('Your own limits and real speed.')],
+    [t('3 keys or more'), t('Strong'), t('When one provider runs out, the others keep answering.')],
+  ];
+  return `<div class="level">${cells.map(([k, title, text], i) => `<div class="${i === at ? 'on' : ''}"><small>${k}${i === at ? ' · ' + t('you are here') : ''}</small><b>${title}</b>${text}</div>`).join('')}</div>`;
+};
+let lastAdd = null; // result of the last "Add and test", shown on that provider's row
 const SIGNUP = { no: ['ok', 'No card'], registration: ['', 'Email sign-up'], phone_verification: ['warn', 'Phone check'], credit_card: ['bad', 'Card required'] };
 let provFilter = '';
 let showAll = false;
@@ -436,6 +462,7 @@ pages.keys = async () => {
   $('#main').innerHTML = `
     ${header(t('Free keys'), t('Each key unlocks more free models. Get a key from the provider (usually a minute), paste it here: it is tested right away.'), `<span class="chip ok">${t('{n} connected', { n: mine.length })}</span><span class="chip">${t('{n} providers', { n: usable.length })}</span>`)}
     ${TRUST()}
+    ${LEVEL(mine.length, usable.some((p) => p.guest && p.guest_enabled))}
     <div class="search mb">${I('search')}<input type="text" id="pf" placeholder="${t('Search a provider: Gemini, Groq, OpenRouter…')}" value="${esc(provFilter)}"></div>
     ${conn.length ? `<div class="sec">${t('Connected')}</div><div class="card">${conn.map(provRow).join('')}</div>` : ''}
     ${rest.length ? `<div class="sec">${conn.length ? t('Add more providers') : t('Recommended providers')}</div><div class="card">${restShown.map(provRow).join('')}
@@ -456,15 +483,22 @@ function provRow(p) {
     ${k.invalid ? `<span class="chip bad">${esc(k.invalid)}</span>` : `<span class="muted">${t('active · sent only to {host}', { host: `<code>${esc(k.sent_to || '')}</code>` })}</span>`}
     ${k.rate?.remaining_requests != null ? `<span class="muted">· ${t('{n} requests left in window', { n: fmt(k.rate.remaining_requests) })}</span>` : ''}
     <span class="grow"></span><button class="btn s ghost d" data-p="${esc(p.slug)}" data-del="${esc(k.id)}" title="${t('Remove this key')}">${I('trash')}${t('Remove')}</button></div>`).join('');
+  const res = lastAdd && lastAdd.slug === p.slug && p.keys.length ? (lastAdd.ok
+    ? `<div class="result ok">${I('check')}<div><b>${lastAdd.ms != null ? t('It works ({time})', { time: ms(lastAdd.ms) }) : t('Saved')}</b>${lastAdd.gain > 0 ? `<span>${lastAdd.gain === 1 ? t('1 more model is ready to answer.') : t('{n} more models are ready to answer.', { n: lastAdd.gain })}</span>` : ''}</div></div>`
+    : `<div class="result bad">${I('x')}<div><b>${t('{name} refused this key', { name: esc(p.name) })}</b><span>${esc(lastAdd.error || '')}</span><span>${t('Check that the whole key was copied, or create a new one and remove this one.')}</span></div></div>`) : '';
+  const accRow = p.needs.includes('account_id') ? `<div class="keyrow"><input type="text" id="acc-${esc(p.slug)}" placeholder="${t('Account ID')}${p.has_account_id ? ' ' + t('(saved)') : ''}"></div>` : '';
+  const unlocks = p.chat_models === 1 ? t('Unlocks 1 free model') : t('Unlocks {n} free models', { n: p.chat_models });
   return `<div class="prov">${avatar(p.name)}<div>
     <h3>${esc(p.name)} <span class="chip ${cls}">${esc(label)}</span>${p.category === 'trial_credit' ? `<span class="chip">${t('trial credit')}</span>` : ''}${p.guest ? `<span class="chip ac">${t('works without a key')}</span>` : ''}</h3>
-    <p class="meta">${p.chat_models === 1 ? t('1 free model') : t('{n} free models', { n: p.chat_models })}${p.rate_limit ? ' · ' + esc(String(p.rate_limit).slice(0, 110)) : ''}</p>
-    ${keys}
-    ${p.needs.includes('account_id') ? `<div class="keyrow"><input type="text" id="acc-${esc(p.slug)}" placeholder="${t('Account ID')}${p.has_account_id ? ' ' + t('(saved)') : ''}"></div>` : ''}
-    <div class="keyrow"><input type="password" id="key-${esc(p.slug)}" placeholder="${p.keys.length ? t('Add another {name} API key', { name: esc(p.name) }) : t('Paste your {name} API key', { name: esc(p.name) })}" autocomplete="off"><button class="btn ${p.keys.length ? '' : 'p'}" data-add="${esc(p.slug)}">${I('plus')}${t('Add')}</button></div>
+    <p class="meta">${p.keys.length ? (p.chat_models === 1 ? t('1 free model') : t('{n} free models', { n: p.chat_models })) : `<b>${unlocks}</b>`}${p.rate_limit ? ' · ' + esc(String(p.rate_limit).slice(0, 110)) : ''}</p>
+    ${keys}${res}
+    ${p.keys.length ? `${accRow}<div class="keyrow"><input type="password" id="key-${esc(p.slug)}" placeholder="${t('Add another {name} API key', { name: esc(p.name) })}" autocomplete="off"><button class="btn" data-add="${esc(p.slug)}">${I('plus')}${t('Add')}</button></div>`
+      : `${accRow}<ol class="steps">
+      <li><span class="n">1</span><a class="btn s" href="${esc(p.help_url)}" target="_blank" rel="noopener">${t('Get the key')} ${I('ext')}</a></li>
+      <li class="grow"><span class="n">2</span><input type="password" id="key-${esc(p.slug)}" placeholder="${t('Paste your {name} API key', { name: esc(p.name) })}" autocomplete="off"></li>
+      <li><span class="n">3</span><button class="btn p" data-add="${esc(p.slug)}">${I('check')}${t('Add and test')}</button></li></ol>`}
     </div><div class="acts">
-    <a class="btn s" href="${esc(p.help_url)}" target="_blank" rel="noopener">${t('Get a free key')} ${I('ext')}</a>
-    ${p.keys.length ? `<button class="btn s" data-test="${esc(p.slug)}">${I('refresh')}${t('Test')}</button>` : ''}
+    ${p.keys.length ? `<a class="btn s" href="${esc(p.help_url)}" target="_blank" rel="noopener">${t('Get a free key')} ${I('ext')}</a><button class="btn s" data-test="${esc(p.slug)}">${I('refresh')}${t('Test')}</button>` : ''}
     ${p.guest ? `<button class="btn s ghost" data-guest="${esc(p.slug)}" data-on="${p.guest_enabled ? '1' : ''}">${p.guest_enabled ? t('Disable guest use') : t('Enable guest use')}</button>` : ''}
     </div></div>`;
 }
@@ -476,8 +510,9 @@ async function addKey(slug) {
   try {
     const r = await api('/admin/api/keys', { method: 'POST', body: { provider: slug, key, account_id: acc || undefined } });
     const gain = (r.models_after || 0) - (r.models_before || 0);
+    lastAdd = { slug, ok: !r.test || r.test.ok, ms: r.test ? r.test.ms : null, gain, error: r.test && !r.test.ok ? r.test.error : '' };
     toast(!r.test ? t('Saved') : r.test.ok ? (gain > 0 ? t('It works ({time}): {n} more models ready', { time: ms(r.test.ms), n: gain }) : t('It works ({time}): models unlocked', { time: ms(r.test.ms) })) : t('Saved, but the test failed: {e}', { e: r.test.error }));
-  } catch (e) { toast(e.message); }
+  } catch (e) { lastAdd = null; toast(e.message); }
   pages.keys();
 }
 
@@ -621,13 +656,40 @@ pages.models = async () => {
   });
 };
 
+// Why a provider or a model did not answer, in plain words (kinds come from the router).
+const KIND = { quota: 'daily quota used up', rate_limit: 'rate limited', key: 'key rejected', auth: 'key rejected', credits: 'out of free credits', retired: 'retired by the provider', gone: 'retired by the provider', not_found: 'model not found', server: 'server error', empty: 'empty answer', timeout: 'timed out', network: 'network error', bad_request: 'request refused', context: 'request too large', no_tools: 'no tool calling', no_vision: 'no image input', aborted: 'cancelled by the app' };
+const kindText = (k) => (KIND[k] ? t(KIND[k]) : esc(k || ''));
+const inTime = (msLeft) => msLeft < 60e3 ? t('back in under a minute') : msLeft < 3600e3 ? t('back in {n} min', { n: Math.round(msLeft / 60e3) }) : msLeft < 48 * 3600e3 ? t('back in {n} h', { n: Math.round(msLeft / 3600e3) }) : t('back in {n} days', { n: Math.round(msLeft / 86400e3) });
+function whyLine(r) {
+  if (r.cached) return t('Same question as before: answered from the cache.');
+  const fails = (r.attempts || []).filter((a) => !a.ok);
+  const tried = fails.slice(0, 3).map((a) => `<code>${esc(a.target)}</code> ${kindText(a.kind)}`).join(' · ') + (fails.length > 3 ? ' · ' + t('and {n} more', { n: fails.length - 3 }) : '');
+  if (r.status !== 200) return fails.length ? t('Tried:') + ' ' + tried : '';
+  if (fails.length) return (fails.length === 1 ? t('Answered after 1 switch:') : t('Answered after {n} switches:', { n: fails.length })) + ' ' + tried;
+  const plan = String(r.plan || '');
+  const asked = String(r.requested || '');
+  const served = String(r.served || '');
+  if (plan.startsWith('chain:')) return t('First model of your chain {name} that was available.', { name: `<code>${esc(plan.slice(6))}</code>` });
+  if (plan === 'exact' || served === asked || served.split('/').slice(1).join('/') === asked) return t('The model that was asked for answered.');
+  if (!/^auto(:|$)/.test(asked)) return t('{model} could not answer right now: another free model did.', { model: `<code>${esc(asked)}</code>` });
+  return t('Best free model available for {plan}, first try.', { plan: `<code>${esc(asked)}</code>` });
+}
 pages.activity = async () => {
-  const [{ requests }, stats, usage] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7'), api('/admin/api/usage?days=7')]);
+  const [{ requests }, stats, usage, act] = await Promise.all([api('/admin/api/logs?n=150'), api('/admin/api/stats?days=7'), api('/admin/api/usage?days=7'), api('/admin/api/activity')]);
+  const today = act.today;
+  const paused = act.paused || [];
+  const kpis = [
+    today ? `<div class="card kpi"><span class="ic">${I('check')}</span><div><b>${fmt(today.served)}</b><span>${t('requests answered today')}${today.asked > today.served ? ' · ' + t('{n} not answered', { n: fmt(today.asked - today.served) }) : ''}</span></div></div>` : '',
+    today ? `<div class="card kpi"><span class="ic">${I('swap')}</span><div><b>${fmt(today.rescued)}</b><span>${t('errors avoided today by switching provider')}${today.switches ? ' · ' + (today.switches === 1 ? t('1 switch') : t('{n} switches', { n: fmt(today.switches) })) : ''}</span></div></div>` : '',
+    `<div class="card kpi"><span class="ic">${I(paused.length ? 'pause' : 'zap')}</span><div><b>${fmt(paused.length)}</b><span>${paused.length === 1 ? t('provider paused right now') : t('providers paused right now')}${paused.length ? '' : ' · ' + t('all of them can answer')}</span>
+      ${paused.length ? `<ul>${paused.slice(0, 5).map((p) => `<li><b style="display:inline;font-size:12.5px;letter-spacing:0">${esc(p.name)}</b> · ${kindText(p.kind)}${p.until && p.until > act.now ? ` <span class="muted">· ${inTime(p.until - act.now)}</span>` : ''}</li>`).join('')}${paused.length > 5 ? `<li class="muted">${t('and {n} more', { n: paused.length - 5 })}</li>` : ''}</ul>` : ''}</div></div>`,
+  ].filter(Boolean);
   const kb = (b) => fmt(Math.max(1, Math.round((b || 0) / 1024)));
   const big = (n) => n >= 1e6 ? (n / 1e6).toLocaleString(LANG, { maximumFractionDigits: 1 }) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : fmt(n);
   const trimToday = usage.days.find((d) => d.day === usage.today.day)?.trim_saved_bytes || 0;
   $('#main').innerHTML = `
     ${header(t('Activity'), t('Live log of the last requests, refreshed every 5 seconds. “Switches” counts the times the router silently moved to another free model for you.'), `${trimToday ? `<span class="chip ac" title="${t('Long tool outputs from coding agents are shortened before they reach a free model (Settings).')}">${t('{kb} KB of tool output trimmed today', { kb: kb(trimToday) })}</span>` : ''}<span class="live"><span class="pulse"></span>${t('Live')}</span>`)}
+    <div class="grid ${kpis.length === 3 ? 'g3' : ''} mb">${kpis.join('')}</div>
     <div class="card tw mb"><div class="ch"><div><h2>${t('Usage today vs free daily limits')}</h2><p>${t('Limits come from the free-llm.com catalog and are estimates. “Pace” is where you will be at midnight UTC at the current rate.')}</p></div></div><table><thead><tr><th>${t('Provider')}</th><th>${t('Requests')}</th><th>${t('Tokens')}</th><th>${t('Daily limit')}</th><th>${t('Pace')}</th></tr></thead><tbody>
       ${usage.today.providers.map((p) => {
         const share = Math.max(p.pct_requests || 0, p.pct_tokens || 0);
@@ -643,7 +705,7 @@ pages.activity = async () => {
       ${requests.map((r) => {
         const fails = (r.attempts || []).filter((a) => !a.ok);
         return `<tr><td class="muted" style="white-space:nowrap">${ago(r.ts)}</td><td><span class="chip">${esc(r.endpoint)}</span><div class="muted xs">${esc((r.client || '').slice(0, 28))}</div></td><td class="mono">${esc(r.requested)}</td>
-          <td>${r.status === 200 ? `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot ok"></span><span class="mono">${esc(r.served || '')}</span>${r.cached ? `<span class="chip">${t('cache')}</span>` : ''}</span>` : `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot bad"></span><span style="color:var(--bad)">${esc((r.error || '').slice(0, 120))}</span></span>`}</td>
+          <td>${r.status === 200 ? `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot ok"></span><span class="mono">${esc(r.served || '')}</span>${r.cached ? `<span class="chip">${t('cache')}</span>` : ''}</span>` : `<span class="row" style="gap:7px;flex-wrap:nowrap"><span class="dot bad"></span><span style="color:var(--bad)">${esc((r.error || '').slice(0, 120))}</span></span>`}${whyLine(r) ? `<div class="why">${whyLine(r)}</div>` : ''}</td>
           <td title="${esc(fails.map((a) => a.target + ' → ' + a.kind).join('\n'))}">${fails.length ? `<span class="chip warn">${fails.length}</span>` : '<span class="muted">0</span>'}</td>
           <td>${ms(r.ms)}</td><td>${fmt((r.tokens_in || 0) + (r.tokens_out || 0))}${r.trim_saved_bytes ? `<div class="muted xs" title="${t('Long tool outputs from coding agents are shortened before they reach a free model (Settings).')}">${t('−{kb} KB trimmed', { kb: kb(r.trim_saved_bytes) })}</div>` : ''}</td></tr>`;
       }).join('')}
