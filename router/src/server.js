@@ -233,6 +233,7 @@ async function admin(cfg, req, res, p, body) {
       const model = prov.models.find((x) => x.kind === 'chat') || prov.models[0];
       if (model) test = await testKey({ provider: prov, model, key: { id, value, anonymous: false }, accountId: providerAccountId(cfg, slug), proxy: proxyFor(cfg, slug) });
       if (test && test.ok) st.clearKeyState(slug, id);
+      else if (test) st.markKeyRejected(slug, id, test.error);
     }
     return sendJson(res, 200, { ok: true, id, test, models_before: modelsBefore, models_after: readyModels() });
   }
@@ -251,6 +252,7 @@ async function admin(cfg, req, res, p, body) {
     for (const k of keys) {
       const r = await testKey({ provider: prov, model, key: { ...k, anonymous: false }, accountId: providerAccountId(cfg, prov.slug), proxy: proxyFor(cfg, prov.slug) });
       if (r.ok) st.clearKeyState(prov.slug, k.id);
+      else st.markKeyRejected(prov.slug, k.id, r.error);
       results.push({ id: k.id, ...r });
     }
     return sendJson(res, 200, { results });

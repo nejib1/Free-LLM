@@ -345,6 +345,14 @@ export function recordRateHeaders(p, k, headers) {
   dirty = true;
 }
 
+/** A key the provider refused when it was tested: shown as rejected and skipped until tested again. */
+export function markKeyRejected(p, k, reason) {
+  const kf = keyFacts(p, k);
+  kf.invalid_until = now() + 6 * 3600e3;
+  kf.invalid_reason = reason ? String(reason).slice(0, 120) : 'unauthorized';
+  dirty = true;
+}
+
 export function clearKeyState(p, k) {
   delete S.keys[kk(p, k)];
   for (const key of Object.keys(S.targets)) if (key.startsWith(`${p}|`) && key.endsWith(`|${k}`)) delete S.targets[key];

@@ -428,3 +428,14 @@ test('pausedProviders lists a provider only when every route is paused', async (
   assert.deepEqual(out, [{ slug: 'a', name: 'A', kind: 'quota', reason: 'cooling down (quota)', until: 3000, routes: 2 }]);
   assert.deepEqual(pausedProviders([], () => null), []);
 });
+
+test('a key refused when tested is skipped until it is tested again', async () => {
+  const st = await import('../src/state.js');
+  assert.equal(st.unavailableInfo('prov-x', 'm1', 'k1'), null);
+  st.markKeyRejected('prov-x', 'k1', 'Invalid API key');
+  const info = st.unavailableInfo('prov-x', 'm1', 'k1');
+  assert.equal(info.kind, 'key');
+  assert.match(info.reason, /Invalid API key/);
+  st.clearKeyState('prov-x', 'k1');
+  assert.equal(st.unavailableInfo('prov-x', 'm1', 'k1'), null);
+});

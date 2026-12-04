@@ -11,6 +11,11 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-04
+
+### Fixed
+- A key the provider refuses, when you add it or press Test in the dashboard, is now shown as rejected with the provider's message, and the router stops trying it. Before, its line kept a green "active" dot. Press Test again after fixing the key to bring it back.
+
 ## [1.6.0] - 2026-12-04
 
 ### Added
