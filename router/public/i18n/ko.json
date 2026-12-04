@@ -323,5 +323,8 @@
   "request too large": "요청이 너무 큼",
   "no tool calling": "도구 호출 미지원",
   "no image input": "이미지 입력 미지원",
-  "cancelled by the app": "앱에서 취소함"
+  "cancelled by the app": "앱에서 취소함",
+  "The router is free and open source. If it saved you a few errors today, a star on GitHub helps other people find it.": "이 라우터는 무료 오픈 소스입니다. 오늘 오류를 몇 번 피하게 해 주었다면, GitHub 스타가 다른 사람들이 찾는 데 도움이 됩니다.",
+  "Star on GitHub": "GitHub에서 스타 주기",
+  "Hide": "숨기기"
 }

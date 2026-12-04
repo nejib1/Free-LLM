@@ -323,5 +323,8 @@
   "request too large": "リクエストが大きすぎます",
   "no tool calling": "ツール呼び出し非対応",
   "no image input": "画像入力非対応",
-  "cancelled by the app": "アプリ側でキャンセル"
+  "cancelled by the app": "アプリ側でキャンセル",
+  "The router is free and open source. If it saved you a few errors today, a star on GitHub helps other people find it.": "このルーターは無料のオープンソースです。今日いくつかのエラーを回避できたなら、GitHub のスターが他の人に見つけてもらう助けになります。",
+  "Star on GitHub": "GitHub でスターを付ける",
+  "Hide": "非表示"
 }

@@ -323,5 +323,8 @@
   "request too large": "requête trop longue",
   "no tool calling": "pas d'appel d'outils",
   "no image input": "pas d'entrée image",
-  "cancelled by the app": "annulée par l'application"
+  "cancelled by the app": "annulée par l'application",
+  "The router is free and open source. If it saved you a few errors today, a star on GitHub helps other people find it.": "Le routeur est gratuit et open source. S'il vous a évité quelques erreurs aujourd'hui, une étoile sur GitHub aide d'autres personnes à le trouver.",
+  "Star on GitHub": "Mettre une étoile sur GitHub",
+  "Hide": "Masquer"
 }

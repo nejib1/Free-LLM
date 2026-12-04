@@ -323,5 +323,8 @@
   "request too large": "請求過大",
   "no tool calling": "不支援工具呼叫",
   "no image input": "不支援影像輸入",
-  "cancelled by the app": "被應用程式取消"
+  "cancelled by the app": "被應用程式取消",
+  "The router is free and open source. If it saved you a few errors today, a star on GitHub helps other people find it.": "路由器免費且開源。如果它今天幫你避開了一些錯誤，在 GitHub 上按個 Star 能讓更多人發現它。",
+  "Star on GitHub": "在 GitHub 上按 Star",
+  "Hide": "隱藏"
 }
