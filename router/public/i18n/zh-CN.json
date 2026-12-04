@@ -262,5 +262,9 @@
   "Trim long tool outputs": "裁剪过长的工具输出",
   "Keeps the start and end of very long command outputs from coding agents, to save free context. Your own messages are never changed.": "保留编程代理超长命令输出的开头和结尾，以节省免费上下文。你自己的消息永远不会被修改。",
   "After a chain, use other free models": "备用链用完后，使用其他免费模型",
-  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "当链中所有模型都繁忙时，回到常规路由，而不是返回错误。"
+  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "当链中所有模型都繁忙时，回到常规路由，而不是返回错误。",
+  "It works ({time}): {n} more models ready": "可用（{time}）：新增 {n} 个可用模型",
+  "Version {v} is out": "{v} 版已发布",
+  "You have {v}. Keys and settings are kept when you upgrade.": "当前版本为 {v}。升级时会保留密钥和设置。",
+  "What changed": "更新内容"
 }

@@ -1,8 +1,30 @@
 // Small shared helpers. No dependencies.
 import crypto from 'node:crypto';
 
-export const VERSION = '1.4.2';
+export const VERSION = '1.5.0';
 export const USER_AGENT = `free-llm-router/${VERSION} (+https://free-llm.com/router)`;
+
+/** -1, 0 or 1 for two "1.4.2"-style versions (anything that is not a number counts as 0). */
+export function compareVersions(a, b) {
+  const pa = String(a || '').replace(/^v/, '').split('.').map((x) => parseInt(x, 10) || 0);
+  const pb = String(b || '').replace(/^v/, '').split('.').map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0) ? 1 : -1;
+  }
+  return 0;
+}
+
+/**
+ * User-Agent of the catalog download, the only request the router makes to free-llm.com.
+ * It says which router version, operating system family, Node.js major and install
+ * method are in use, so installers and releases can be fixed where they fail. No
+ * identifier, nothing about keys or requests. FREE_LLM_UA=minimal sends the version only.
+ */
+export function catalogUserAgent(installMethod = 'other', env = process.env) {
+  if (String(env.FREE_LLM_UA || '').toLowerCase() === 'minimal') return USER_AGENT;
+  const method = /^[a-z]{2,12}$/.test(installMethod) ? installMethod : 'other';
+  return `free-llm-router/${VERSION} (${process.platform}; node ${process.versions.node.split('.')[0]}; ${method}; +https://free-llm.com/router)`;
+}
 
 export const now = () => Date.now();
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

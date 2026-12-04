@@ -262,5 +262,9 @@
   "Trim long tool outputs": "長いツール出力を短縮",
   "Keeps the start and end of very long command outputs from coding agents, to save free context. Your own messages are never changed.": "コーディングエージェントの非常に長いコマンド出力の先頭と末尾を残し、無料のコンテキストを節約します。あなた自身のメッセージは決して変更されません。",
   "After a chain, use other free models": "チェーンの後は他の無料モデルを使う",
-  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "チェーンのすべてのモデルが混雑しているとき、エラーを返さず通常のルーティングに戻ります。"
+  "When every model of a chain is busy, fall back to normal routing instead of returning an error.": "チェーンのすべてのモデルが混雑しているとき、エラーを返さず通常のルーティングに戻ります。",
+  "It works ({time}): {n} more models ready": "動作しました（{time}）：使えるモデルが {n} 個増えました",
+  "Version {v} is out": "バージョン {v} が公開されました",
+  "You have {v}. Keys and settings are kept when you upgrade.": "現在のバージョンは {v} です。アップグレードしてもキーと設定はそのまま残ります。",
+  "What changed": "変更点"
 }

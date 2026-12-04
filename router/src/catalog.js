@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PATHS } from './config.js';
-import { USER_AGENT, modelKey } from './util.js';
+import { catalogUserAgent, modelKey } from './util.js';
+import { installMethod, updateInfo } from './update.js';
 import { fetchVia, proxyFor } from './proxy.js';
 import * as st from './state.js';
 
@@ -103,7 +104,7 @@ export function refreshHours(cfg) {
 }
 
 async function fetchJson(url, proxy = null) {
-  const r = await fetchVia(proxy, url, { headers: { 'user-agent': USER_AGENT, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+  const r = await fetchVia(proxy, url, { headers: { 'user-agent': catalogUserAgent(installMethod()), accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status} from ${url}`);
   const d = await r.json();
   if (!Array.isArray(d.providers) || !d.providers.length) throw new Error(`No providers in ${url}`);
@@ -174,6 +175,7 @@ export function buildIndex(raw, source) {
     source,
     updatedAt: raw.updated_at || null,
     generatedAt: raw.generated_at || null,
+    router: raw.router && typeof raw.router === 'object' ? raw.router : null,
     loadedAt: new Date().toISOString(),
     providers,
     models,
@@ -253,6 +255,11 @@ export function catalogStatus() {
     last_fetch_attempt: lastFetchAttempt ? new Date(lastFetchAttempt).toISOString() : null,
     last_error: lastError,
   };
+}
+
+/** Is a newer router release out? (read from the catalog already loaded) */
+export function routerUpdate() {
+  return updateInfo(current?.router);
 }
 
 /** Background refresh loop. */

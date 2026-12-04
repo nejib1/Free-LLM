@@ -11,6 +11,26 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
+### Added
+
+- **The installers no longer need Node.js.** When Node.js is missing or older than 18, `install.ps1` and `install.sh` download a private copy from nodejs.org into `~/.free-llm/node` (checksum verified, no admin rights, nothing else on the system is touched). An existing Node.js 18+ is used as before. Each step is announced, failures say what went wrong and leave everything outside `~/.free-llm` as it was, and running the installer over a router that is running in the background restarts it on the new version.
+- **A first run that proves it works.** Before asking for anything, the guided setup sends a real question to a free model and shows the answer, with no key. Keys are then optional (and can be added later in the dashboard), the question about coding tools is kept, and one last question offers to keep the router running in the background and start it at login. The dashboard opens in the browser on its own.
+- **`free-llm upgrade`** installs the newest release in place for installer installs (keys and settings are kept, a running background router is restarted); for npm, npx, Docker and git installs it prints the right command.
+- **Update notice**: the dashboard overview, `free-llm status`, `free-llm doctor` and the start banner say when a newer version is out. The information comes with the catalog the router already downloads: no extra request.
+- Adding a key in the dashboard says how many more models it made ready.
+
+### Changed
+
+- The catalog download now says which router version, operating system family, Node.js major version and install method are asking (for example `free-llm-router/1.5.0 (win32; node 24; installer)`), so a broken installer or release can be spotted. There is still no identifier and nothing about keys or requests; `FREE_LLM_UA=minimal` sends the version alone. Requests to providers are unchanged.
+- `free-llm service install` writes quoted paths in the systemd unit, passes `FREE_LLM_HOME` to launchd, and hides the console window on Windows.
+
+### Fixed
+
+- `free-llm doctor` no longer reports "0 API key(s)" as an error while guest mode answers without a key.
+- The dashboard's *Get set up* list ticked "Connect your tools" after three playground messages; it now waits for a real tool (a request from something other than the dashboard, or a coding agent configured with `free-llm setup`).
+
 ## [1.4.2] - 2026-12-04
 
 ### Fixed
@@ -136,7 +156,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.2...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.5.0...HEAD
+[1.5.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.2...router-v1.5.0
 [1.4.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...router-v1.4.2
 [1.4.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.0...router-v1.4.1
 [1.4.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.3.0...router-v1.4.0

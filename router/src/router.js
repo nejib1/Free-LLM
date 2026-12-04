@@ -1,6 +1,7 @@
 // The router: pick the best available free model for each request, fail over
 // transparently, learn from every outcome.
 import fs from 'node:fs';
+import path from 'node:path';
 import { catalog } from './catalog.js';
 import { PATHS, providerKeys, providerAccountId, hostOf, chainDef } from './config.js';
 import { proxyFor } from './proxy.js';
@@ -27,8 +28,23 @@ export const PROFILES = {
 const RING = [];
 const RING_MAX = 300;
 let logBytes = 0;
+// "A tool other than the dashboard has used the router": remembered in a marker file
+// so the dashboard's setup list can tick "Connect your tools" for real.
+const TOOL_MARK = path.join(PATHS.home, 'tool-seen');
+let toolSeen = null;
+export function toolConnected() {
+  if (toolSeen === null) toolSeen = fs.existsSync(TOOL_MARK);
+  return toolSeen;
+}
+function noteClient(entry) {
+  if (toolConnected() || entry.status !== 200 || !entry.client || entry.endpoint === 'cli' || /mozilla/i.test(entry.client)) return;
+  toolSeen = true;
+  try { fs.writeFileSync(TOOL_MARK, `${new Date().toISOString()}\n`); } catch { /* not important */ }
+}
+
 export function logRequest(cfg, entry) {
   RING.push(entry);
+  noteClient(entry);
   if (RING.length > RING_MAX) RING.shift();
   if (!cfg.log_requests) return;
   try {

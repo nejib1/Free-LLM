@@ -341,7 +341,7 @@ pages.home = async () => {
   const steps = [
     [s.providers_with_keys > 0, t('Add a free key'), t('Gemini, Groq or OpenRouter take a minute, no card needed.'), '#keys', t('Add a key')],
     [total7 > 0, t('Send a first message'), t('Check that everything answers, right here in the browser.'), '#playground', t('Open the playground')],
-    [total7 > 2, t('Connect your tools'), t('Claude Code, Codex, Cursor, Open WebUI… one command or a copy-paste.'), '#connect', t('See recipes')],
+    [Boolean(s.tool_connected), t('Connect your tools'), t('Claude Code, Codex, Cursor, Open WebUI… one command or a copy-paste.'), '#connect', t('See recipes')],
   ];
   const doneAll = steps.every((x) => x[0]);
   const masked = s.api_key ? s.api_key.slice(0, 9) + '••••••••••••' + s.api_key.slice(-4) : '';
@@ -364,6 +364,8 @@ pages.home = async () => {
         <div><span class="label">${t('Model')}</span><div class="field"><code>auto</code><span class="xs muted" style="padding-right:8px">${t('or')} auto:coding · auto:fast · auto:smart</span></div></div>
       </div>
     </div></div>
+    ${s.update && s.update.available ? `<div class="trust mb">${I('refresh')}<div class="grow"><b>${t('Version {v} is out', { v: esc(s.update.latest) })}</b>
+      <p>${t('You have {v}. Keys and settings are kept when you upgrade.', { v: esc(s.version) })} <code>${esc(s.update.command)}</code></p></div>${copyBtn(s.update.command)}<a class="btn" href="${esc(s.update.notes_url)}" target="_blank" rel="noopener">${t('What changed')}</a></div>` : ''}
     ${s.guest_mode || !s.providers_with_keys ? `<div class="trust" ${s.guest_mode ? '' : 'style="border-color:color-mix(in srgb,var(--warn) 35%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--panel))"'}>${I(s.guest_mode ? 'check' : 'key')}<div class="grow"><b>${s.guest_mode ? t('It already works, with no key at all') : t('One step left: add a free key')}</b>
       <p>${s.guest_mode ? t('You are in guest mode: a few no-account models answer right now. Want it faster? Add 2–3 free keys (a minute each, most without a card) to unlock dozens of strong models.') : t('The router needs at least one provider key before it can answer. Most take a minute and need no card.')}</p></div><a class="btn ${s.guest_mode ? '' : 'p'}" href="#keys">${s.guest_mode ? t('Make it faster') : t('Add a key')}</a></div>` : ''}
     <div class="grid g4 mb">
@@ -473,7 +475,8 @@ async function addKey(slug) {
   toast(t('Saving and testing…'));
   try {
     const r = await api('/admin/api/keys', { method: 'POST', body: { provider: slug, key, account_id: acc || undefined } });
-    toast(!r.test ? t('Saved') : r.test.ok ? t('It works ({time}): models unlocked', { time: ms(r.test.ms) }) : t('Saved, but the test failed: {e}', { e: r.test.error }));
+    const gain = (r.models_after || 0) - (r.models_before || 0);
+    toast(!r.test ? t('Saved') : r.test.ok ? (gain > 0 ? t('It works ({time}): {n} more models ready', { time: ms(r.test.ms), n: gain }) : t('It works ({time}): models unlocked', { time: ms(r.test.ms) })) : t('Saved, but the test failed: {e}', { e: r.test.error }));
   } catch (e) { toast(e.message); }
   pages.keys();
 }
