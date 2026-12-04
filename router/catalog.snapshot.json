@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-03T03:53:20+01:00",
-    "updated_at": "2026-12-02T17:12:30+01:00",
-    "provider_count": 84,
-    "model_count": 454,
+    "generated_at": "2026-12-04T03:51:28+01:00",
+    "updated_at": "2026-12-03T18:40:47+01:00",
+    "provider_count": 86,
+    "model_count": 464,
     "providers": [
         {
             "slug": "agnes-ai",
@@ -281,7 +281,7 @@
             "base_url": "https://developer.amd.com.cn/radeon/api/v1",
             "free_tier": "truly_free",
             "category": "renewable",
-            "signup_requirement": "registration",
+            "signup_requirement": "phone_verification",
             "verified": true,
             "rate_limit": "20 RPM per account, 30 RPM per API key, 120 RPM per IP, 8 concurrent requests per key",
             "daily_limit": "Daily cap in points (pts), per account; resets 00:00 UTC+8",
@@ -2354,6 +2354,47 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 8000
+                }
+            ]
+        },
+        {
+            "slug": "kado",
+            "name": "Kado",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/kado",
+            "website": "https://kado.so/",
+            "base_url": "https://api.kado.so/v1",
+            "free_tier": "truly_free",
+            "category": "permanent",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "60 requests/min and 5 concurrent requests per end user",
+            "daily_limit": "1,000 requests per end user per UTC day (routed to overflow after 200)",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.kado.so/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/kado",
+            "models": [
+                {
+                    "id": "kado",
+                    "name": "Kado Standard (DeepSeek-V4.1-Flash-1017)",
+                    "context": "See provider",
+                    "key": "kado-standard",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "kado-overflow",
+                    "name": "Kado Overflow (DeepSeek-V4-Flash)",
+                    "context": "See provider",
+                    "key": "kado-overflow",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
                 }
             ]
         },
@@ -5531,6 +5572,101 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "uncensoredlabs",
+            "name": "UncensoredLabs",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/uncensoredlabs",
+            "website": "https://uncensoredlabs.dev/",
+            "base_url": "https://uncensoredlabs.dev/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Not published (HTTP 429 with Retry-After when limited)",
+            "daily_limit": "No daily quota published",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://uncensoredlabs.dev/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/uncensoredlabs",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash-fast",
+                    "name": "DeepSeek V4.1 Flash 1017",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1017",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek-v4.1-flash-1017-abliterated",
+                    "name": "DeepSeek V4.1 Flash 1017 Abliterated",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1017-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek-v4.1-flash-abliterated-fast",
+                    "name": "DeepSeek V4.1 Flash 1017 Fast Abliterated",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1017-fast-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "minimax-m3.1-flash",
+                    "name": "MiniMax M3.1 Flash",
+                    "context": "1M",
+                    "key": "minimax-m3.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "kimi-k3.1-pro",
+                    "name": "Kimi K3.1 Pro",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "kimi-k3.1-pro-abliterated",
+                    "name": "Kimi K3.1 Pro Abliterated",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "glm-5.3-abliterated",
+                    "name": "GLM-5.3 Abliterated",
+                    "context": "1M",
+                    "key": "glm-5.3-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "glm-5.3-flash-abliterated",
+                    "name": "GLM-5.3 Flash Abliterated",
+                    "context": "1M",
+                    "key": "glm-5.3-flash-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
