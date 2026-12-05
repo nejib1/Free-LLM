@@ -8,6 +8,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 4, 2026
+
+- ➖ **[Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai)** — no longer free: Llama 3.2 3B Instruct, Qwen3 30B A3B, Llama 3.1 8B Instruct (fp8), Nemotron 3 Super 120B A12B, DeepSeek R1 Distill Qwen 32B, QwQ 32B  
+  <sub>Cloudflare retired this model on November 20, 2026 (requests now fail with HTTP 410 "Model has been deprecated").</sub>
+
 ### December 3, 2026
 
 - 🆕 **[Kado](https://free-llm.com/provider/kado)** — new free provider

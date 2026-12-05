@@ -4,10 +4,15 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-04T03:51:28+01:00",
-    "updated_at": "2026-12-03T18:40:47+01:00",
+    "generated_at": "2026-12-05T03:54:27+01:00",
+    "updated_at": "2026-12-04T11:48:13+01:00",
     "provider_count": 86,
-    "model_count": 464,
+    "model_count": 458,
+    "router": {
+        "latest": "1.6.2",
+        "released_at": "2026-12-04",
+        "notes_url": "https://github.com/nejib1/Free-LLM/releases/tag/router-v1.6.2"
+    },
     "providers": [
         {
             "slug": "agnes-ai",
@@ -899,83 +904,56 @@
                 {
                     "id": "@cf/utter-project/eurollm-9b-it",
                     "name": "EuroLLM 9B",
-                    "context": null,
+                    "context": "32K",
                     "key": "eurollm-9b",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 32000
                 },
                 {
                     "id": "@cf/swiss-ai/apertus-v1.5-8b",
                     "name": "Apertus v1.5 8B",
-                    "context": null,
+                    "context": "262K",
                     "key": "apertus-v1.5-8b",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 262000
                 },
                 {
                     "id": "@cf/ibm-granite/granite-4.0-h-micro",
                     "name": "Granite 4.0 H Micro",
-                    "context": null,
+                    "context": "131K",
                     "key": "granite-4.0-h-micro",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 131000
                 },
                 {
                     "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
                     "name": "Gemma SEA-LION v4 27B",
-                    "context": null,
+                    "context": "128K",
                     "key": "gemma-sea-lion-v4-27b",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
-                    "name": "DeepSeek R1 Distill Qwen 32B",
-                    "context": null,
-                    "key": "deepseek-r1-distill-qwen-32b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 128000
                 },
                 {
                     "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
                     "name": "Qwen2.5 Coder 32B",
-                    "context": null,
+                    "context": "32K",
                     "key": "qwen2.5-coder-32b",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "@cf/qwen/qwq-32b",
-                    "name": "QwQ 32B",
-                    "context": null,
-                    "key": "qwq-32b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 32000
                 },
                 {
                     "id": "@cf/meta/llama-3.2-11b-vision-instruct",
                     "name": "Llama 3.2 11B Vision",
-                    "context": null,
+                    "context": "128K",
                     "key": "llama-3.2-11b-vision",
                     "kind": "chat",
                     "vision": true,
-                    "context_tokens": null
-                },
-                {
-                    "id": "@cf/meta/llama-3.1-8b-instruct-fp8",
-                    "name": "Llama 3.1 8B Instruct (fp8)",
-                    "context": null,
-                    "key": "llama-3.1-8b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 128000
                 },
                 {
                     "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -985,15 +963,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 24000
-                },
-                {
-                    "id": "@cf/nvidia/nemotron-3-120b-a12b",
-                    "name": "Nemotron 3 Super 120B A12B",
-                    "context": "256K",
-                    "key": "nemotron-3-super-120b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
                 },
                 {
                     "id": "@cf/qwen/qwen3.8-27b",
@@ -1007,11 +976,11 @@
                 {
                     "id": "@cf/zai-org/glm-4.7-flash",
                     "name": "GLM 4.7 Flash",
-                    "context": "Long context",
+                    "context": "131K",
                     "key": "glm-4.7-flash",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 131000
                 },
                 {
                     "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
@@ -1023,22 +992,13 @@
                     "context_tokens": 128000
                 },
                 {
-                    "id": "@cf/qwen/qwen3-30b-a3b-fp8",
-                    "name": "Qwen3 30B A3B",
-                    "context": "32K",
-                    "key": "qwen3-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 32000
-                },
-                {
                     "id": "@cf/google/gemma-4-26b-a4b-it",
                     "name": "Gemma 4 26B A4B",
-                    "context": "Long context",
+                    "context": "256K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
                     "vision": false,
-                    "context_tokens": null
+                    "context_tokens": 256000
                 },
                 {
                     "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
@@ -1063,15 +1023,6 @@
                     "name": "GPT OSS 120B",
                     "context": "128K",
                     "key": "gpt-oss-120b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 128000
-                },
-                {
-                    "id": "@cf/meta/llama-3.2-3b-instruct",
-                    "name": "Llama 3.2 3B Instruct",
-                    "context": "128K",
-                    "key": "llama-3.2-3b",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 128000

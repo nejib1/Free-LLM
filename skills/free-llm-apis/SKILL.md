@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 86 providers and 464+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 86 providers and 458+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-03**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-04**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -27,7 +27,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
-| [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) | `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1` | free account, no card/phone | Varies by model · 10,000 neurons/day | `@cf/utter-project/eurollm-9b-it`, `@cf/swiss-ai/apertus-v1.5-8b`, `@cf/ibm-granite/granite-4.0-h-micro`, `@cf/aisingapore/gemma-sea-lion-v4-27b-it` |
+| [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) | `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1` | free account, no card/phone | Varies by model · 10,000 neurons/day | `@cf/utter-project/eurollm-9b-it` (32K), `@cf/swiss-ai/apertus-v1.5-8b` (262K), `@cf/ibm-granite/granite-4.0-h-micro` (131K), `@cf/aisingapore/gemma-sea-lion-v4-27b-it` (128K) |
 | [Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway) | `https://ai-gateway.kilo.ai/api/v1` | free account, no card/phone | 200 requests/hour per IP on free models (anonymous use allowed) · Default free models only | `nvidia/nemotron-3.5-lightning:free` (1M), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256K), `reflection/beam-free` (1M), `nvidia/nemotron-3.5-super-vl:free` (1M) |
 | [Cohere](https://free-llm.com/provider/cohere) | `https://api.cohere.ai/compatibility/v1` | free account, no card/phone | 20 requests/minute · 1,000 API calls/month (trial key) | `command-a-03-2025` (256K), `command-a-translate-08-2025` (8K), `command-a-vision-07-2025` (128K), `north-mini-code-1.0` (256K) |
 | [Google AI Studio](https://free-llm.com/provider/google-ai-studio) | `https://generativelanguage.googleapis.com/v1beta/openai` | free account, no card/phone | Varies by model (per-model limits are now shown only inside AI Studio) · Varies by model (shown in AI Studio)… | `gemini-3.8-flash` (1M), `gemma-4-26b-a4b-it` (256K), `gemma-4-31b-it` (256K), `gemini-3-flash-preview` (1M) |
