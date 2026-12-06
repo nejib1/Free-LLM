@@ -8,6 +8,10 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 5, 2026
+
+- 🆕 **[Inpherio](https://free-llm.com/provider/inpherio)** — new free provider
+
 ### December 4, 2026
 
 - ➖ **[Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai)** — no longer free: Llama 3.2 3B Instruct, Qwen3 30B A3B, Llama 3.1 8B Instruct (fp8), Nemotron 3 Super 120B A12B, DeepSeek R1 Distill Qwen 32B, QwQ 32B  
@@ -384,18 +388,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - 🆕 **[Hetzner Inference API](https://free-llm.com/provider/hetzner-inference)** — new free provider
 - ➖ **[Groq](https://free-llm.com/provider/groq-cloud)** — no longer free: Llama 3.3 70B (llama-3.3-70b-versatile), Llama 3.1 8B (llama-3.1-8b-instant)  
   <sub>Officially deprecated and shut down by Groq on 2026-08-16 (confirmed via console.groq.com/docs/deprecations). Replacements: openai/gpt-oss-20b and openai/gpt-oss-120b / qwen/qwen3.6-27b.</sub>
-
-### August 7, 2026
-
-- ⛔ **[GitHub Models](https://free-llm.com/provider/github-models)** — free tier ended  
-  <sub>GitHub officially retired GitHub Models on July 30, 2026 — the playground, model catalog, inference API, and BYOK are no longer available to any customer.</sub>
-- ⛔ **[Chutes.ai](https://free-llm.com/provider/chutes-ai)** — free tier ended  
-  <sub>Chutes.ai discontinued its free tier — new signups now require a paid plan (starting ~$10/month).</sub>
-- 🆕 **[Nous Portal](https://free-llm.com/provider/nous-portal)** — new free provider
-- 🆕 **[Ollama Cloud](https://free-llm.com/provider/ollama-cloud)** — new free provider
-- ➕ **[AI21 Labs](https://free-llm.com/provider/ai21-labs)** — free models added: Jamba Mini, Jamba Large
-- ➕ **[Groq](https://free-llm.com/provider/groq-cloud)** — free models added: MiniMax M2.7, Qwen3.6 27B
-- ➕ **[Together.AI](https://free-llm.com/provider/together-ai)** — free models added: PrismML Ternary Bonsai 27B (Free)
 
 ---
 

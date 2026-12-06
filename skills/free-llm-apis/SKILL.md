@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 86 providers and 458+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 87 providers and 463+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-04**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-05**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -56,7 +56,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Nous Portal](https://free-llm.com/provider/nous-portal) | `https://inference-api.nousresearch.com/v1` | credit card | Standard rate limits (figures not published) · Free models only (no monthly credit) | `stepfun/step-3.7-flash:free` (262K), `upstage/solar-mini4:free` (524K), `qwen/qwen4-max:free` (1M), `meituan/longcat-2.5:free` (1.05M) |
 | [Hetzner Inference API](https://free-llm.com/provider/hetzner-inference) | `https://inference.hetzner.com/api/v1` | credit card | 10 requests, 4M input / 100K output tokens per 60s (per API key) · No daily cap published (free while the API… | `Qwen3.8-27B` (262K), `Qwen/Qwen3.6-35B-A3B-FP8` (262K) |
 
-## Renewable free credits (reset monthly or daily) (23)
+## Renewable free credits (reset monthly or daily) (24)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -70,6 +70,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway) | `https://ai-gateway.vercel.sh/v1` | free account (email sign-up) | $5/month / Monthly (stops once you buy AI Gateway credits) · Lower per-model limits than the paid tier (429 on excess) | `nvidia/nemotron-3.5-lightning-free` (1M), `meta/llama-3.3-70b` (128K), `minimax/minimax-m3.1-flash` (1M), `zai/glm-4.7-flash` (200K) |
 | [LLMTR](https://free-llm.com/provider/llmtr) | `https://llmtr.com/v1` | free account (email sign-up) | Not published; lower allowance in an account's first 24h | `nvidia/nemotron-3-ultra-550b-a55b` (1M), `nvidia/nemotron-3.5-super-vl-free` (1M), `qwen/qwen3.8-27b-free` (131K), `evren/deepseek-v4.1-flash-tr` (1.05M) |
 | [AIHubMix (free models)](https://free-llm.com/provider/aihubmix) | `https://aihubmix.com/v1` | free account (email sign-up) | 5 RPM per account on most *-free routes | `coding-glm-5.3-free` (1M), `coding-glm-5.3-flash-free` (1M), `coding-kimi-k3-free` (1M), `coding-minimax-m3-free` (1M) |
+| [Inpherio](https://free-llm.com/provider/inpherio) | `https://inpherio.co.uk/v1` | free account (email sign-up) | Up to 50 calls/hour per model (each model has its own limit… | `qwen3.5:2b` (262K), `qwen3.5:0.8b` (262K), `granite3.3:2b` (131K) |
 | [BazaarLink](https://free-llm.com/provider/bazaarlink) | `https://api.bazaarlink.ai/v1` | free account (email sign-up) | 10 RPM (20 RPM with any credit), 2 concurrent requests | `qwen/qwen3.7-flash:free` (Unknown), `nvidia/nemotron-3.5-lightning-free:free` (Unknown), `deepseek/deepseek-v4-flash-0731free:free` (Unknown), `stealth/glyph-cluster:free` (Unknown) |
 | [Kiosapi.id](https://free-llm.com/provider/kiosapi) | `https://api.kiosapi.id/v1` | free account (email sign-up) | 5 requests/minute (free models) | `zai/glm-4.7-flash`, `google/gemma-4-26b`, `aisingapore/sea-lion-27b` |
 | [Token Harbor](https://free-llm.com/provider/token-harbor) | `https://tokenharbor.ai/v1` | free account (email sign-up) | 60 requests/min and 1,800/hour per account (100/min, 3,000/… | `deepseek-v4.1-flash:free` (Unknown), `mimo-v2.6-flash:free` (Unknown), `th-rudder` (Unknown) |
