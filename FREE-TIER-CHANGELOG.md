@@ -8,6 +8,12 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 6, 2026
+
+- 🆕 **[AetherComputee](https://free-llm.com/provider/aethercomputee)** — new free provider
+- ➖ **[Nous Portal](https://free-llm.com/provider/nous-portal)** — no longer free: LongCat 2.5
+- ➖ **[AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde)** — no longer free: Gemma 4 E4B IT
+
 ### December 5, 2026
 
 - 🆕 **[Inpherio](https://free-llm.com/provider/inpherio)** — new free provider
