@@ -4,16 +4,84 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-06T03:57:18+01:00",
-    "updated_at": "2026-12-05T14:31:01+01:00",
-    "provider_count": 87,
-    "model_count": 463,
+    "generated_at": "2026-12-07T03:58:57+01:00",
+    "updated_at": "2026-12-06T22:10:23+01:00",
+    "provider_count": 88,
+    "model_count": 466,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
         "notes_url": "https://github.com/nejib1/Free-LLM/releases/tag/router-v1.6.2"
     },
     "providers": [
+        {
+            "slug": "aethercomputee",
+            "name": "AetherComputee",
+            "type": "API",
+            "url": "https://free-llm.com/provider/aethercomputee",
+            "website": "https://aethercomputee.com/",
+            "base_url": "https://api.aethercomputee.com/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "30 RPM, 20-30 concurrent requests",
+            "daily_limit": "5M tokens per day (claimed manually in the console); claude-fable-5.2 limited to 20 requests/day",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.aethercomputee.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/aethercomputee",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "200k",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                },
+                {
+                    "id": "glm-5.3-flash",
+                    "name": "GLM 5.3 Flash",
+                    "context": "200k",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                },
+                {
+                    "id": "mimo-2.6-flash",
+                    "name": "MiMo 2.6 Flash",
+                    "context": "200k",
+                    "key": "mimo-2.6-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                },
+                {
+                    "id": "gpt-6-luna",
+                    "name": "GPT-6 Luna",
+                    "context": "200k",
+                    "key": "gpt-6-luna",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                },
+                {
+                    "id": "claude-fable-5.2",
+                    "name": "Claude Fable 5.2",
+                    "context": "200k",
+                    "key": "claude-fable-5.2",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                }
+            ]
+        },
         {
             "slug": "agnes-ai",
             "name": "Agnes AI",
@@ -85,15 +153,6 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/ai-horde",
             "models": [
-                {
-                    "id": "koboldcpp/gemma-4-E4B-it",
-                    "name": "Gemma 4 E4B IT",
-                    "context": "65K",
-                    "key": "gemma-4-e4b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 65000
-                },
                 {
                     "id": "koboldcpp/Qwen3-4B",
                     "name": "Qwen3 4B",
@@ -3560,15 +3619,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
-                },
-                {
-                    "id": "meituan/longcat-2.5:free",
-                    "name": "LongCat 2.5",
-                    "context": "1.05M",
-                    "key": "longcat-2.5",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
                 },
                 {
                     "id": "tencent/hy4-flash:free",
