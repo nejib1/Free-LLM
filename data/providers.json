@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-08T03:59:28+01:00",
-    "updated_at": "2026-12-06T22:10:23+01:00",
+    "generated_at": "2026-12-09T03:51:42+01:00",
+    "updated_at": "2026-12-08T10:20:46+01:00",
     "provider_count": 88,
-    "model_count": 466,
+    "model_count": 471,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -801,6 +801,92 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/bentoml",
             "models": []
+        },
+        {
+            "slug": "bf16",
+            "name": "BF16",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/bf16",
+            "website": "https://bf16.ai/",
+            "base_url": "https://api.bf16.ai/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "180 requests/minute, 3 concurrent requests",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.bf16.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/bf16",
+            "models": [
+                {
+                    "id": "deepseek/deepseek-v4.1-flash-uncensored",
+                    "name": "DeepSeek V4.1 Flash (Uncensored)",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek/deepseek-v4.1-flash-uncensored-fast",
+                    "name": "DeepSeek V4.1 Flash (Uncensored Fast)",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw",
+                    "name": "DeepSeek V4.1 Flash 1017 EXL3 2.5bpw",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1017-exl3-2.5bpw",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "zai-org/glm-5.3-flash-uncensored",
+                    "name": "GLM-5.3 Flash Vision (Uncensored)",
+                    "context": "1M",
+                    "key": "glm-5.3-flash-vision",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "zai-org/glm-5.3-uncensored",
+                    "name": "GLM-5.3 (Uncensored)",
+                    "context": "1M",
+                    "key": "glm-5.3",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "moonshotai/kimi-k3.1-pro-uncensored",
+                    "name": "Kimi K3.1 Pro (Uncensored)",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen/qwen4-35b-a3b-uncensored",
+                    "name": "Qwen4 35B-A3B (Uncensored)",
+                    "context": "1M",
+                    "key": "qwen4-35b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                }
+            ]
         },
         {
             "slug": "bytez",
@@ -1842,47 +1928,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
-                }
-            ]
-        },
-        {
-            "slug": "hetzner-inference",
-            "name": "Hetzner Inference API",
-            "type": "API",
-            "url": "https://free-llm.com/provider/hetzner-inference",
-            "website": "https://experiments.hetzner.com/inference",
-            "base_url": "https://inference.hetzner.com/api/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "credit_card",
-            "verified": false,
-            "rate_limit": "10 requests, 4M input / 100K output tokens per 60s (per API key)",
-            "daily_limit": "No daily cap published (free while the API is experimental); a Hetzner account with billing details is required and Hetzner may ask for a card or ID to verify it",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://inference.hetzner.com/api/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/hetzner-inference",
-            "models": [
-                {
-                    "id": "Qwen3.8-27B",
-                    "name": "Qwen3.8 27B",
-                    "context": "262K",
-                    "key": "qwen3.8-27b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
-                    "id": "Qwen/Qwen3.6-35B-A3B-FP8",
-                    "name": "Qwen3.6 35B A3B",
-                    "context": "262K",
-                    "key": "qwen3.6-35b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
                 }
             ]
         },
