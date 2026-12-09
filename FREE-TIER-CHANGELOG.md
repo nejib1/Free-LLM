@@ -8,6 +8,12 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 8, 2026
+
+- ⛔ **[Hetzner Inference API](https://free-llm.com/provider/hetzner-inference)** — free tier ended  
+  <sub>Hetzner announced that its free Inference Experiment ends on 8 December 2026.</sub>
+- 🆕 **[BF16](https://free-llm.com/provider/bf16)** — new free provider
+
 ### December 6, 2026
 
 - 🆕 **[AetherComputee](https://free-llm.com/provider/aethercomputee)** — new free provider

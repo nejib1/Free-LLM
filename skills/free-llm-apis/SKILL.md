@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 88 providers and 466+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 88 providers and 471+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-06**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-08**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -23,7 +23,7 @@ Data as of **2026-12-06**, generated every night from the [free-llm.com](https:/
 
 Fields per provider: `base_url`, `category` (permanent / renewable / trial_credit), `signup_requirement` (no / registration / phone_verification / credit_card), `rate_limit`, `daily_limit`, `credits`, `verified`, `models[]` (`id`, `kind`, `context`, `vision`).
 
-## Permanent free tiers (28)
+## Permanent free tiers (27)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -54,7 +54,6 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [iFlytek Spark Lite](https://free-llm.com/provider/iflytek-spark) | `https://spark-api-open.xf-yun.com/v1` | phone number | Not published on the HTTP doc | `lite` |
 | [SenseNova (SenseTime)](https://free-llm.com/provider/sensenova) | `https://token.sensenova.cn/v1` | phone number | Not published | `sensenova-6.8-flash-lite` |
 | [Nous Portal](https://free-llm.com/provider/nous-portal) | `https://inference-api.nousresearch.com/v1` | credit card | Standard rate limits (figures not published) · Free models only (no monthly credit) | `stepfun/step-3.7-flash:free` (262K), `upstage/solar-mini4:free` (524K), `qwen/qwen4-max:free` (1M), `tencent/hy4-flash:free` (1.05M) |
-| [Hetzner Inference API](https://free-llm.com/provider/hetzner-inference) | `https://inference.hetzner.com/api/v1` | credit card | 10 requests, 4M input / 100K output tokens per 60s (per API key) · No daily cap published (free while the API… | `Qwen3.8-27B` (262K), `Qwen/Qwen3.6-35B-A3B-FP8` (262K) |
 
 ## Renewable free credits (reset monthly or daily) (25)
 
@@ -86,12 +85,13 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [IBM watsonx.ai (Lite plan)](https://free-llm.com/provider/ibm-watsonx) | `https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2025-02-11` (not OpenAI-compatible) | credit card | About 2 requests/second (Lite) | `ibm/granite-4-h-small` (131K), `meta-llama/llama-3-3-70b-instruct` (131K), `meta-llama/llama-4-maverick-17b-128e-instruct-fp8` (131K), `openai/gpt-oss-120b` (131K) |
 | [AxForge](https://free-llm.com/provider/axforge) | `https://api.axforge.ai/v1` | credit card | 120 calls/minute per key for each kind of call; 1 concurren… | `qwen3.8-27b` (262K), `qwen3.8-flash-next` (500K), `glm-5.3-flash` (500K), `mimo-v2.6-flash` (262K) |
 
-## One-time trial credits (24)
+## One-time trial credits (25)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
 | [UncensoredLabs](https://free-llm.com/provider/uncensoredlabs) | `https://uncensoredlabs.dev/v1` | free account, no card/phone | Not published (HTTP 429 with Retry-After when limited) | `deepseek-v4.1-flash-fast` (1M), `deepseek-v4.1-flash-1017-abliterated` (1M), `deepseek-v4.1-flash-abliterated-fast` (1M), `minimax-m3.1-flash` (1M) |
 | [Baseten](https://free-llm.com/provider/baseten) | `https://inference.baseten.co/v1` | free account, no card/phone | 15 RPM (Basic unverified); 120 RPM (Basic verified); may va… | `zai-org/GLM-5.3` (1048k), `zai-org/GLM-5.3-Flash` (1048k), `deepseek-ai/DeepSeek-V4.1-Flash` (1048k), `deepseek-ai/DeepSeek-V4-Pro-0813` (1048k) |
+| [BF16](https://free-llm.com/provider/bf16) | `https://api.bf16.ai/v1` | free account, no card/phone | 180 requests/minute, 3 concurrent requests | `deepseek/deepseek-v4.1-flash-uncensored` (1M), `deepseek/deepseek-v4.1-flash-uncensored-fast` (1M), `bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw` (1M), `zai-org/glm-5.3-flash-uncensored` (1M) |
 | [Jina AI (Embeddings / Reader API)](https://free-llm.com/provider/jina-ai) | `https://api.jina.ai/v1` | free account, no card/phone | Free tokens on an auto-generated key (amount not stated on … · Free key: 100 RPM, 100K TPM (embeddings); IP limit 10,000 r… | `jina-colbert-v2` (8K) |
 | [VLM Run Gateway](https://free-llm.com/provider/vlm-run) | `https://gateway.vlm.run/v1/openai` | free account, no card/phone | 100 free credits on sign-up (~$1, at $0.01/credit) / One-ti… · Anonymous: 10/min, 30/hr per IP; with free key: 240/min, 10… | `qwen/qwen3.8-27b` (168K), `google/gemma4-26b-a4b-it` (82K), `qwen/qwen3.5-0.8b` (82K), `google/diffusiongemma-26b-a4b-it` (82K) |
 | [Scaleway Generative APIs](https://free-llm.com/provider/scaleway) | `https://api.scaleway.ai/v1` | free account (email sign-up) | 1M tokens (+60 min audio transcription), all serverless mod… · Organization quota in tokens/minute (see console) | `gpt-oss-120b` (128K), `voxtral-small-24b-2507` (32K), `holo2-30b-a3b` (22K), `pixtral-12b-2409` (128K) |
