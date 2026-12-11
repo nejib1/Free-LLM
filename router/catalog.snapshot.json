@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-09T03:51:42+01:00",
-    "updated_at": "2026-12-08T10:20:46+01:00",
-    "provider_count": 88,
-    "model_count": 471,
+    "generated_at": "2026-12-11T03:53:34+01:00",
+    "updated_at": "2026-12-11T03:41:06+01:00",
+    "provider_count": 89,
+    "model_count": 473,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -5009,33 +5009,6 @@
             "key_help_url": "https://free-llm.com/provider/runcrate",
             "models": [
                 {
-                    "id": "deepseek-ai/DeepSeek-V4.1-Flash",
-                    "name": "DeepSeek V4.1 Flash",
-                    "context": "See provider",
-                    "key": "deepseek-v4.1-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "zai-org/GLM-5.3-Flash",
-                    "name": "GLM 5.3 Flash",
-                    "context": "See provider",
-                    "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "zai-org/GLM-5.3",
-                    "name": "GLM 5.3",
-                    "context": "See provider",
-                    "key": "glm-5.3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
                     "id": "openai/gpt-oss-120b",
                     "name": "gpt-oss 120B",
                     "context": "See provider",
@@ -5805,6 +5778,74 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/upstage",
             "models": []
+        },
+        {
+            "slug": "vaaya",
+            "name": "Vaaya",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/vaaya",
+            "website": "https://vaaya.ai/",
+            "base_url": "https://vaaya.ai/api/llm/v1",
+            "free_tier": "truly_free",
+            "category": "permanent",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "30 requests per minute",
+            "daily_limit": "200,000 tokens per day, shared across free models",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://vaaya.ai/api/llm/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/vaaya",
+            "models": [
+                {
+                    "id": "vaaya/free",
+                    "name": "Vaaya Free (default: GPT-OSS 120B)",
+                    "context": "131K",
+                    "key": "vaaya",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 131000
+                },
+                {
+                    "id": "openai/gpt-oss-120b:free",
+                    "name": "GPT-OSS 120B",
+                    "context": "131K",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 131000
+                },
+                {
+                    "id": "deepseek/deepseek-v4-flash:free",
+                    "name": "DeepSeek V4 Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "google/gemma-4-26b-a4b-it:free",
+                    "name": "Gemma 4 26B",
+                    "context": "262K",
+                    "key": "gemma-4-26b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "openai/gpt-oss-20b:free",
+                    "name": "GPT-OSS 20B",
+                    "context": "131K",
+                    "key": "gpt-oss-20b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 131000
+                }
+            ]
         },
         {
             "slug": "vercel-ai-gateway",
