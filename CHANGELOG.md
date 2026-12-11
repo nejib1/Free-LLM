@@ -11,6 +11,9 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+### Fixed
+- When the catalog lists MiniMax M4, `/v1/models` now reports its reasoning capability and `auto:reasoning` gives it the reasoning-model preference.
+
 ## [1.6.2] - 2026-12-04
 
 ### Added
