@@ -7,7 +7,7 @@
     "generated_at": "2026-12-11T03:53:34+01:00",
     "updated_at": "2026-12-11T03:41:06+01:00",
     "provider_count": 89,
-    "model_count": 473,
+    "model_count": 479,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -526,7 +526,7 @@
                     "context": "262K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -535,7 +535,7 @@
                     "context": "500K",
                     "key": "qwen3.8-flash-next",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 500000
                 },
                 {
@@ -544,7 +544,7 @@
                     "context": "500K",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 500000
                 },
                 {
@@ -553,8 +553,62 @@
                     "context": "262K",
                     "key": "mimo-v2.6-flash",
                     "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek-V4.1-Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen4-35b-a3b",
+                    "name": "Qwen4 35B",
+                    "context": "262K",
+                    "key": "qwen4-35b",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "inkling-2-mini",
+                    "name": "Inkling 2 Mini",
+                    "context": "262K",
+                    "key": "inkling-2-mini",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "gemma-4-26b-a4b",
+                    "name": "Gemma 4 26B",
+                    "context": "131K",
+                    "key": "gemma-4-26b",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 131000
+                },
+                {
+                    "id": "nemotron-3.5-lightning",
+                    "name": "Nemotron 3.5 Lightning",
+                    "context": "262K",
+                    "key": "nemotron-3.5-lightning",
+                    "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
+                },
+                {
+                    "id": "phi-4",
+                    "name": "Phi-4",
+                    "context": "16K",
+                    "key": "phi-4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 16000
                 }
             ]
         },
