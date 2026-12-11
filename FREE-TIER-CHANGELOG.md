@@ -8,6 +8,18 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 11, 2026
+
+- ➖ **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)** — no longer free: GLM 5.3 Flash, DeepSeek V4.1 Flash
+
+### December 10, 2026
+
+- 🆕 **[Vaaya](https://free-llm.com/provider/vaaya)** — new free provider
+
+### December 9, 2026
+
+- ➖ **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)** — no longer free: GLM 5.3
+
 ### December 8, 2026
 
 - ⛔ **[Hetzner Inference API](https://free-llm.com/provider/hetzner-inference)** — free tier ended  
