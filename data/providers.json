@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-11T03:53:34+01:00",
-    "updated_at": "2026-12-11T03:41:06+01:00",
-    "provider_count": 89,
-    "model_count": 473,
+    "generated_at": "2026-12-12T03:59:49+01:00",
+    "updated_at": "2026-12-11T23:45:35+01:00",
+    "provider_count": 91,
+    "model_count": 479,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -295,7 +295,7 @@
             "base_url": "https://api.aionlabs.ai/v1",
             "free_tier": "truly_free",
             "category": "permanent",
-            "signup_requirement": "no",
+            "signup_requirement": "credit_card",
             "verified": true,
             "rate_limit": "Not published (daily credit allowance)",
             "daily_limit": "Daily free credit allowance (amount not published by Aion Labs)",
@@ -496,6 +496,74 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "architect-inference",
+            "name": "Architect Inference",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/architect-inference",
+            "website": "https://architect.co/inference/",
+            "base_url": "https://router.inference.ai.exchange/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "50 requests/day on zero-priced offers, when available (resets 00:00 UTC)",
+            "daily_limit": "50 requests/day on zero-priced offers",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://router.inference.ai.exchange/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/architect-inference",
+            "models": [
+                {
+                    "id": "gpt-oss-120b",
+                    "name": "GPT OSS 120B",
+                    "context": "131K",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 131000
+                },
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen3.8-27b",
+                    "name": "Qwen 3.8 27B",
+                    "context": "262K",
+                    "key": "qwen-3.8-27b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "glm-5.3-flash",
+                    "name": "GLM 5.3 Flash",
+                    "context": "1M",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "aplomb-1",
+                    "name": "Aplomb 1",
+                    "context": "1M",
+                    "key": "aplomb-1",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -2237,6 +2305,38 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 256000
+                }
+            ]
+        },
+        {
+            "slug": "inola",
+            "name": "Inola",
+            "type": "API",
+            "url": "https://free-llm.com/provider/inola",
+            "website": "https://inola.ai/",
+            "base_url": "https://api.inola.ai/v1/infer",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Not specified",
+            "daily_limit": "Not specified",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.inola.ai/v1/infer",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/inola",
+            "models": [
+                {
+                    "id": "decider-mini",
+                    "name": "Inola Decider Mini",
+                    "context": "N/A",
+                    "key": "inola-decider-mini",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
                 }
             ]
         },
