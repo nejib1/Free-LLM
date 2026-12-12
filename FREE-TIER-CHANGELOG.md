@@ -10,6 +10,8 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ### December 11, 2026
 
+- 🆕 **[Inola](https://free-llm.com/provider/inola)** — new free provider
+- 🆕 **[Architect Inference](https://free-llm.com/provider/architect-inference)** — new free provider
 - ➖ **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)** — no longer free: GLM 5.3 Flash, DeepSeek V4.1 Flash
 
 ### December 10, 2026
