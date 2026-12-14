@@ -91,7 +91,7 @@
 |:---|:---|:---|:---|
 | **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 16 家 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Inferbase](https://free-llm.com/provider/inferbase) 🟢<br><sub>[全部 16 家 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 15 家 | [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢 · [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)<br><sub>[全部 15 家 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
-| **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 13 家 | [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [ModelScope](https://free-llm.com/provider/modelscope) · [Token Harbor](https://free-llm.com/provider/token-harbor)<br><sub>[全部 13 家 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
+| **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 13 家 | [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [ModelScope](https://free-llm.com/provider/modelscope) · [LLMTR](https://free-llm.com/provider/llmtr)<br><sub>[全部 13 家 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 13 家 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[全部 13 家 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
 | **[Gemma 4 31B IT](https://free-llm.com/free-models/gemma-4-31b)** | 11 家 | [OpenRouter](https://free-llm.com/provider/openrouter) 🟢 · [Google AI Studio](https://free-llm.com/provider/google-ai-studio) 🟢 · [Requesty](https://free-llm.com/provider/requesty) 🟢<br><sub>[全部 11 家 →](https://free-llm.com/free-models/gemma-4-31b)</sub> | 262K |
 | **[Gemma 4 26B A4B IT](https://free-llm.com/free-models/gemma-4-26b)** | 9 家 | [OpenRouter](https://free-llm.com/provider/openrouter) 🟢 · [Google AI Studio](https://free-llm.com/provider/google-ai-studio) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢<br><sub>[全部 9 家 →](https://free-llm.com/free-models/gemma-4-26b)</sub> | 262K |
@@ -616,4 +616,4 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 
 ---
 
-<p align="center"><sub>表格依線上目錄自動重建 — 最後更新：<!--LASTSYNC:START-->2026-12-13<!--LASTSYNC:END--></sub></p>
+<p align="center"><sub>表格依線上目錄自動重建 — 最後更新：<!--LASTSYNC:START-->2026-12-14<!--LASTSYNC:END--></sub></p>
