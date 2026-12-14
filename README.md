@@ -233,6 +233,7 @@ Ongoing free access with rate limits; nothing runs out, the quota resets.
 | Provider · sign-up | Free limits | Key models |
 |:---|:---|:---|
 | **[Google AI Studio](https://free-llm.com/provider/google-ai-studio)**<br><sub>🟢 No card</sub> | ⏱️ Varies by model (per-model limits are now shown only inside AI Studio)<br>📅 Varies by model (shown in AI Studio). Free: Gemini 4 Hydrogen, Gemini 3.x Flash / Flash-Lite a…<br>🗓️ Free of charge<br><sub>[details →](https://free-llm.com/provider/google-ai-studio)</sub> | Gemini 3.8 Flash, Gemini 3 Flash Preview, Gemini 3.1 Flash-Lite, Gemini 3.5 Flash-Lite |
+| **[GrexLabs](https://grexlabs.in)**<br><sub>🟢 No card</sub> | ⏱️ Unlimited fair use<br>📅 No daily counter<br>🔓 No account on `:free` models | 🟢 No | — |
 | **[Groq](https://free-llm.com/provider/groq-cloud)**<br><sub>🟢 No card</sub> | ⏱️ 30 RPM; 8K TPM on most chat models (varies by model)<br>📅 1,000 requests/day and 200K tokens/day on gpt-oss / Qwen (varies by model)<br>🗓️ Free Forever | GPT-OSS 120B, Qwen3.8 27B, GPT-OSS 20B, Whisper Large v3 |
 | **[NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)**<br><sub>📱 Phone check</sub> | ⏱️ ~40 RPM (varies per model, not published) | GLM-5.3 Flash, Gemma 4 31B IT, MiniMax M3.1 Flash, Nemotron 3.5 Super VL |
 | **[Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai)**<br><sub>🟢 No card</sub> | ⏱️ Varies by model<br>📅 10,000 neurons/day<br>🗓️ ~300,000 neurons/month | GPT OSS 120B, Qwen3.8 27B, Gemma 4 26B A4B, GLM 4.7 Flash |
