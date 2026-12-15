@@ -8,6 +8,10 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 14, 2026
+
+- 🆕 **[GrexLabs](https://free-llm.com/provider/grexlabs)** — new free provider
+
 ### December 11, 2026
 
 - 🆕 **[Inola](https://free-llm.com/provider/inola)** — new free provider

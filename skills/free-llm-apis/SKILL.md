@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 91 providers and 479+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 92 providers and 486+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-11**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-14**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -23,7 +23,7 @@ Data as of **2026-12-11**, generated every night from the [free-llm.com](https:/
 
 Fields per provider: `base_url`, `category` (permanent / renewable / trial_credit), `signup_requirement` (no / registration / phone_verification / credit_card), `rate_limit`, `daily_limit`, `credits`, `verified`, `models[]` (`id`, `kind`, `context`, `vision`).
 
-## Permanent free tiers (28)
+## Permanent free tiers (29)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -31,6 +31,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway) | `https://ai-gateway.kilo.ai/api/v1` | free account, no card/phone | 200 requests/hour per IP on free models (anonymous use allowed) · Default free models only | `nvidia/nemotron-3.5-lightning:free` (1M), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256K), `reflection/beam-free` (1M), `nvidia/nemotron-3.5-super-vl:free` (1M) |
 | [Cohere](https://free-llm.com/provider/cohere) | `https://api.cohere.ai/compatibility/v1` | free account, no card/phone | 20 requests/minute · 1,000 API calls/month (trial key) | `command-a-03-2025` (256K), `command-a-translate-08-2025` (8K), `command-a-vision-07-2025` (128K), `north-mini-code-1.0` (256K) |
 | [Google AI Studio](https://free-llm.com/provider/google-ai-studio) | `https://generativelanguage.googleapis.com/v1beta/openai` | free account, no card/phone | Varies by model (per-model limits are now shown only inside AI Studio) · Varies by model (shown in AI Studio)… | `gemini-3.8-flash` (1M), `gemma-4-26b-a4b-it` (256K), `gemma-4-31b-it` (256K), `gemini-3-flash-preview` (1M) |
+| [GrexLabs](https://free-llm.com/provider/grexlabs) | `https://www.grexlabs.in/api/v1` | free account, no card/phone | Unlimited (fair use) · No daily counter | `auto:free` (1M), `nvidia/nemotron-3-ultra-550b-a55b:free` (1M), `deepseek/deepseek-v4:free` (256k), `moonshotai/kimi-k4:free` (256k) |
 | [Groq](https://free-llm.com/provider/groq-cloud) | `https://api.groq.com/openai/v1` | free account, no card/phone | 30 RPM; 8K TPM on most chat models (varies by model) · 1,000 requests/day and 200K tokens/day on gpt-oss / Qw… | `openai/gpt-oss-120b` (131K), `qwen/qwen3.8-27b` (131K), `openai/gpt-oss-20b` (131K) |
 | [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) | `https://gen.pollinations.ai/v1` | free account, no card/phone | API key required (anonymous access removed); no card · Free usage paid from Quest Pollen earned in the dashbo… | `openai/gpt-oss-20b` (131K), `mistralai/mistral-large-3` (256K), `moonshotai/kimi-k2.6` (262K), `z-ai/glm-5.3-flash` (1M) |
 | [AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde) | `https://oai.aihorde.net/v1` | free account, no card/phone | Queue-based; anonymous requests have the lowest priority, registered users earn kudos for priority · No fixed… | `koboldcpp/Qwen3-4B` (8K), `koboldcpp/Llama-3.2-1B-Instruct` (32K), `koboldcpp/L3-8B-Stheno-v3.2` (8K), `koboldcpp/Rocinante-XL-16B-v1` (16K) |
