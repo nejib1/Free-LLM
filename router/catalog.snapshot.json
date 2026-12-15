@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-14T03:56:15+01:00",
-    "updated_at": "2026-12-11T23:45:35+01:00",
-    "provider_count": 91,
-    "model_count": 479,
+    "generated_at": "2026-12-15T03:51:59+01:00",
+    "updated_at": "2026-12-14T09:46:16+01:00",
+    "provider_count": 92,
+    "model_count": 486,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -1851,6 +1851,92 @@
                     "kind": "embedding",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "grexlabs",
+            "name": "GrexLabs",
+            "type": "API",
+            "url": "https://free-llm.com/provider/grexlabs",
+            "website": "https://www.grexlabs.in/",
+            "base_url": "https://www.grexlabs.in/api/v1",
+            "free_tier": "truly_free",
+            "category": "permanent",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Unlimited (fair use)",
+            "daily_limit": "No daily counter",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://www.grexlabs.in/api/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/grexlabs",
+            "models": [
+                {
+                    "id": "auto:free",
+                    "name": "Auto (free pick)",
+                    "context": "1M",
+                    "key": "auto",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+                    "name": "NVIDIA Nemotron 3 Ultra 550B A55B",
+                    "context": "1M",
+                    "key": "nvidia-nemotron-3-ultra-550b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek/deepseek-v4:free",
+                    "name": "DeepSeek V4",
+                    "context": "256k",
+                    "key": "deepseek-v4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "moonshotai/kimi-k4:free",
+                    "name": "Moonshot Kimi K4",
+                    "context": "256k",
+                    "key": "moonshot-kimi-k4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "google/gemma-4-31b-it:free",
+                    "name": "Google Gemma 4 31B IT",
+                    "context": "128k",
+                    "key": "google-gemma-4-31b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "baidu/ernie-5.5-flash-preview:free",
+                    "name": "Baidu ERNIE 5.5 Flash Preview",
+                    "context": "128k",
+                    "key": "baidu-ernie-5.5-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "nvidia/nemotron-3.5-super-vl:free",
+                    "name": "NVIDIA Nemotron 3.5 Super VL",
+                    "context": "128k",
+                    "key": "nvidia-nemotron-3.5-super-vl",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 128000
                 }
             ]
         },
