@@ -8,6 +8,14 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 18, 2026
+
+- ➕ **[Inferaft](https://free-llm.com/provider/inferaft)** — free models added: DeepSeek V4.1 Flash
+
+### December 17, 2026
+
+- ➕ **[Inpherio](https://free-llm.com/provider/inpherio)** — free models added: gemma4:e4b
+
 ### December 14, 2026
 
 - 🆕 **[GrexLabs](https://free-llm.com/provider/grexlabs)** — new free provider
@@ -402,22 +410,6 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 - ➕ **[Z.AI (GLM)](https://free-llm.com/provider/z-ai)** — free models added: GLM-4.6V-Flash (vision)
 - ➕ **[DeepSeek](https://free-llm.com/provider/deepseek)** — free models added: DeepSeek Flash (V4.1)
 - ➕ **[Groq](https://free-llm.com/provider/groq-cloud)** — free models added: Qwen3.8 27B
-
-## August 2026
-
-### August 19, 2026
-
-- ⛔ **[Glhf.chat](https://free-llm.com/provider/glhf-chat)** — free tier ended  
-  <sub>Rebranded to Synthetic (synthetic.new) in June 2026, which has no free tier. The legacy glhf.chat domain now returns a persistent Cloudflare 522 error.</sub>
-- 🆕 **[Nscale](https://free-llm.com/provider/nscale)** — new free provider
-- 🆕 **[Aion Labs](https://free-llm.com/provider/aion-labs)** — new free provider
-- 🆕 **[ModelScope](https://free-llm.com/provider/modelscope)** — new free provider
-- 🆕 **[SiliconFlow](https://free-llm.com/provider/siliconflow)** — new free provider
-- 🆕 **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)** — new free provider
-- 🆕 **[LLM7.io](https://free-llm.com/provider/llm7-io)** — new free provider
-- 🆕 **[Hetzner Inference API](https://free-llm.com/provider/hetzner-inference)** — new free provider
-- ➖ **[Groq](https://free-llm.com/provider/groq-cloud)** — no longer free: Llama 3.3 70B (llama-3.3-70b-versatile), Llama 3.1 8B (llama-3.1-8b-instant)  
-  <sub>Officially deprecated and shut down by Groq on 2026-08-16 (confirmed via console.groq.com/docs/deprecations). Replacements: openai/gpt-oss-20b and openai/gpt-oss-120b / qwen/qwen3.6-27b.</sub>
 
 ---
 
