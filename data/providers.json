@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-17T03:52:45+01:00",
-    "updated_at": "2026-12-14T09:46:16+01:00",
+    "generated_at": "2026-12-18T03:54:50+01:00",
+    "updated_at": "2026-12-18T02:10:23+01:00",
     "provider_count": 92,
-    "model_count": 486,
+    "model_count": 487,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -2491,6 +2491,15 @@
                     "kind": "embedding",
                     "vision": false,
                     "context_tokens": null
+                },
+                {
+                    "id": "gemma4:e4b",
+                    "name": "gemma4:e4b",
+                    "context": "131072",
+                    "key": "gemma4-e4b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 131072
                 }
             ]
         },
