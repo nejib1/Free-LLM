@@ -350,6 +350,7 @@ Run open models on your own computer: no account, no limits other than your hard
 | [llamafile](https://github.com/mozilla-ai/llamafile) | Single executable | Multi-platform, combines llama.cpp + Cosmopolitan Libc |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio UI | Highly customizable, advanced local experimentation |
 | [BentoML](https://www.bentoml.com/) | Inference platform | Deploy any AI/ML model anywhere, production-grade |
+| [aichat.fyi](https://aichat.fyi) | Localhost proxy + free API | Zero-signup universal localhost proxy (`proxy.mjs`) speaking OpenAI, Anthropic, OpenRouter, and Ollama over local llama-server or free SHA-256 PoW Qwen3.5-9B inference |
 
 ---
 
