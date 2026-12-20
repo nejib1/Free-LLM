@@ -8,6 +8,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 19, 2026
+
+- 🆕 **[Poixe AI](https://free-llm.com/provider/poixe-aipoixe-ai)** — new free provider
+- ➕ **[Google AI Studio](https://free-llm.com/provider/google-ai-studio)** — free models added: Gemini Helium
+
 ### December 18, 2026
 
 - ➕ **[Inferaft](https://free-llm.com/provider/inferaft)** — free models added: DeepSeek V4.1 Flash
