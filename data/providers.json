@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-19T03:55:00+01:00",
-    "updated_at": "2026-12-18T02:10:23+01:00",
-    "provider_count": 92,
-    "model_count": 487,
+    "generated_at": "2026-12-20T03:53:39+01:00",
+    "updated_at": "2026-12-19T21:10:37+01:00",
+    "provider_count": 93,
+    "model_count": 495,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -1728,11 +1728,20 @@
                 {
                     "id": "gemini-4-hydrogen",
                     "name": "Gemini 4 Hydrogen",
-                    "context": null,
+                    "context": "1M",
                     "key": "gemini-4-hydrogen",
                     "kind": "chat",
                     "vision": true,
-                    "context_tokens": null
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "gemini-helium",
+                    "name": "Gemini Helium",
+                    "context": "1M",
+                    "key": "gemini-helium",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -4830,6 +4839,92 @@
             ]
         },
         {
+            "slug": "poixe-aipoixe-ai",
+            "name": "Poixe AI",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/poixe-aipoixe-ai",
+            "website": "https://poixe.com/",
+            "base_url": "https://api.poixe.com/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "Large-model group: 2 RPM; small-model group: 20 RPM",
+            "daily_limit": "Large group 5 requests/day (20 after a top-up); small group 50 requests/day (1,000 after a top-up)",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.poixe.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/poixe-aipoixe-ai",
+            "models": [
+                {
+                    "id": "gpt-4o-mini:free",
+                    "name": "GPT-4o mini",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-4o-mini",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-4.1-mini:free",
+                    "name": "GPT-4.1 mini",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-4.1-mini",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-4.1-nano:free",
+                    "name": "GPT-4.1 nano",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-4.1-nano",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-5-mini:free",
+                    "name": "GPT-5 mini",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-5-mini",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-oss-120b:free",
+                    "name": "GPT OSS 120B",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-oss-20b:free",
+                    "name": "GPT OSS 20B",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "gpt-oss-20b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "claude-3-5-haiku-20241022:free",
+                    "name": "Claude 3.5 Haiku",
+                    "context": "4,000 input tokens per request on free tier",
+                    "key": "claude-3.5-haiku",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
             "slug": "pollinations-ai",
             "name": "Pollinations.ai",
             "type": "API",
@@ -5979,11 +6074,11 @@
             "name": "Vaaya",
             "type": "Proxy",
             "url": "https://free-llm.com/provider/vaaya",
-            "website": "https://vaaya.ai/",
+            "website": "https://vaaya.ai/free-llm-api",
             "base_url": "https://vaaya.ai/api/llm/v1",
             "free_tier": "truly_free",
             "category": "permanent",
-            "signup_requirement": "registration",
+            "signup_requirement": "no",
             "verified": true,
             "rate_limit": "30 requests per minute",
             "daily_limit": "200,000 tokens per day, shared across free models",
