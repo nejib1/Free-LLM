@@ -8,6 +8,12 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 20, 2026
+
+- ⛔ **[Inception Labs](https://free-llm.com/provider/inception-labs)** — free tier ended
+- ⛔ **[Hyperbolic](https://free-llm.com/provider/hyperbolic)** — free tier ended
+- 🆕 **[Hackrouter](https://free-llm.com/provider/hackrouter)** — new free provider
+
 ### December 19, 2026
 
 - 🆕 **[Poixe AI](https://free-llm.com/provider/poixe-aipoixe-ai)** — new free provider
