@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-20T03:53:39+01:00",
-    "updated_at": "2026-12-19T21:10:37+01:00",
-    "provider_count": 93,
-    "model_count": 495,
+    "generated_at": "2026-12-21T03:50:39+01:00",
+    "updated_at": "2026-12-20T20:10:37+01:00",
+    "provider_count": 92,
+    "model_count": 494,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -2027,6 +2027,92 @@
             ]
         },
         {
+            "slug": "hackrouter",
+            "name": "Hackrouter",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/hackrouter",
+            "website": "https://hackrouter.ai/",
+            "base_url": "https://api.hackrouter.ai/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "See provider",
+            "daily_limit": "None (one-time credit)",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.hackrouter.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/hackrouter",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek-v4.1-flash-uncensored",
+                    "name": "DeepSeek V4.1 Flash Uncensored",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-uncensored",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "glm-5.3-flash",
+                    "name": "GLM 5.3 Flash",
+                    "context": "200K",
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 200000
+                },
+                {
+                    "id": "glm-5.3-uncensored",
+                    "name": "GLM 5.3 Uncensored",
+                    "context": "1M",
+                    "key": "glm-5.3-uncensored",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "kimi-k3.1-pro",
+                    "name": "Kimi K3.1 Pro",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "kimi-k3.1-pro-uncensored",
+                    "name": "Kimi K3.1 Pro Uncensored",
+                    "context": "1M",
+                    "key": "kimi-k3.1-pro-uncensored",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen4-35b-uncensored",
+                    "name": "Qwen4 35B Uncensored",
+                    "context": "1M",
+                    "key": "qwen4-35b-uncensored",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                }
+            ]
+        },
+        {
             "slug": "hanzo",
             "name": "Hanzo AI",
             "type": "Proxy",
@@ -2120,74 +2206,6 @@
                     "name": "Kimi K2.7 Code",
                     "context": null,
                     "key": "kimi-k2.7-code",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                }
-            ]
-        },
-        {
-            "slug": "hyperbolic",
-            "name": "Hyperbolic",
-            "type": "Trial Credits",
-            "url": "https://free-llm.com/provider/hyperbolic",
-            "website": "https://app.hyperbolic.xyz/",
-            "base_url": "https://api.hyperbolic.ai/inference/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "phone_verification",
-            "verified": true,
-            "rate_limit": "300 requests/minute per API key",
-            "daily_limit": "Credit-based",
-            "credits": "$1 after phone verification (Free Tier)",
-            "credits_duration": "One-time",
-            "openai_compatible": true,
-            "openai_base_url": "https://api.hyperbolic.ai/inference/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/hyperbolic",
-            "models": [
-                {
-                    "id": "deepseek-v4-flash-0731",
-                    "name": "DeepSeek V4 Flash 0731",
-                    "context": null,
-                    "key": "deepseek-v4-flash-0731",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "qwen3.8-27b",
-                    "name": "Qwen3.8 27B",
-                    "context": null,
-                    "key": "qwen3.8-27b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "mimo-v2.6-flash",
-                    "name": "MiMo V2.6 Flash",
-                    "context": null,
-                    "key": "mimo-v2.6-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "glm-5.3-flash",
-                    "name": "GLM-5.3 Flash",
-                    "context": null,
-                    "key": "glm-5.3-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "deepseek-v4.1-flash",
-                    "name": "DeepSeek V4.1 Flash",
-                    "context": null,
-                    "key": "deepseek-v4.1-flash",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -2291,56 +2309,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
-                }
-            ]
-        },
-        {
-            "slug": "inception-labs",
-            "name": "Inception Labs",
-            "type": "API",
-            "url": "https://free-llm.com/provider/inception-labs",
-            "website": "https://www.inceptionlabs.ai/",
-            "base_url": "https://api.inceptionlabs.ai/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "registration",
-            "verified": true,
-            "rate_limit": "1,000 RPM, 1M input tokens/min, 100K output tokens/min (Free Tier)",
-            "daily_limit": "No daily cap: one-time 100M token grant",
-            "credits": "100M tokens",
-            "credits_duration": "One-time (new accounts)",
-            "openai_compatible": true,
-            "openai_base_url": "https://api.inceptionlabs.ai/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/inception-labs",
-            "models": [
-                {
-                    "id": "mercury-3",
-                    "name": "Mercury 3",
-                    "context": "1M",
-                    "key": "mercury-3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "mercury-2.5",
-                    "name": "Mercury 2.5",
-                    "context": "260K",
-                    "key": "mercury-2.5",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 260000
-                },
-                {
-                    "id": "mercury-2",
-                    "name": "Mercury 2",
-                    "context": "128K",
-                    "key": "mercury-2",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 128000
                 }
             ]
         },
