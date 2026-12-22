@@ -1,11 +1,12 @@
 <h1 align="center">Free-LLM — 모든 무료 LLM API를 한곳에</h1>
 <!--STATS:START-->
-  <p align="center"><strong>84개 제공업체의 무료 LLM 모델 490개 이상</strong> — 몇 초 만에 무료 모델을 찾고, 비교하고, 설정하세요. 무제한·프라이빗하게 쓸 수 있는 로컬/셀프호스팅 도구도 9종 제공합니다.</p>
+  <p align="center"><strong>82개 제공업체의 무료 LLM 모델 480개 이상</strong> — 몇 초 만에 무료 모델을 찾고, 비교하고, 설정하세요. 무제한·프라이빗하게 쓸 수 있는 로컬/셀프호스팅 도구도 9종 제공합니다.</p>
 <!--STATS:END-->
 
 <p align="center">
   <a href="https://free-llm.com" target="_blank" rel="noopener"><strong>🌐 실시간 디렉터리: free-llm.com</strong></a> ·
   <a href="https://free-llm.com/models" target="_blank" rel="noopener">무료 모델</a> ·
+  <a href="https://free-llm.com/new-free-models" target="_blank" rel="noopener">이번 달 신규</a> ·
   <a href="https://free-llm.com/router" target="_blank" rel="noopener">⚡ Router</a> ·
   <a href="https://free-llm.com/integrations" target="_blank" rel="noopener">도구 연동</a> ·
   <a href="https://free-llm.com/guides" target="_blank" rel="noopener">가이드</a> ·
@@ -114,6 +115,7 @@
 ## 📰 최근 변경 사항
 
 <!--WHATSNEW:START-->
+- `2026-12-22` ⛔ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — 무료 등급 종료
 - `2026-12-22` 🆕 **[Inferaft](https://free-llm.com/provider/inferaft)** — 새 무료 제공업체
 - `2026-12-22` ➖ **[OpenRouter](https://free-llm.com/provider/openrouter)** — 무료 제공 종료: Inkling 2 Small, Particle-1, Ling 3.2 Flash +4 외
 - `2026-12-22` ➖ **[OrcaRouter](https://free-llm.com/provider/orcarouter)** — 무료 제공 종료: Tencent Hy3 (Free), Tencent Hy4 preview (Free), DeepSeek V4 Flash (Free) +1 외
@@ -125,7 +127,6 @@
 - `2026-12-22` ➖ **[NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)** — 무료 제공 종료: Mistral Large 4, Gemma 4 31B IT, Muse Glimmer 30B
 - `2026-12-22` ➖ **[AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde)** — 무료 제공 종료: Rocinante XL 16B, Qwen3 4B
 - `2026-12-22` ➖ **[Novita AI](https://free-llm.com/provider/novita-ai)** — 무료 제공 종료: Llama 3.1 8B Instruct, Llama 3.3 70B Instruct
-- `2026-12-22` ➖ **[Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)** — 무료 제공 종료: Recursive Flint v1.0, Beam 1.0 (free)
 
 **→ 전체 기록: [FREE-TIER-CHANGELOG.md](FREE-TIER-CHANGELOG.md) · [free-llm.com/changelog](https://free-llm.com/changelog) · [RSS](https://free-llm.com/changelog-feed)**
 <!--WHATSNEW:END-->
@@ -254,7 +255,6 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | **[FreeInference](https://free-llm.com/provider/freeinference)**<br><sub>✉️ 이메일 가입</sub> | ⏱️ 미공개 ("넉넉한 할당량"; 속도 제한 시 HTTP 429)<br>📅 공개된 일일 상한 없음 | DeepSeek V4 Flash, Qwen3.6 35B A3B, BGE-M3 (embeddings) |
 | **[SiliconFlow](https://free-llm.com/provider/siliconflow)**<br><sub>📱 전화 인증</sub> | ⏱️ 무료 모델의 고정 제한, 로그인 후 콘솔에 표시<br>📅 공개 사이트에 미공개<br>🗓️ 본인 인증 후 무료 모델 사용 가능 | Qwen3.5 4B, GLM-Z1 9B, Qwen2.5 7B Instruct, Xing4.0 29B A4B |
 | **[Zhipu BigModel (China)](https://free-llm.com/provider/zhipu-bigmodel)**<br><sub>📱 전화 인증</sub> | ⏱️ 무료 Flash 모델 동시성 낮음(GLM-4.7-Flash는 동시 요청 1로 보고됨) | GLM-4.7-Flash, GLM-4.5-Flash, GLM-4-Flash-250414, GLM-4.6V-Flash (vision) |
-| **[GrexLabs](https://free-llm.com/provider/grexlabs)**<br><sub>🟢 카드 불필요</sub> | ⏱️ Unlimited (fair use)<br>📅 No daily counter | Auto (free pick), NVIDIA Nemotron 3 Ultra 550B A55B, DeepSeek V4, Moonshot Kimi K4 |
 | **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)**<br><sub>🟢 카드 불필요</sub> | ⏱️ API 키 필요 (익명 접근 제거됨); 카드 불필요<br>📅 무료 사용량은 대시보드에서 획득한 Quest Pollen으로 지불<br>🗓️ 무료 사용량은 대시보드에서 획득한 Quest Pollen으로 지불 | GLM 5.3 Flash, GPT-OSS 20B, DeepSeek V4.1 Flash 1017, Mistral Large 3 |
 | **[Vaaya](https://free-llm.com/provider/vaaya)**<br><sub>🟢 카드 불필요</sub> | ⏱️ 30 requests per minute<br>📅 200,000 tokens per day, shared across free models<br>🗓️ No separate monthly limit stated | GPT-OSS 120B, DeepSeek V4.1 Flash, Gemma 4 26B, GPT-OSS 20B |
 | **[NLP Cloud](https://free-llm.com/provider/nlp-cloud)**<br><sub>🟢 카드 불필요</sub> | ⏱️ Variable, very limited throughput; 2 parallel requests<br>📅 제공업체 참조<br>🗓️ Free plan ($0) | GPT-OSS 120B, Fine-tuned LLaMA 3.3 70B, ChatDolphin |
@@ -286,7 +286,6 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | **[Inferbase](https://free-llm.com/provider/inferbase)**<br><sub>🟢 카드 불필요</sub> | 🎁 일일 $0.50 관리형 모델 사용; 월 5,000회 요청<br>⏱️ 일일 100회 관리형 요청 | GPT-OSS 120B, Gemma 4 31B IT, DeepSeek V4 Flash, Qwen3.6 27B |
 | **[OrcaRouter](https://free-llm.com/provider/orcarouter)**<br><sub>🟢 카드 불필요</sub> | 🎁 50 requests/day without top-up, reset at 00:00 UTC<br>⏱️ 10 RPM without top-up | GLM 5.3 Flash (Free), DeepSeek V4.1 Flash 1214 (Free) |
 | **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)**<br><sub>🟢 카드 불필요</sub> | 🎁 제공업체 참조<br>⏱️ 제공업체 참조 | gpt-oss 120B, Qwen3.8 Flash |
-| **[Hanzo AI](https://free-llm.com/provider/hanzo)**<br><sub>🟢 카드 불필요</sub> | 🎁 50 requests/day (provider's published figure)<br>⏱️ 제공업체 참조 | Nemotron 3 Ultra |
 | **[Inferaft](https://free-llm.com/provider/inferaft)**<br><sub>🟢 카드 불필요</sub> | 🎁 5,000,000 tokens per day on DeepSeek V4.1 Flash, resets at 00:00 UTC<br>⏱️ 2 requests at a time on the free daily tokens (up to 64 on a plan or credits) | DeepSeek V4.1 Flash |
 | **[Inola](https://free-llm.com/provider/inola)**<br><sub>🟢 카드 불필요</sub> | 🎁 Not specified<br>⏱️ Not specified | Inola Decider Mini |
 | **[MegaNova AI](https://free-llm.com/provider/meganova)**<br><sub>✉️ 이메일 가입</sub> | 🎁 Tier 1: 50-500 무료 모델 요청/일(모델별 상이)<br>⏱️ Tier 1(무료): 20-200 RPM | GLM 4.7 Flash (needs $1 top-up per third-party list), Mistral Small 3.2 24B, L3 8B Stheno v3.2, Manta Pro 1.0 |
@@ -294,7 +293,7 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)**<br><sub>✉️ 이메일 가입</sub> | 🎁 계정당 100 요청/일 및 1M tokens/일(일부는 500 RPD, 예: glm-4.7-flash-free, coding-minimax-m3-free)<br>⏱️ 대부분의 *-free 라우트에서 계정당 5 RPM | Gemma 4 31B IT (free), GLM 4.7 Flash (free), Nemotron 3 Ultra 550B A55B (free), Intellect 4 (free) |
 | **[Poixe AI](https://free-llm.com/provider/poixe-aipoixe-ai)**<br><sub>✉️ 이메일 가입</sub> | 🎁 Large group 5 requests/day (20 after a top-up); small group 50 requests/day (1,000 after a top…<br>⏱️ Large-model group: 2 RPM; small-model group: 20 RPM<br><sub>[자세히 →](https://free-llm.com/provider/poixe-aipoixe-ai)</sub> | GPT OSS 120B, GPT OSS 20B, GPT-4o mini, GPT-4.1 mini |
 | **[Inpherio](https://free-llm.com/provider/inpherio)**<br><sub>✉️ 이메일 가입</sub> | 🎁 Up to 100 free calls/day across all free models<br>⏱️ Up to 50 calls/hour per model (each model has its own limit); one free request at a time | Qwen3.5 0.8B, Qwen3.5 2B, Granite 3.3 2B, EmbeddingGemma 2 270M |
-| **[AetherComputee](https://free-llm.com/provider/aethercomputee)**<br><sub>✉️ 이메일 가입</sub> | 🎁 5M tokens per day (claimed manually in the console); claude-fable-5.2 limited to 20 requests/d…<br>⏱️ 30 RPM, 20-30 concurrent requests<br><sub>[자세히 →](https://free-llm.com/provider/aethercomputee)</sub> | DeepSeek V4.1 Flash, GLM 5.3 Flash, MiMo 2.6 Flash, Claude Fable 5.2 |
+| **[AetherComputee](https://free-llm.com/provider/aethercomputee)**<br><sub>✉️ 이메일 가입</sub> | 🎁 5M tokens per day (claimed manually in the console); claude-fable-5.2 and glm-5.4 share 1M tok…<br>⏱️ 5 RPM, 5 concurrent requests<br><sub>[자세히 →](https://free-llm.com/provider/aethercomputee)</sub> | DeepSeek V4.1 Flash, GLM 5.3 Flash, MiMo 2.6 Flash, Claude Fable 5.2 |
 | **[BazaarLink](https://free-llm.com/provider/bazaarlink)**<br><sub>✉️ 이메일 가입</sub> | 🎁 일일 60 가중 단위 (크레딧 보유 시 120), 00:00 UTC 초기화<br>⏱️ 10 RPM (크레딧 보유 시 20 RPM), 동시 요청 2개 | Nemotron 3.5 Lightning (free), Glyph Cluster (stealth), Qwen3.7 Flash, DeepSeek Flash (free) |
 | **[Kiosapi.id](https://free-llm.com/provider/kiosapi)**<br><sub>✉️ 이메일 가입</sub> | 🎁 계정당 50 requests/day, 무료 모델 전체 공유, 07:00 WIB 초기화<br>⏱️ 5 requests/minute(무료 모델) | Gemma 4 26B, GLM 4.7 Flash, SEA-LION 27B |
 | **[Token Harbor](https://free-llm.com/provider/token-harbor)**<br><sub>✉️ 이메일 가입</sub> | 🎁 무료 허용량, 롤링 7일 주기로 초기화<br>⏱️ 계정당 분당 60회, 시간당 1,800회 요청 (IP당 분당 100회, 시간당 3,000회) | DeepSeek V4.1 Flash, MiMo V2.6 Flash, TH-Rudder |
@@ -392,7 +391,6 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | **[Zhipu BigModel (China)](https://free-llm.com/provider/zhipu-bigmodel)**<br><sub>📱 전화 인증 · [🔑&nbsp;키](https://docs.bigmodel.cn/cn/guide/start/model-overview)</sub> | `https://open.bigmodel.cn/api/paas/v4` |
 | **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://uncensoredlabs.dev/)</sub> | `https://uncensoredlabs.dev/v1` |
 | **[Baseten](https://free-llm.com/provider/baseten)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://www.baseten.co/)</sub> | `https://inference.baseten.co/v1` |
-| **[GrexLabs](https://free-llm.com/provider/grexlabs)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://www.grexlabs.in/)</sub> | `https://www.grexlabs.in/api/v1` |
 | **[BF16](https://free-llm.com/provider/bf16)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://bf16.ai/)</sub> | `https://api.bf16.ai/v1` |
 | **[Jina AI (Embeddings / Reader API)](https://free-llm.com/provider/jina-ai)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://jina.ai/embeddings/)</sub> | `https://api.jina.ai/v1` |
 | **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://pollinations.ai)</sub> | `https://gen.pollinations.ai/v1` |
@@ -404,7 +402,6 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | **[OrcaRouter](https://free-llm.com/provider/orcarouter)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://www.orcarouter.ai/)</sub> | `https://api.orcarouter.ai/v1` |
 | **[Plugsky](https://free-llm.com/provider/plugsky)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://plugsky.com/)</sub> | `https://api.plugsky.com/v1` |
 | **[Runcrate (free inference)](https://free-llm.com/provider/runcrate)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://www.runcrate.ai/inference/free)</sub> | `https://api.runcrate.ai/v1` |
-| **[Hanzo AI](https://free-llm.com/provider/hanzo)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://hanzo.ai/)</sub> | `https://api.hanzo.ai/v1` |
 | **[Inferaft](https://free-llm.com/provider/inferaft)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://inferaft.com/)</sub> | `https://inferaft.com/v1` |
 | **[Inola](https://free-llm.com/provider/inola)**<br><sub>🟢 카드 불필요 · [🔑&nbsp;키](https://inola.ai/)</sub> | `https://api.inola.ai/v1/infer` |
 | **[MegaNova AI](https://free-llm.com/provider/meganova)**<br><sub>✉️ 이메일 가입 · [🔑&nbsp;키](https://docs.meganova.ai/tiers)</sub> | `https://api.meganova.ai/v1` |
@@ -523,9 +520,9 @@ curl https://api.groq.com/openai/v1/chat/completions \
 | [무료 LLM API 완벽 가이드](https://free-llm.com/guides/ultimate-free-llm-api-guide) | [코딩에 가장 좋은 무료 LLM](https://free-llm.com/guides/best-free-llm-for-coding) | [무료 LLM API 속도 제한 비교](https://free-llm.com/guides/free-llm-api-rate-limits) |
 | [무료 Gemini API 키: 한도와 설정](https://free-llm.com/guides/free-gemini-api-key-setup) | [API로 DeepSeek 무료 사용](https://free-llm.com/guides/free-deepseek-api) | [이미지를 읽는 무료 LLM API](https://free-llm.com/guides/free-vision-llm-apis) |
 | [Gemini vs ChatGPT 무료 플랜](https://free-llm.com/guides/gemini-vs-chatgpt-free) | [OpenRouter 사용법](https://free-llm.com/guides/how-to-use-openrouter) | [OpenRouter 대안](https://free-llm.com/guides/openrouter-alternatives) |
-| [2026년 최고의 무료 LLM API](https://free-llm.com/guides/best-free-llm-apis-2026) |   | [Ollama로 로컬 LLM](https://free-llm.com/guides/local-llm-ollama-guide) |
+| [2026년 최고의 무료 LLM API](https://free-llm.com/guides/best-free-llm-apis-2026) | [무료 임베딩 API](https://free-llm.com/guides/free-embeddings-api) | [Ollama로 로컬 LLM](https://free-llm.com/guides/local-llm-ollama-guide) |
 
-📰 월간 리포트: [2026년 12월 변경 사항](https://free-llm.com/guides/free-llm-apis-december-2026-what-changed) · [2026년 11월](https://free-llm.com/guides/free-llm-apis-november-2026-what-changed)
+📰 월간 리포트: [2026년 12월 변경 사항](https://free-llm.com/guides/free-llm-apis-december-2026-what-changed) · [2026년 11월](https://free-llm.com/guides/free-llm-apis-november-2026-what-changed) · [2026년 결산](https://free-llm.com/guides/free-llm-apis-2026-year-in-review)
 
 ---
 

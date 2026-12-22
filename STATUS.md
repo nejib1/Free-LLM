@@ -3,7 +3,7 @@
 Checked every day by [free-llm.com](https://free-llm.com/status). Last run: **2026-12-21 02:31 UTC**. Live page: <https://free-llm.com/status> · JSON: <https://free-llm.com/status.json>
 
 - **Live test** = a real chat request ("Reply with OK") sent with a free-tier key, or with no key at all where the provider allows it. Proves the free tier answers today. **4 of 4** passed.
-- **Endpoint check** = `GET /models` without a key. Proves the API is online (a 401 "asks for a key" counts as online) and, when the model list is public, that the models we list still exist. It does not prove the free tier. **74 of 74** online.
+- **Endpoint check** = `GET /models` without a key. Proves the API is online (a 401 "asks for a key" counts as online) and, when the model list is public, that the models we list still exist. It does not prove the free tier. **73 of 73** online.
 
 | Provider | Check | Today | 30-day uptime | Latency | Notes |
 |---|---|---|---|---|---|
@@ -34,7 +34,6 @@ Checked every day by [free-llm.com](https://free-llm.com/status). Last run: **20
 | [FreeInference](https://free-llm.com/provider/freeinference) | Endpoint | 🟢 API online | 100% (22 d) | 505 ms | Public model list: all 3 listed models present |
 | [Friendli AI](https://free-llm.com/provider/friendli-ai) | Endpoint | 🟢 API online | 100% (22 d) | 317 ms | API online (HTTP 404) |
 | [Gonka Broker](https://free-llm.com/provider/gonka-broker) | Endpoint | 🟢 API online | 100% (22 d) | 129 ms | Public model list: all 3 listed models present |
-| [GrexLabs](https://free-llm.com/provider/grexlabs) | Endpoint | 🟢 API online | 100% (7 d) | 20094 ms | Public model list: all 7 listed models present |
 | [Hackrouter](https://free-llm.com/provider/hackrouter) | Endpoint | 🟢 API online | 100% (1 d) | 359 ms | Public model list: all 7 listed models present |
 | [Hanzo AI](https://free-llm.com/provider/hanzo) | Endpoint | 🟢 API online | 90.9% (22 d) | 730 ms | Public model list: all 5 listed models present |
 | [HPC-AI Model APIs](https://free-llm.com/provider/hpc-ai) | Endpoint | 🟢 API online | 100% (22 d) | 875 ms | API online (asks for a key) |
