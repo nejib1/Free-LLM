@@ -77,7 +77,8 @@ export function codingPrior(id, name) {
 // provider prefix and with or without a `:free` / `-free` suffix).
 const REASONING = /reason|think|r1\b|-r2\b|qwq|magistral|gpt-oss|deepseek-?v[4-9]|kimi-?k2\.?[5-9]?-?thinking|nemotron.*reasoning/;
 const ALWAYS_THINKING = [
-  'minimax-m3.1-flash', // adaptive, always-on thinking (MiniMax model guide)
+  'minimax-m3.1-flash',
+  'minimax-m4',
 ];
 export function isReasoning(id, name = '') {
   const base = String(id).toLowerCase().split('/').pop().replace(/[:-]free$/, '');
