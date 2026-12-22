@@ -77,10 +77,13 @@ after(() => {
   setTimeout(() => process.exit(0), 50).unref();
 });
 
-test('marks MiniMax-M3.1-Flash catalog IDs as reasoning models', async () => {
+test('marks always-thinking MiniMax catalog IDs as reasoning models', async () => {
   const { buildIndex } = await import('../src/catalog.js');
-  const named = ['MiniMax-M3.1-Flash', 'minimaxai/minimax-m3.1-flash', 'minimax-m3.1-flash:free', 'minimax/minimax-m3.1-flash'];
-  const ids = [...named, 'minimax-m3.1-flashlight'];
+  const named = [
+    'MiniMax-M3.1-Flash', 'minimaxai/minimax-m3.1-flash', 'minimax-m3.1-flash:free', 'minimax/minimax-m3.1-flash',
+    'MiniMax-M4', 'minimax/minimax-m4',
+  ];
+  const ids = [...named, 'minimax-m3.1-flashlight', 'MiniMax-M3', 'minimax/minimax-m40'];
   const index = buildIndex({ providers: [{ slug: 'test', models: ids.map((id) => ({ id })) }] }, 'test');
   assert.deepEqual(index.models.filter((m) => m.reasoning).map((m) => m.id), named);
 });
