@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-22T01:27:33+01:00",
-    "updated_at": "2026-12-22T01:17:34+01:00",
-    "provider_count": 92,
-    "model_count": 495,
+    "generated_at": "2026-12-22T01:48:17+01:00",
+    "updated_at": "2026-12-22T01:48:16+01:00",
+    "provider_count": 91,
+    "model_count": 488,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -25,8 +25,8 @@
             "category": "renewable",
             "signup_requirement": "registration",
             "verified": true,
-            "rate_limit": "30 RPM, 20-30 concurrent requests",
-            "daily_limit": "5M tokens per day (claimed manually in the console); claude-fable-5.2 limited to 20 requests/day",
+            "rate_limit": "5 RPM, 5 concurrent requests",
+            "daily_limit": "5M tokens per day (claimed manually in the console); claude-fable-5.2 and glm-5.4 share 1M tokens and 1,000 requests per day",
             "credits": null,
             "credits_duration": null,
             "openai_compatible": true,
@@ -1909,92 +1909,6 @@
             ]
         },
         {
-            "slug": "grexlabs",
-            "name": "GrexLabs",
-            "type": "API",
-            "url": "https://free-llm.com/provider/grexlabs",
-            "website": "https://www.grexlabs.in/",
-            "base_url": "https://www.grexlabs.in/api/v1",
-            "free_tier": "truly_free",
-            "category": "permanent",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "Unlimited (fair use)",
-            "daily_limit": "No daily counter",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://www.grexlabs.in/api/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/grexlabs",
-            "models": [
-                {
-                    "id": "auto:free",
-                    "name": "Auto (free pick)",
-                    "context": "1M",
-                    "key": "auto",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-                    "name": "NVIDIA Nemotron 3 Ultra 550B A55B",
-                    "context": "1M",
-                    "key": "nvidia-nemotron-3-ultra-550b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "deepseek/deepseek-v4:free",
-                    "name": "DeepSeek V4",
-                    "context": "256k",
-                    "key": "deepseek-v4",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
-                },
-                {
-                    "id": "moonshotai/kimi-k4:free",
-                    "name": "Moonshot Kimi K4",
-                    "context": "256k",
-                    "key": "moonshot-kimi-k4",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
-                },
-                {
-                    "id": "google/gemma-4-31b-it:free",
-                    "name": "Google Gemma 4 31B IT",
-                    "context": "128k",
-                    "key": "google-gemma-4-31b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 128000
-                },
-                {
-                    "id": "baidu/ernie-5.5-flash-preview:free",
-                    "name": "Baidu ERNIE 5.5 Flash Preview",
-                    "context": "128k",
-                    "key": "baidu-ernie-5.5-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 128000
-                },
-                {
-                    "id": "nvidia/nemotron-3.5-super-vl:free",
-                    "name": "NVIDIA Nemotron 3.5 Super VL",
-                    "context": "128k",
-                    "key": "nvidia-nemotron-3.5-super-vl",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": 128000
-                }
-            ]
-        },
-        {
             "slug": "groq-cloud",
             "name": "Groq",
             "type": "API",
@@ -2158,38 +2072,6 @@
             ]
         },
         {
-            "slug": "hanzo",
-            "name": "Hanzo AI",
-            "type": "Proxy",
-            "url": "https://free-llm.com/provider/hanzo",
-            "website": "https://hanzo.ai/",
-            "base_url": "https://api.hanzo.ai/v1",
-            "free_tier": "truly_free",
-            "category": "renewable",
-            "signup_requirement": "no",
-            "verified": true,
-            "rate_limit": "See provider",
-            "daily_limit": "50 requests/day (provider's published figure)",
-            "credits": null,
-            "credits_duration": null,
-            "openai_compatible": true,
-            "openai_base_url": "https://api.hanzo.ai/v1",
-            "needs": [],
-            "anonymous_key": null,
-            "key_help_url": "https://free-llm.com/provider/hanzo",
-            "models": [
-                {
-                    "id": "nvidia/nemotron-3-ultra-550b-a55b",
-                    "name": "Nemotron 3 Ultra",
-                    "context": "262K",
-                    "key": "nemotron-3-ultra",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                }
-            ]
-        },
-        {
             "slug": "hpc-ai",
             "name": "HPC-AI Model APIs",
             "type": "Trial Credits",
@@ -2318,6 +2200,38 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "inferaft",
+            "name": "Inferaft",
+            "type": "API",
+            "url": "https://free-llm.com/provider/inferaft",
+            "website": "https://inferaft.com/",
+            "base_url": "https://inferaft.com/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "2 requests at a time on the free daily tokens (up to 64 on a plan or credits)",
+            "daily_limit": "5,000,000 tokens per day on DeepSeek V4.1 Flash, resets at 00:00 UTC",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://inferaft.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/inferaft",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
