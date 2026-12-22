@@ -349,6 +349,7 @@ Run open models on your own computer: no account, no limits other than your hard
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | Single executable | Optimized for creative writing, GGUF |
 | [llamafile](https://github.com/mozilla-ai/llamafile) | Single executable | Multi-platform, combines llama.cpp + Cosmopolitan Libc |
 | [Text Generation WebUI](https://github.com/oobabooga/textgen) | Gradio UI | Highly customizable, advanced local experimentation |
+| [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) | CLI + API | Apple Silicon Macs only (MLX), OpenAI- and Anthropic-compatible endpoint, Apache-2.0; sends anonymous usage stats unless started with `--no-telemetry` |
 | [BentoML](https://www.bentoml.com/) | Inference platform | Deploy any AI/ML model anywhere, production-grade |
 
 ---
