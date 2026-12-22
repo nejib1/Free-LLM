@@ -8,6 +8,72 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 22, 2026
+
+- 🆕 **[Inferaft](https://free-llm.com/provider/inferaft)** — new free provider
+- ➖ **[OpenRouter](https://free-llm.com/provider/openrouter)** — no longer free: Inkling 2 Small, Particle-1, Ling 3.2 Flash, ERNIE 5.5 Flash Preview, Dots3-Note Preview, Cohere North Mini Code, Recursive Flint v1.0 (free)  
+  <sub>No longer in OpenRouter's free list (checked against its public model catalog on December 22, 2026).</sub>
+- ➖ **[OrcaRouter](https://free-llm.com/provider/orcarouter)** — no longer free: Tencent Hy3 (Free), Tencent Hy4 preview (Free), DeepSeek V4 Flash (Free), DeepSeek V4.1 Flash (Free)  
+  <sub>No longer in OrcaRouter's free list: its public free-package endpoint now returns only DeepSeek V4.1 Flash 1214 and GLM 5.3 Flash (checked on December 22, 2026).</sub>
+- ➖ **[Requesty](https://free-llm.com/provider/requesty)** — no longer free: inclusionAI Ling 3.1 Flash, Meta Muse Glimmer 30B, Mistral Leanstral 1.5, Nemotron 3 Nano 30B A3B  
+  <sub>No longer in Requesty's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — no longer free: Nemotron 3.5 Lightning 30B, Zen VL, Zen Coder, Hanzo Zen  
+  <sub>No longer in Hanzo AI's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[Nous Portal](https://free-llm.com/provider/nous-portal)** — no longer free: Hunyuan Hy4 Flash, Qwen4 Max, Upstage Solar Mini 4, StepFun Step 3.7 Flash  
+  <sub>No longer in Nous Portal's free list (checked against its public model catalog on December 22, 2026).</sub>
+- ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: Recursive Flint v1.0, Particle-1, ERNIE 5.5 Flash Preview, Reflection Beam 1.0  
+  <sub>No longer in Kilo AI Gateway's free list (checked against its public model catalog on December 22, 2026).</sub>
+- ➖ **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — no longer free: DeepSeek V4.1 Flash 1017 Fast Abliterated, DeepSeek V4.1 Flash 1017 Abliterated, DeepSeek V4.1 Flash 1017  
+  <sub>No longer in UncensoredLabs' model list, where the 1214 snapshot replaces it (checked on December 22, 2026).</sub>
+- ➖ **[NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)** — no longer free: Mistral Large 4, Gemma 4 31B IT, Muse Glimmer 30B  
+  <sub>No longer in NVIDIA's API model list (checked on December 22, 2026).</sub>
+- ➖ **[AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde)** — no longer free: Rocinante XL 16B, Qwen3 4B  
+  <sub>No volunteer worker serves this model any more (absent from AI Horde's live model list on November 18 and December 22, 2026).</sub>
+- ➖ **[Novita AI](https://free-llm.com/provider/novita-ai)** — no longer free: Llama 3.1 8B Instruct, Llama 3.3 70B Instruct  
+  <sub>No longer in Novita AI's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)** — no longer free: Recursive Flint v1.0, Beam 1.0 (free)  
+  <sub>No longer in Vercel AI Gateway's model catalog (checked on December 22, 2026).</sub>
+- ➖ **[VLM Run Gateway](https://free-llm.com/provider/vlm-run)** — no longer free: GLM OCR  
+  <sub>No longer in VLM Run's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[Vaaya](https://free-llm.com/provider/vaaya)** — no longer free: DeepSeek V4 Flash  
+  <sub>No longer in Vaaya's free list, where DeepSeek V4.1 Flash replaces it (checked on December 22, 2026).</sub>
+- ➖ **[Routeway](https://free-llm.com/provider/routeway)** — no longer free: MiniMax M3.1 Flash (free)  
+  <sub>No longer in Routeway's free list (checked against its public model catalog on December 22, 2026).</sub>
+- ➖ **[Regolo.ai](https://free-llm.com/provider/regolo-ai)** — no longer free: GLM-5.2  
+  <sub>No longer in Regolo.ai's model list, where GLM-5.3 replaces it (checked on December 22, 2026).</sub>
+- ➖ **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)** — no longer free: DeepSeek V4 Flash  
+  <sub>No longer in Pollinations' model list, where DeepSeek V4.1 Flash 1017 replaces it (checked on December 22, 2026).</sub>
+- ➖ **[Kado](https://free-llm.com/provider/kado)** — no longer free: Kado Overflow (DeepSeek-V4-Flash)  
+  <sub>Kado now lists a single managed model, kado (checked against its model list and documentation on December 22, 2026).</sub>
+- ➖ **[BF16](https://free-llm.com/provider/bf16)** — no longer free: DeepSeek V4.1 Flash 1017 EXL3 2.5bpw  
+  <sub>No longer in BF16's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[AetherComputee](https://free-llm.com/provider/aethercomputee)** — no longer free: GPT-6 Luna  
+  <sub>No longer in AetherComputee's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — no longer free: Coding Kimi K3 (free)  
+  <sub>AIHubMix marks this free route as retired and it is no longer in its model list (checked on December 22, 2026).</sub>
+- ➖ **[LLMTR](https://free-llm.com/provider/llmtr)** — no longer free: K-EXAONE 2.5  
+  <sub>No longer in LLMTR's public model catalog (checked on December 22, 2026).</sub>
+- ➖ **[BazaarLink](https://free-llm.com/provider/bazaarlink)** — no longer free: DeepSeek V4 Flash 0731 (free)  
+  <sub>No longer in BazaarLink's catalog, replaced by a generic free DeepSeek Flash route (checked on December 22, 2026).</sub>
+- ➕ **[AxForge](https://free-llm.com/provider/axforge)** — free models added: Phi-4, Nemotron 3.5 Lightning, Gemma 4 26B, Inkling 2 Mini, Qwen4 35B, DeepSeek-V4.1-Flash
+- ➕ **[Routeway](https://free-llm.com/provider/routeway)** — free models added: Gemma 4 26B A4B IT MeroMero (free), Gemma 4 26B A4B IT Musica (free), Gemma 4 26B A4B IT Moonlight (free), Gemma 4 26B A4B IT Luminous (free), Gemma 4 26B A4B IT Darksoul (free), Gemma 4 26B A4B IT ChimeraX (free)
+- ➕ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — free models added: Upstage Solar Mini 4.5, ScaleDown Toolcall Fast, ScaleDown Toolcall, Reflection Beam 1.0 Contributor, Recursive Flint v1.1, INTELLECT-4
+- ➕ **[OpenRouter](https://free-llm.com/provider/openrouter)** — free models added: GLM 5.3, ScaleDown Toolcall Fast, ScaleDown Toolcall, Recursive Flint v1.1 (free), INTELLECT-4
+- ➕ **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — free models added: Qwen4 35B A3B Abliterated, Mistral 5 Nano Abliterated, DeepSeek V4.1 Flash 1214 Abliterated, DeepSeek V4.1 Flash 1214
+- ➕ **[NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)** — free models added: Inkling 2 Small, Inkling 2 Mini, Qwen4 35B A3B
+- ➕ **[Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway)** — free models added: ScaleDown Toolcall, Beam 1.0 Contributor, Recursive Flint v1.1
+- ➕ **[OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)** — free models added: Olala v1.0 Translate, Olala v1.0 Summarise, Olala v1.0 Mini 7A1B
+- ➕ **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — free models added: Intellect 4 (free), Coding GLM 5.4 (free)
+- ➕ **[MegaNova AI](https://free-llm.com/provider/meganova)** — free models added: Skyfall 31B v4.2, Artemis 31B v1.2
+- ➕ **[LLMTR](https://free-llm.com/provider/llmtr)** — free models added: Inkling 2 Mini (free), North Alpha 1
+- ➕ **[BazaarLink](https://free-llm.com/provider/bazaarlink)** — free models added: Reflection Beam Contributor (free), DeepSeek Flash (free)
+- ➕ **[OrcaRouter](https://free-llm.com/provider/orcarouter)** — free models added: DeepSeek V4.1 Flash 1214 (Free)
+- ➕ **[Vaaya](https://free-llm.com/provider/vaaya)** — free models added: DeepSeek V4.1 Flash
+- ➕ **[Regolo.ai](https://free-llm.com/provider/regolo-ai)** — free models added: GLM-5.3
+- ➕ **[Pollinations.ai](https://free-llm.com/provider/pollinations-ai)** — free models added: DeepSeek V4.1 Flash 1017
+- ➕ **[AetherComputee](https://free-llm.com/provider/aethercomputee)** — free models added: GLM 5.4
+- ➕ **[Nous Portal](https://free-llm.com/provider/nous-portal)** — free models added: Upstage Solar Mini 4.5
+
 ### December 20, 2026
 
 - ⛔ **[Inception Labs](https://free-llm.com/provider/inception-labs)** — free tier ended

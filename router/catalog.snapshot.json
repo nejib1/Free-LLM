@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-21T03:50:39+01:00",
-    "updated_at": "2026-12-20T20:10:37+01:00",
+    "generated_at": "2026-12-22T01:27:33+01:00",
+    "updated_at": "2026-12-22T01:17:34+01:00",
     "provider_count": 92,
-    "model_count": 494,
+    "model_count": 495,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -63,19 +63,19 @@
                     "context_tokens": 200000
                 },
                 {
-                    "id": "gpt-6-luna",
-                    "name": "GPT-6 Luna",
+                    "id": "claude-fable-5.2",
+                    "name": "Claude Fable 5.2",
                     "context": "200k",
-                    "key": "gpt-6-luna",
+                    "key": "claude-fable-5.2",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 200000
                 },
                 {
-                    "id": "claude-fable-5.2",
-                    "name": "Claude Fable 5.2",
+                    "id": "glm-5.4",
+                    "name": "GLM 5.4",
                     "context": "200k",
-                    "key": "claude-fable-5.2",
+                    "key": "glm-5.4",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 200000
@@ -154,15 +154,6 @@
             "key_help_url": "https://free-llm.com/provider/ai-horde",
             "models": [
                 {
-                    "id": "koboldcpp/Qwen3-4B",
-                    "name": "Qwen3 4B",
-                    "context": "8K",
-                    "key": "qwen3-4b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 8000
-                },
-                {
                     "id": "koboldcpp/Llama-3.2-1B-Instruct",
                     "name": "Llama 3.2 1B Instruct",
                     "context": "32K",
@@ -179,15 +170,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 8000
-                },
-                {
-                    "id": "koboldcpp/Rocinante-XL-16B-v1",
-                    "name": "Rocinante XL 16B",
-                    "context": "16K",
-                    "key": "rocinante-xl-16b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 16000
                 }
             ]
         },
@@ -231,15 +213,6 @@
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "coding-kimi-k3-free",
-                    "name": "Coding Kimi K3 (free)",
-                    "context": "1M",
-                    "key": "coding-kimi-k3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "coding-minimax-m3-free",
                     "name": "Coding MiniMax M3 (free)",
                     "context": "1M",
@@ -272,7 +245,7 @@
                     "context": "262K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -283,6 +256,24 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 200000
+                },
+                {
+                    "id": "coding-glm-5.4-free",
+                    "name": "Coding GLM 5.4 (free)",
+                    "context": "1M",
+                    "key": "coding-glm-5.4",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "intellect-4-free",
+                    "name": "Intellect 4 (free)",
+                    "context": "1M",
+                    "key": "intellect-4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -363,7 +354,7 @@
                     "context": "See provider",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -372,7 +363,7 @@
                     "context": "See provider",
                     "key": "mimo-v2.6-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -390,7 +381,7 @@
                     "context": "See provider",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -399,7 +390,7 @@
                     "context": "See provider",
                     "key": "minicpm-v-4.7-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -408,7 +399,7 @@
                     "context": "See provider",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -417,7 +408,7 @@
                     "context": "See provider",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -449,7 +440,7 @@
                     "context": "262K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -458,7 +449,7 @@
                     "context": "See provider",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -476,7 +467,7 @@
                     "context": "See provider",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -485,7 +476,7 @@
                     "context": "See provider",
                     "key": "minicpm-v-4.7-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -535,7 +526,7 @@
                     "context": "1M",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -544,7 +535,7 @@
                     "context": "262K",
                     "key": "qwen-3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -553,7 +544,7 @@
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -562,7 +553,7 @@
                     "context": "1M",
                     "key": "aplomb-1",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 }
             ]
@@ -594,7 +585,7 @@
                     "context": "262K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -603,7 +594,7 @@
                     "context": "500K",
                     "key": "qwen3.8-flash-next",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 500000
                 },
                 {
@@ -612,7 +603,7 @@
                     "context": "500K",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 500000
                 },
                 {
@@ -621,8 +612,62 @@
                     "context": "262K",
                     "key": "mimo-v2.6-flash",
                     "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "deepseek-v4.1-flash",
+                    "name": "DeepSeek-V4.1-Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen4-35b-a3b",
+                    "name": "Qwen4 35B",
+                    "context": "262K",
+                    "key": "qwen4-35b",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "inkling-2-mini",
+                    "name": "Inkling 2 Mini",
+                    "context": "262K",
+                    "key": "inkling-2-mini",
+                    "kind": "video",
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "gemma-4-26b-a4b",
+                    "name": "Gemma 4 26B",
+                    "context": "131K",
+                    "key": "gemma-4-26b",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 131000
+                },
+                {
+                    "id": "nemotron-3.5-lightning",
+                    "name": "Nemotron 3.5 Lightning",
+                    "context": "262K",
+                    "key": "nemotron-3.5-lightning",
+                    "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
+                },
+                {
+                    "id": "phi-4",
+                    "name": "Phi-4",
+                    "context": "16K",
+                    "key": "phi-4",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 16000
                 }
             ]
         },
@@ -730,7 +775,7 @@
                     "context": "1048k",
                     "key": "glm-5.3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1048000
                 },
                 {
@@ -739,7 +784,7 @@
                     "context": "1048k",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1048000
                 },
                 {
@@ -748,7 +793,7 @@
                     "context": "1048k",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1048000
                 },
                 {
@@ -766,7 +811,7 @@
                     "context": "1048k",
                     "key": "kimi-k3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1048000
                 },
                 {
@@ -816,7 +861,7 @@
                     "context": "Unknown",
                     "key": "qwen3.7-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -829,15 +874,6 @@
                     "context_tokens": null
                 },
                 {
-                    "id": "deepseek/deepseek-v4-flash-0731free:free",
-                    "name": "DeepSeek V4 Flash 0731 (free)",
-                    "context": "Unknown",
-                    "key": "deepseek-v4-flash-0731",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
                     "id": "stealth/glyph-cluster:free",
                     "name": "Glyph Cluster (stealth)",
                     "context": "Unknown",
@@ -845,6 +881,24 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                },
+                {
+                    "id": "deepseek/deepseek-flash-free:free",
+                    "name": "DeepSeek Flash (free)",
+                    "context": "1.05M",
+                    "key": "deepseek-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1050000
+                },
+                {
+                    "id": "reflection/beam-contributor:free",
+                    "name": "Reflection Beam Contributor (free)",
+                    "context": "1.05M",
+                    "key": "reflection-beam-contributor",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1050000
                 }
             ]
         },
@@ -905,15 +959,6 @@
                     "name": "DeepSeek V4.1 Flash (Uncensored Fast)",
                     "context": "1M",
                     "key": "deepseek-v4.1-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw",
-                    "name": "DeepSeek V4.1 Flash 1017 EXL3 2.5bpw",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash-1017-exl3-2.5bpw",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
@@ -1014,7 +1059,7 @@
                     "context": "128K",
                     "key": "qwen-3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 }
             ]
@@ -1068,7 +1113,7 @@
                     "context": "131,072",
                     "key": "deepseek-v4.1-flash-1017",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -1183,7 +1228,7 @@
                     "context": "262K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -1201,7 +1246,7 @@
                     "context": "128K",
                     "key": "mistral-small-3.1-24b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 },
                 {
@@ -1210,7 +1255,7 @@
                     "context": "256K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -1341,7 +1386,7 @@
                     "context": "128K",
                     "key": "command-a",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 },
                 {
@@ -1382,7 +1427,7 @@
                     "context": "Unknown",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -1441,7 +1486,7 @@
                     "context": null,
                     "key": "minimax-m3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -1459,7 +1504,7 @@
                     "context": null,
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -1477,7 +1522,7 @@
                     "context": "1M",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -1486,7 +1531,7 @@
                     "context": "1M",
                     "key": "kimi-k3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 }
             ]
@@ -1527,7 +1572,7 @@
                     "context": null,
                     "key": "qwen3.6-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -1577,7 +1622,7 @@
                     "context": "262K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -1586,7 +1631,7 @@
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 }
             ]
@@ -1618,7 +1663,7 @@
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -1677,7 +1722,7 @@
                     "context": "256K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -1686,7 +1731,7 @@
                     "context": "256K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -1985,7 +2030,7 @@
                     "context": "131K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 131000
                 },
                 {
@@ -2134,33 +2179,6 @@
             "key_help_url": "https://free-llm.com/provider/hanzo",
             "models": [
                 {
-                    "id": "hanzo/zen",
-                    "name": "Hanzo Zen",
-                    "context": "1M",
-                    "key": "hanzo-zen",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "zen-coder",
-                    "name": "Zen Coder",
-                    "context": "1M",
-                    "key": "zen-coder",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "zen-vl",
-                    "name": "Zen VL",
-                    "context": "1M",
-                    "key": "zen-vl",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "nvidia/nemotron-3-ultra-550b-a55b",
                     "name": "Nemotron 3 Ultra",
                     "context": "262K",
@@ -2168,15 +2186,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
-                },
-                {
-                    "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-                    "name": "Nemotron 3.5 Lightning 30B",
-                    "context": "1M",
-                    "key": "nemotron-3.5-lightning-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
                 }
             ]
         },
@@ -2207,7 +2216,7 @@
                     "context": null,
                     "key": "kimi-k2.7-code",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -2275,7 +2284,7 @@
                     "context": "128K",
                     "key": "mistral-small-3.1-24b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 }
             ]
@@ -2357,7 +2366,7 @@
                     "context": null,
                     "key": "qwen3.6-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -2366,7 +2375,7 @@
                     "context": "256K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 }
             ]
@@ -2430,7 +2439,7 @@
                     "context": "262K",
                     "key": "qwen3.5-2b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -2439,7 +2448,7 @@
                     "context": "262K",
                     "key": "qwen3.5-0.8b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -2534,7 +2543,7 @@
                     "context": null,
                     "key": "ternary-bonsai-2-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -2552,7 +2561,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -2681,15 +2690,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
-                },
-                {
-                    "id": "kado-overflow",
-                    "name": "Kado Overflow (DeepSeek-V4-Flash)",
-                    "context": "See provider",
-                    "key": "kado-overflow",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
                 }
             ]
         },
@@ -2733,15 +2733,6 @@
                     "context_tokens": 256000
                 },
                 {
-                    "id": "reflection/beam-free",
-                    "name": "Reflection Beam 1.0",
-                    "context": "1M",
-                    "key": "reflection-beam-1.0",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "nvidia/nemotron-3.5-super-vl:free",
                     "name": "Nemotron 3.5 Super VL",
                     "context": "1M",
@@ -2778,15 +2769,6 @@
                     "context_tokens": 256000
                 },
                 {
-                    "id": "baidu/ernie-5.5-flash-preview:free",
-                    "name": "ERNIE 5.5 Flash Preview",
-                    "context": "1.02M",
-                    "key": "ernie-5.5-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1020000
-                },
-                {
                     "id": "liquid/lfm-3-1.7b:free",
                     "name": "LFM3 1.7B",
                     "context": "262K",
@@ -2796,22 +2778,58 @@
                     "context_tokens": 262000
                 },
                 {
-                    "id": "particle-ai/particle-1:free",
-                    "name": "Particle-1",
+                    "id": "prime-intellect/intellect-4:free",
+                    "name": "INTELLECT-4",
                     "context": "1.05M",
-                    "key": "particle-1",
+                    "key": "intellect-4",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1050000
                 },
                 {
-                    "id": "recursive/flint-v1.0:free",
-                    "name": "Recursive Flint v1.0",
+                    "id": "recursive/flint-v1.1:free",
+                    "name": "Recursive Flint v1.1",
                     "context": "262K",
-                    "key": "recursive-flint-v1.0",
+                    "key": "recursive-flint-v1.1",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 262000
+                },
+                {
+                    "id": "reflection/beam-contributor",
+                    "name": "Reflection Beam 1.0 Contributor",
+                    "context": "1.05M",
+                    "key": "reflection-beam-1.0-contributor",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1050000
+                },
+                {
+                    "id": "scaledown/toolcall:free",
+                    "name": "ScaleDown Toolcall",
+                    "context": "1M",
+                    "key": "scaledown-toolcall",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "scaledown/toolcall-fast:free",
+                    "name": "ScaleDown Toolcall Fast",
+                    "context": "100K",
+                    "key": "scaledown-toolcall-fast",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 100000
+                },
+                {
+                    "id": "upstage/solar-mini-4-5-free",
+                    "name": "Upstage Solar Mini 4.5",
+                    "context": "524K",
+                    "key": "upstage-solar-mini-4.5",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 524000
                 }
             ]
         },
@@ -2956,7 +2974,7 @@
                     "context": "Local",
                     "key": "llava-1.5",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3015,7 +3033,7 @@
                     "context": null,
                     "key": "minimax-m3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3092,7 +3110,7 @@
                     "context": "131K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 131000
                 },
                 {
@@ -3110,7 +3128,7 @@
                     "context": "1.05M",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1050000
                 },
                 {
@@ -3128,7 +3146,7 @@
                     "context": "256K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -3141,13 +3159,22 @@
                     "context_tokens": 256000
                 },
                 {
-                    "id": "lgai/k-exaone-2.5",
-                    "name": "K-EXAONE 2.5",
-                    "context": "524K",
-                    "key": "k-exaone-2.5",
+                    "id": "sybil/north-alpha-1",
+                    "name": "North Alpha 1",
+                    "context": "262K",
+                    "key": "north-alpha-1",
                     "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 524000
+                    "vision": true,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "thinkingmachines/inkling-2-mini-free",
+                    "name": "Inkling 2 Mini (free)",
+                    "context": "66K",
+                    "key": "inkling-2-mini",
+                    "kind": "video",
+                    "vision": true,
+                    "context_tokens": 66000
                 }
             ]
         },
@@ -3205,7 +3232,7 @@
                     "context": null,
                     "key": "ternary-bonsai-2-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3223,7 +3250,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3318,7 +3345,7 @@
                     "context": "8K",
                     "key": "mistral-small-3.2-24b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 8000
                 },
                 {
@@ -3371,6 +3398,24 @@
                     "name": "MN Violet Lotus 12B",
                     "context": "66K",
                     "key": "mn-violet-lotus-12b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 66000
+                },
+                {
+                    "id": "TheDrummer/Artemis-31B-v1.2",
+                    "name": "Artemis 31B v1.2",
+                    "context": "66K",
+                    "key": "artemis-31b-v1.2",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 66000
+                },
+                {
+                    "id": "TheDrummer/Skyfall-31B-v4.2",
+                    "name": "Skyfall 31B v4.2",
+                    "context": "66K",
+                    "key": "skyfall-31b-v4.2",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 66000
@@ -3445,7 +3490,7 @@
                     "context": null,
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3454,7 +3499,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -3495,7 +3540,7 @@
                     "context": "256K",
                     "key": "qwen3.6-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -3504,7 +3549,7 @@
                     "context": "256K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -3513,7 +3558,7 @@
                     "context": "256K",
                     "key": "qwen3.5-9b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -3554,7 +3599,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3626,7 +3671,7 @@
                     "context": null,
                     "key": "qwen3.5-122b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3635,7 +3680,7 @@
                     "context": null,
                     "key": "qwen3.5-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3644,7 +3689,7 @@
                     "context": null,
                     "key": "qwen3.5-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3680,7 +3725,7 @@
                     "context": null,
                     "key": "step-5",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3689,7 +3734,7 @@
                     "context": null,
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3698,7 +3743,7 @@
                     "context": null,
                     "key": "step-3.7-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3707,7 +3752,7 @@
                     "context": null,
                     "key": "minimax-m3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3725,7 +3770,7 @@
                     "context": null,
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -3734,7 +3779,7 @@
                     "context": null,
                     "key": "qwen3.5-397b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -3811,40 +3856,13 @@
             "key_help_url": "https://free-llm.com/provider/nous-portal",
             "models": [
                 {
-                    "id": "stepfun/step-3.7-flash:free",
-                    "name": "StepFun Step 3.7 Flash",
-                    "context": "262K",
-                    "key": "stepfun-step-3.7-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
-                    "id": "upstage/solar-mini4:free",
-                    "name": "Upstage Solar Mini 4",
+                    "id": "upstage/solar-mini-4-5:free",
+                    "name": "Upstage Solar Mini 4.5",
                     "context": "524K",
-                    "key": "upstage-solar-mini-4",
+                    "key": "upstage-solar-mini-4.5",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 524000
-                },
-                {
-                    "id": "qwen/qwen4-max:free",
-                    "name": "Qwen4 Max",
-                    "context": "1M",
-                    "key": "qwen4-max",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "tencent/hy4-flash:free",
-                    "name": "Hunyuan Hy4 Flash",
-                    "context": "1.05M",
-                    "key": "hunyuan-hy4-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
                 }
             ]
         },
@@ -3884,17 +3902,8 @@
                     "context": "Long context",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
-                },
-                {
-                    "id": "meta-llama/llama-3.3-70b-instruct",
-                    "name": "Llama 3.3 70B Instruct",
-                    "context": "131K",
-                    "key": "llama-3.3-70b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 131000
                 }
             ]
         },
@@ -3925,7 +3934,7 @@
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -3942,15 +3951,6 @@
                     "name": "Cosmos Reason 2 8B",
                     "context": null,
                     "key": "cosmos-reason-2-8b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "meta/muse-glimmer-30b",
-                    "name": "Muse Glimmer 30B",
-                    "context": null,
-                    "key": "muse-glimmer-30b",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -3983,30 +3983,12 @@
                     "context_tokens": 256000
                 },
                 {
-                    "id": "google/gemma-4-31b-it",
-                    "name": "Gemma 4 31B IT",
-                    "context": "262K",
-                    "key": "gemma-4-31b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
                     "id": "minimaxai/minimax-m3.1-flash",
                     "name": "MiniMax M3.1 Flash",
                     "context": "1M",
                     "key": "minimax-m3.1-flash",
                     "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "mistralai/mistral-large-4-1t-a52b",
-                    "name": "Mistral Large 4",
-                    "context": "1M",
-                    "key": "mistral-large-4",
-                    "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -4015,7 +3997,7 @@
                     "context": "1M",
                     "key": "step-5",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -4051,7 +4033,7 @@
                     "context": null,
                     "key": "kimi-k3.1-pro",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4061,6 +4043,33 @@
                     "key": "laguna-xs-2.1",
                     "kind": "chat",
                     "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "qwen/qwen4-35b-a3b",
+                    "name": "Qwen4 35B A3B",
+                    "context": null,
+                    "key": "qwen4-35b",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "thinkingmachines/inkling-2-mini",
+                    "name": "Inkling 2 Mini",
+                    "context": null,
+                    "key": "inkling-2-mini",
+                    "kind": "video",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "thinkingmachines/inkling-2-small",
+                    "name": "Inkling 2 Small",
+                    "context": null,
+                    "key": "inkling-2-small",
+                    "kind": "video",
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -4191,7 +4200,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4277,7 +4286,7 @@
                     "context": "262K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -4288,15 +4297,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1000000
-                },
-                {
-                    "id": "recursive/flint-v1.0:free",
-                    "name": "Recursive Flint v1.0 (free)",
-                    "context": "262K",
-                    "key": "recursive-flint-v1.0",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
                 },
                 {
                     "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -4322,26 +4322,8 @@
                     "context": "262K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
-                },
-                {
-                    "id": "cohere/north-mini-code:free",
-                    "name": "Cohere North Mini Code",
-                    "context": "256K",
-                    "key": "cohere-north-mini-code",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
-                },
-                {
-                    "id": "dots-studio/dots-3-note-preview:free",
-                    "name": "Dots3-Note Preview",
-                    "context": "512K",
-                    "key": "dots3-note",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 512000
                 },
                 {
                     "id": "nvidia/nemotron-3.5-lightning:free",
@@ -4353,24 +4335,6 @@
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "baidu/ernie-5.5-flash-preview:free",
-                    "name": "ERNIE 5.5 Flash Preview",
-                    "context": "1.02M",
-                    "key": "ernie-5.5-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1020000
-                },
-                {
-                    "id": "inclusionai/ling-3.2-flash:free",
-                    "name": "Ling 3.2 Flash",
-                    "context": "1.05M",
-                    "key": "ling-3.2-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1050000
-                },
-                {
                     "id": "liquid/lfm-3-1.7b:free",
                     "name": "LFM3 1.7B",
                     "context": "262K",
@@ -4380,20 +4344,47 @@
                     "context_tokens": 262000
                 },
                 {
-                    "id": "particle-ai/particle-1:free",
-                    "name": "Particle-1",
+                    "id": "prime-intellect/intellect-4:free",
+                    "name": "INTELLECT-4",
                     "context": "1.05M",
-                    "key": "particle-1",
+                    "key": "intellect-4",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 1050000
                 },
                 {
-                    "id": "thinkingmachines/inkling-2-small:free",
-                    "name": "Inkling 2 Small",
+                    "id": "recursive/flint-v1.1:free",
+                    "name": "Recursive Flint v1.1 (free)",
+                    "context": "262K",
+                    "key": "recursive-flint-v1.1",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "scaledown/toolcall:free",
+                    "name": "ScaleDown Toolcall",
+                    "context": "1M",
+                    "key": "scaledown-toolcall",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "scaledown/toolcall-fast:free",
+                    "name": "ScaleDown Toolcall Fast",
+                    "context": "100K",
+                    "key": "scaledown-toolcall-fast",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 100000
+                },
+                {
+                    "id": "z-ai/glm-5.3:free",
+                    "name": "GLM 5.3",
                     "context": "1.05M",
-                    "key": "inkling-2-small",
-                    "kind": "video",
+                    "key": "glm-5.3",
+                    "kind": "chat",
                     "vision": false,
                     "context_tokens": 1050000
                 }
@@ -4451,8 +4442,8 @@
             "category": "renewable",
             "signup_requirement": "no",
             "verified": true,
-            "rate_limit": "10 RPM without top-up (Hy4 preview: 50 RPM)",
-            "daily_limit": "50 requests/day without top-up (Hy4 preview: 250/day), reset at 00:00 UTC",
+            "rate_limit": "10 RPM without top-up",
+            "daily_limit": "50 requests/day without top-up, reset at 00:00 UTC",
             "credits": null,
             "credits_duration": null,
             "openai_compatible": true,
@@ -4462,49 +4453,22 @@
             "key_help_url": "https://free-llm.com/provider/orcarouter",
             "models": [
                 {
-                    "id": "deepseek/deepseek-v4.1-flash-free",
-                    "name": "DeepSeek V4.1 Flash (Free)",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "deepseek/deepseek-v4-flash-free",
-                    "name": "DeepSeek V4 Flash (Free)",
-                    "context": "1M",
-                    "key": "deepseek-v4-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "z-ai/glm-5.3-flash-free",
                     "name": "GLM 5.3 Flash (Free)",
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "tencent/hy4-preview-free",
-                    "name": "Tencent Hy4 preview (Free)",
+                    "id": "deepseek/deepseek-v4.1-flash-1214-free",
+                    "name": "DeepSeek V4.1 Flash 1214 (Free)",
                     "context": "1M",
-                    "key": "tencent-hy4",
+                    "key": "deepseek-v4.1-flash-1214",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
-                },
-                {
-                    "id": "tencent/hy3-free",
-                    "name": "Tencent Hy3 (Free)",
-                    "context": "256K",
-                    "key": "tencent-hy3",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 256000
                 }
             ]
         },
@@ -4571,7 +4535,7 @@
                     "context": "128K",
                     "key": "mistral-small-3.2-24b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 },
                 {
@@ -4598,7 +4562,7 @@
                     "context": "Long context",
                     "key": "qwen3.5-9b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4607,7 +4571,7 @@
                     "context": "Long context",
                     "key": "qwen3.5-397b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4616,7 +4580,7 @@
                     "context": "Long context",
                     "key": "qwen3.6-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4625,7 +4589,7 @@
                     "context": "Long context",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4652,7 +4616,7 @@
                     "context": "3.5B Params",
                     "key": "stable-diffusion-xl-base-v10",
                     "kind": "image",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4697,7 +4661,7 @@
                     "context": "1.05M",
                     "key": "deepseek-v4.1-flash-1017",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1050000
                 },
                 {
@@ -4706,7 +4670,7 @@
                     "context": "262K",
                     "key": "qwen3.6-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -4715,7 +4679,7 @@
                     "context": "262K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -4762,6 +4726,33 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                },
+                {
+                    "id": "Olala-v1.0-mini-7A1B",
+                    "name": "Olala v1.0 Mini 7A1B",
+                    "context": "33K",
+                    "key": "olala-v1.0-mini-7a1b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 33000
+                },
+                {
+                    "id": "Olala-v1.0-summarise",
+                    "name": "Olala v1.0 Summarise",
+                    "context": "33K",
+                    "key": "olala-v1.0-summarise",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 33000
+                },
+                {
+                    "id": "Olala-v1.0-translate",
+                    "name": "Olala v1.0 Translate",
+                    "context": "8K",
+                    "key": "olala-v1.0-translate",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 8000
                 }
             ]
         },
@@ -4801,7 +4792,7 @@
                     "context": "262,144",
                     "key": "plugsky-lite",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -4937,7 +4928,7 @@
                     "context": "262K",
                     "key": "kimi-k2.6",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -4946,17 +4937,17 @@
                     "context": "1M",
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "deepseek/deepseek-v4-flash",
-                    "name": "DeepSeek V4 Flash",
-                    "context": "1M",
-                    "key": "deepseek-v4-flash",
+                    "id": "deepseek/deepseek-v4.1-flash-1017",
+                    "name": "DeepSeek V4.1 Flash 1017",
+                    "context": "1.05M",
+                    "key": "deepseek-v4.1-flash-1017",
                     "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
+                    "vision": true,
+                    "context_tokens": 1050000
                 }
             ]
         },
@@ -4987,7 +4978,7 @@
                     "context": null,
                     "key": "qwen3.8-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -4996,7 +4987,7 @@
                     "context": null,
                     "key": "qwen3.7-plus",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5005,7 +4996,7 @@
                     "context": "Long context",
                     "key": "qwen3.8-max",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5055,7 +5046,7 @@
                     "context": null,
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5064,16 +5055,7 @@
                     "context": null,
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
-                    "context_tokens": null
-                },
-                {
-                    "id": "glm5.2",
-                    "name": "GLM-5.2",
-                    "context": null,
-                    "key": "glm-5.2",
-                    "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5090,6 +5072,15 @@
                     "name": "Apertus 70B",
                     "context": null,
                     "key": "apertus-70b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "glm5.3",
+                    "name": "GLM-5.3",
+                    "context": null,
+                    "key": "glm-5.3",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -5145,7 +5136,7 @@
                     "context": "262K",
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -5156,42 +5147,6 @@
                     "kind": "chat",
                     "vision": true,
                     "context_tokens": 131000
-                },
-                {
-                    "id": "nvidia/nemotron-3-nano-30b-a3b",
-                    "name": "Nemotron 3 Nano 30B A3B",
-                    "context": "262K",
-                    "key": "nemotron-3-nano-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
-                    "id": "mistral/leanstral-1-5",
-                    "name": "Mistral Leanstral 1.5",
-                    "context": "262K",
-                    "key": "mistral-leanstral-1.5",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
-                    "id": "nvidia/muse-glimmer-30b",
-                    "name": "Meta Muse Glimmer 30B",
-                    "context": "131K",
-                    "key": "meta-muse-glimmer-30b",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 131000
-                },
-                {
-                    "id": "novita/ling-3.1-flash",
-                    "name": "inclusionAI Ling 3.1 Flash",
-                    "context": "262K",
-                    "key": "inclusionai-ling-3.1-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
                 },
                 {
                     "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -5235,13 +5190,58 @@
             "key_help_url": "https://free-llm.com/provider/routeway",
             "models": [
                 {
-                    "id": "minimax-m3.1-flash:free",
-                    "name": "MiniMax M3.1 Flash (free)",
-                    "context": "42K",
-                    "key": "minimax-m3.1-flash",
+                    "id": "gemma-4-26b-a4b-it-chimerax:free",
+                    "name": "Gemma 4 26B A4B IT ChimeraX (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-chimerax",
                     "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 42000
+                    "vision": true,
+                    "context_tokens": 62000
+                },
+                {
+                    "id": "gemma-4-26b-a4b-it-darksoul:free",
+                    "name": "Gemma 4 26B A4B IT Darksoul (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-darksoul",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 62000
+                },
+                {
+                    "id": "gemma-4-26b-a4b-it-luminous:free",
+                    "name": "Gemma 4 26B A4B IT Luminous (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-luminous",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 62000
+                },
+                {
+                    "id": "gemma-4-26b-a4b-it-moonlight:free",
+                    "name": "Gemma 4 26B A4B IT Moonlight (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-moonlight",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 62000
+                },
+                {
+                    "id": "gemma-4-26b-a4b-it-musica:free",
+                    "name": "Gemma 4 26B A4B IT Musica (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-musica",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 62000
+                },
+                {
+                    "id": "gemma-4-26b-a4b-it-meromero:free",
+                    "name": "Gemma 4 26B A4B IT MeroMero (free)",
+                    "context": "62K",
+                    "key": "gemma-4-26b-meromero",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 62000
                 }
             ]
         },
@@ -5281,7 +5281,7 @@
                     "context": "See provider",
                     "key": "qwen3.8-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -5313,7 +5313,7 @@
                     "context": null,
                     "key": "kimi-k3",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5331,7 +5331,7 @@
                     "context": null,
                     "key": "glm-5.3-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5340,7 +5340,7 @@
                     "context": null,
                     "key": "deepseek-v4.1-flash-1017",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5358,7 +5358,7 @@
                     "context": null,
                     "key": "gemma-4-31b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -5503,7 +5503,7 @@
                     "context": "256K",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -5530,7 +5530,7 @@
                     "context": "256K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -5539,7 +5539,7 @@
                     "context": "256K",
                     "key": "qwen3.6-35b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -5566,7 +5566,7 @@
                     "context": "128K",
                     "key": "mistral-small-3.2-24b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 128000
                 },
                 {
@@ -5584,7 +5584,7 @@
                     "context": "Long context",
                     "key": "qwen3.5-397b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5593,7 +5593,7 @@
                     "context": "Long context",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 }
             ]
@@ -5897,7 +5897,7 @@
                     "context": "Unknown",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5906,7 +5906,7 @@
                     "context": "Unknown",
                     "key": "mimo-v2.6-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": null
                 },
                 {
@@ -5942,39 +5942,12 @@
             "key_help_url": "https://free-llm.com/provider/uncensoredlabs",
             "models": [
                 {
-                    "id": "deepseek-v4.1-flash-fast",
-                    "name": "DeepSeek V4.1 Flash 1017",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash-1017",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "deepseek-v4.1-flash-1017-abliterated",
-                    "name": "DeepSeek V4.1 Flash 1017 Abliterated",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash-1017-abliterated",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "deepseek-v4.1-flash-abliterated-fast",
-                    "name": "DeepSeek V4.1 Flash 1017 Fast Abliterated",
-                    "context": "1M",
-                    "key": "deepseek-v4.1-flash-1017-fast-abliterated",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "minimax-m3.1-flash",
                     "name": "MiniMax M3.1 Flash",
                     "context": "1M",
                     "key": "minimax-m3.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -5983,7 +5956,7 @@
                     "context": "1M",
                     "key": "kimi-k3.1-pro",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -5992,7 +5965,7 @@
                     "context": "1M",
                     "key": "kimi-k3.1-pro-abliterated",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -6010,7 +5983,43 @@
                     "context": "1M",
                     "key": "glm-5.3-flash-abliterated",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek-v4.1-flash-1214",
+                    "name": "DeepSeek V4.1 Flash 1214",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1214",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "deepseek-v4.1-flash-1214-abliterated",
+                    "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash-1214-abliterated",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "mistral-5-nano-abliterated",
+                    "name": "Mistral 5 Nano Abliterated",
+                    "context": "1M",
+                    "key": "mistral-5-nano-abliterated",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "qwen4-35b-a3b-abliterated",
+                    "name": "Qwen4 35B A3B Abliterated",
+                    "context": "1M",
+                    "key": "qwen4-35b-abliterated",
+                    "kind": "chat",
+                    "vision": true,
                     "context_tokens": 1000000
                 }
             ]
@@ -6077,21 +6086,12 @@
                     "context_tokens": 131000
                 },
                 {
-                    "id": "deepseek/deepseek-v4-flash:free",
-                    "name": "DeepSeek V4 Flash",
-                    "context": "1M",
-                    "key": "deepseek-v4-flash",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "google/gemma-4-26b-a4b-it:free",
                     "name": "Gemma 4 26B",
                     "context": "262K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 262000
                 },
                 {
@@ -6102,6 +6102,15 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 131000
+                },
+                {
+                    "id": "deepseek/deepseek-v4.1-flash:free",
+                    "name": "DeepSeek V4.1 Flash",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -6150,7 +6159,7 @@
                     "context": "1M",
                     "key": "minimax-m3.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 },
                 {
@@ -6181,15 +6190,6 @@
                     "context_tokens": 128000
                 },
                 {
-                    "id": "reflection/beam-free",
-                    "name": "Beam 1.0 (free)",
-                    "context": "1M",
-                    "key": "beam-1.0",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 1000000
-                },
-                {
                     "id": "humansand/ampersand-v0.1",
                     "name": "Ampersand v0.1",
                     "context": "1M",
@@ -6199,15 +6199,6 @@
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "recursive/flint-v1.0",
-                    "name": "Recursive Flint v1.0",
-                    "context": "262K",
-                    "key": "recursive-flint-v1.0",
-                    "kind": "chat",
-                    "vision": false,
-                    "context_tokens": 262000
-                },
-                {
                     "id": "stealth/glyph-cluster",
                     "name": "Glyph Cluster",
                     "context": "256K",
@@ -6215,6 +6206,33 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 256000
+                },
+                {
+                    "id": "recursive/flint-v1.1",
+                    "name": "Recursive Flint v1.1",
+                    "context": "262K",
+                    "key": "recursive-flint-v1.1",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "reflection/beam-contributor",
+                    "name": "Beam 1.0 Contributor",
+                    "context": "1.05M",
+                    "key": "beam-1.0-contributor",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1050000
+                },
+                {
+                    "id": "scaledown/toolcall",
+                    "name": "ScaleDown Toolcall",
+                    "context": "1M",
+                    "key": "scaledown-toolcall",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
                 }
             ]
         },
@@ -6245,7 +6263,7 @@
                     "context": "168K",
                     "key": "qwen3.8-27b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 168000
                 },
                 {
@@ -6254,7 +6272,7 @@
                     "context": "82K",
                     "key": "gemma-4-26b",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 82000
                 },
                 {
@@ -6274,15 +6292,6 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": 82000
-                },
-                {
-                    "id": "zai-org/glm-ocr",
-                    "name": "GLM OCR",
-                    "context": "8K",
-                    "key": "glm-ocr",
-                    "kind": "ocr",
-                    "vision": false,
-                    "context_tokens": 8000
                 }
             ]
         },
@@ -6313,7 +6322,7 @@
                     "context": "1024K",
                     "key": "doubao-seed-2.1-pro",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1024000
                 },
                 {
@@ -6322,7 +6331,7 @@
                     "context": "256K",
                     "key": "doubao-seed-2.1-turbo",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 256000
                 },
                 {
@@ -6331,7 +6340,7 @@
                     "context": "1024K",
                     "key": "doubao-seed-evolving",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1024000
                 }
             ]
@@ -6567,7 +6576,7 @@
                     "context": "1M",
                     "key": "deepseek-v4.1-flash",
                     "kind": "chat",
-                    "vision": false,
+                    "vision": true,
                     "context_tokens": 1000000
                 }
             ]
