@@ -12,6 +12,7 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 - ⛔ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — free tier ended  
   <sub>Hanzo's public model list no longer shows any text model at zero price, and the official pricing page lists API access as pay as you go. The Free plan only covers its chat apps.</sub>
+- 🆕 **[Ant Digital DTMaaS](https://free-llm.com/provider/ant-digital-dtmaas)** — new free provider
 - 🆕 **[Inferaft](https://free-llm.com/provider/inferaft)** — new free provider
 - ➖ **[OpenRouter](https://free-llm.com/provider/openrouter)** — no longer free: Inkling 2 Small, Particle-1, Ling 3.2 Flash, ERNIE 5.5 Flash Preview, Dots3-Note Preview, Cohere North Mini Code, Recursive Flint v1.0 (free)  
   <sub>No longer in OpenRouter's free list (checked against its public model catalog on December 22, 2026).</sub>

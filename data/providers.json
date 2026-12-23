@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-22T03:54:05+01:00",
-    "updated_at": "2026-12-22T01:48:16+01:00",
-    "provider_count": 91,
-    "model_count": 488,
+    "generated_at": "2026-12-23T03:53:26+01:00",
+    "updated_at": "2026-12-22T06:16:57+01:00",
+    "provider_count": 92,
+    "model_count": 490,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -491,6 +491,47 @@
             ]
         },
         {
+            "slug": "ant-digital-dtmaas",
+            "name": "Ant Digital DTMaaS",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/ant-digital-dtmaas",
+            "website": "https://maas.antdigital.com/",
+            "base_url": "https://maas-api.antdigital.com/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "phone_verification",
+            "verified": true,
+            "rate_limit": "Not published",
+            "daily_limit": "No daily quota published",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://maas-api.antdigital.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/ant-digital-dtmaas",
+            "models": [
+                {
+                    "id": "qwen3.6-plus",
+                    "name": "Qwen3.6 Plus",
+                    "context": "Not published",
+                    "key": "qwen3.6-plus",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "lingdt-3.0-flash",
+                    "name": "LingDT 3.0 Flash",
+                    "context": "Not published",
+                    "key": "lingdt-3.0-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
             "slug": "architect-inference",
             "name": "Architect Inference",
             "type": "Trial Credits",
@@ -533,7 +574,7 @@
                     "id": "qwen3.8-27b",
                     "name": "Qwen 3.8 27B",
                     "context": "262K",
-                    "key": "qwen-3.8-27b",
+                    "key": "qwen3.8-27b",
                     "kind": "chat",
                     "vision": true,
                     "context_tokens": 262000
@@ -1057,7 +1098,7 @@
                     "id": "qwen-3.8-27b",
                     "name": "Qwen 3.8 27B",
                     "context": "128K",
-                    "key": "qwen-3.8-27b",
+                    "key": "qwen3.8-27b",
                     "kind": "chat",
                     "vision": true,
                     "context_tokens": 128000
@@ -1919,8 +1960,8 @@
             "category": "permanent",
             "signup_requirement": "no",
             "verified": true,
-            "rate_limit": "30 RPM; 8K TPM on most chat models (varies by model)",
-            "daily_limit": "1,000 requests/day and 200K tokens/day on gpt-oss / Qwen (varies by model)",
+            "rate_limit": "10 RPM on chat models and Whisper; 8K TPM on most chat models",
+            "daily_limit": "100 requests/day and 200K tokens/day per gpt-oss / Qwen model",
             "credits": null,
             "credits_duration": null,
             "openai_compatible": true,

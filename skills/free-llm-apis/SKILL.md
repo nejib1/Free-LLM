@@ -1,6 +1,6 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 91 providers and 488+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 92 providers and 490+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
@@ -31,7 +31,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway) | `https://ai-gateway.kilo.ai/api/v1` | free account, no card/phone | 200 requests/hour per IP on free models (anonymous use allowed) · Default free models only | `nvidia/nemotron-3.5-lightning:free` (1M), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256K), `nvidia/nemotron-3.5-super-vl:free` (1M), `nvidia/nemotron-3-ultra-550b-a55b:free` (1M) |
 | [Cohere](https://free-llm.com/provider/cohere) | `https://api.cohere.ai/compatibility/v1` | free account, no card/phone | 20 requests/minute · 1,000 API calls/month (trial key) | `command-a-03-2025` (256K), `command-a-translate-08-2025` (8K), `command-a-vision-07-2025` (128K), `north-mini-code-1.0` (256K) |
 | [Google AI Studio](https://free-llm.com/provider/google-ai-studio) | `https://generativelanguage.googleapis.com/v1beta/openai` | free account, no card/phone | Varies by model (per-model limits are now shown only inside AI Studio) · Varies by model (shown in AI Studio)… | `gemini-3.8-flash` (1M), `gemma-4-26b-a4b-it` (256K), `gemma-4-31b-it` (256K), `gemini-3-flash-preview` (1M) |
-| [Groq](https://free-llm.com/provider/groq-cloud) | `https://api.groq.com/openai/v1` | free account, no card/phone | 30 RPM; 8K TPM on most chat models (varies by model) · 1,000 requests/day and 200K tokens/day on gpt-oss / Qw… | `openai/gpt-oss-120b` (131K), `qwen/qwen3.8-27b` (131K), `openai/gpt-oss-20b` (131K) |
+| [Groq](https://free-llm.com/provider/groq-cloud) | `https://api.groq.com/openai/v1` | free account, no card/phone | 10 RPM on chat models and Whisper; 8K TPM on most chat models · 100 requests/day and 200K tokens/day per gpt-… | `openai/gpt-oss-120b` (131K), `qwen/qwen3.8-27b` (131K), `openai/gpt-oss-20b` (131K) |
 | [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) | `https://gen.pollinations.ai/v1` | free account, no card/phone | API key required (anonymous access removed); no card · Free usage paid from Quest Pollen earned in the dashbo… | `openai/gpt-oss-20b` (131K), `mistralai/mistral-large-3` (256K), `moonshotai/kimi-k2.6` (262K), `z-ai/glm-5.3-flash` (1M) |
 | [Vaaya](https://free-llm.com/provider/vaaya) | `https://vaaya.ai/api/llm/v1` | free account, no card/phone | 30 requests per minute · 200,000 tokens per day, shared across free models | `vaaya/free` (131K), `openai/gpt-oss-120b:free` (131K), `google/gemma-4-26b-a4b-it:free` (262K), `openai/gpt-oss-20b:free` (131K) |
 | [NLP Cloud](https://free-llm.com/provider/nlp-cloud) | `https://api.nlpcloud.io/v1` | free account, no card/phone | Variable, very limited throughput; 2 parallel requests · See provider | `gpt-oss-120b` (128K input / 4K output), `finetuned-llama-3-70b` (128K input / 4K output), `chatdolphin` (8K input / 2K output) |
@@ -88,7 +88,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Sail Research](https://free-llm.com/provider/sail-research) | `https://api.sailresearch.com/v1` | credit card | $5 free credits every month (payment method attached) / Mon… · Not published for Free plan (most relaxed on flex window) | `moonshotai/Kimi-K3`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017` |
 | [IBM watsonx.ai (Lite plan)](https://free-llm.com/provider/ibm-watsonx) | `https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2025-02-11` (not OpenAI-compatible) | credit card | About 2 requests/second (Lite) | `ibm/granite-4-h-small` (131K), `meta-llama/llama-3-3-70b-instruct` (131K), `meta-llama/llama-4-maverick-17b-128e-instruct-fp8` (131K), `openai/gpt-oss-120b` (131K) |
 
-## One-time trial credits (25)
+## One-time trial credits (26)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -114,6 +114,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Replicate](https://free-llm.com/provider/replicate) | `https://api.replicate.com/v1` (not OpenAI-compatible) | free account (email sign-up) | Limited free runs on select models / One-time · Varies by model | — |
 | [Upstage](https://free-llm.com/provider/upstage) | `https://api.upstage.ai/v1` | free account (email sign-up) | $10 sign-up credit (announced by Upstage; not shown on the … · Per-second limits by usage tier (see upstage.ai/pricing) | — |
 | [Volcengine Ark (ByteDance Doubao)](https://free-llm.com/provider/volcengine-ark) | `https://ark.cn-beijing.volces.com/api/v3` | phone number | Up to 500 RPM and 1M TPM for the listed models (not guarant… | `doubao-seed-2-1-pro-260915` (1024K), `doubao-seed-2-1-turbo-260628` (256K), `doubao-seed-evolving` (1024K) |
+| [Ant Digital DTMaaS](https://free-llm.com/provider/ant-digital-dtmaas) | `https://maas-api.antdigital.com/v1` | phone number | Not published | `qwen3.6-plus` (Not published), `lingdt-3.0-flash` (Not published) |
 | [Sarvam AI](https://free-llm.com/provider/sarvam-ai) | `https://api.sarvam.ai/v1` | phone number | INR 100 free credits on signup / One-time; credits do not e… · Not published (higher on Enterprise) | `sarvam-105b`, `sarvam-105b-conversations` |
 | [Cerebras](https://free-llm.com/provider/cerebras) | `https://api.cerebras.ai/v1` | credit card | $5 after adding a verified payment method (expires after 30… · 5 RPM, 30K uncached / 90K total TPM, 1M tokens per hour and… | `gpt-oss-120b` (128K), `qwen-3.8-27b` (128K) |
 | [Tencent Cloud TokenHub](https://free-llm.com/provider/tencent-tokenhub) | `https://tokenhub-intl.tencentcloudmaas.com/v1` | credit card | 1M free tokens per language model, once per account per mod… · Not published | — |
