@@ -8,6 +8,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 23, 2026
+
+- 🆕 **[OakLM](https://free-llm.com/provider/oaklm)** — new free provider
+- 🆕 **[dl.new](https://free-llm.com/provider/dl-new)** — new free provider
+
 ### December 22, 2026
 
 - ⛔ **[Hanzo AI](https://free-llm.com/provider/hanzo)** — free tier ended  
