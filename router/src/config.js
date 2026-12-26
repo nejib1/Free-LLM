@@ -282,6 +282,7 @@ export const ENV_KEYS = {
   REQUESTY_API_KEY: 'requesty',
   JINA_API_KEY: 'jina-ai',
   VOYAGE_API_KEY: 'voyage-ai',
+  NEXROUTE_API_KEY: 'nexroute',
 };
 
 /**
