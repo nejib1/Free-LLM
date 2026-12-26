@@ -8,6 +8,12 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 25, 2026
+
+- 🆕 **[SuperToken](https://free-llm.com/provider/supertoken)** — new free provider
+- 🆕 **[TensorNet App](https://free-llm.com/provider/tensornet-app)** — new free provider
+- 🆕 **[FLOPMesh](https://free-llm.com/provider/flopmesh)** — new free provider
+
 ### December 23, 2026
 
 - 🆕 **[OakLM](https://free-llm.com/provider/oaklm)** — new free provider

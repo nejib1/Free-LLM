@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-25T03:57:25+01:00",
-    "updated_at": "2026-12-23T19:30:51+01:00",
-    "provider_count": 94,
-    "model_count": 496,
+    "generated_at": "2026-12-26T03:54:01+01:00",
+    "updated_at": "2026-12-25T17:01:35+01:00",
+    "provider_count": 97,
+    "model_count": 505,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -1606,6 +1606,56 @@
                     "kind": "chat",
                     "vision": true,
                     "context_tokens": 1000000
+                }
+            ]
+        },
+        {
+            "slug": "flopmesh",
+            "name": "FLOPMesh",
+            "type": "API",
+            "url": "https://free-llm.com/provider/flopmesh",
+            "website": "https://flopmesh.com/broker",
+            "base_url": "https://api.flopmesh.com/v1",
+            "free_tier": "truly_free",
+            "category": "permanent",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "30 requests/min and 4 concurrent requests per key (provider-stated)",
+            "daily_limit": "Not published",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.flopmesh.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/flopmesh",
+            "models": [
+                {
+                    "id": "qwen/qwen3-14b",
+                    "name": "Qwen3 14B",
+                    "context": "40,960",
+                    "key": "qwen3-14b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "qwen/qwen3-32b-fp8",
+                    "name": "Qwen3 32B FP8",
+                    "context": "16,384",
+                    "key": "qwen3-32b-fp8",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "qwen/qwen2.5-14b-instruct",
+                    "name": "Qwen2.5 14B Instruct",
+                    "context": "32,768",
+                    "key": "qwen2.5-14b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
                 }
             ]
         },
@@ -5872,6 +5922,74 @@
             ]
         },
         {
+            "slug": "supertoken",
+            "name": "SuperToken",
+            "type": "Proxy",
+            "url": "https://free-llm.com/provider/supertoken",
+            "website": "https://std.ai.id/",
+            "base_url": "https://std.ai.id/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Not published for free models",
+            "daily_limit": "Shared-key free tier: daily quota shared by all users, reset at 00:00 UTC (amount not published)",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://std.ai.id/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/supertoken",
+            "models": [
+                {
+                    "id": "st/deepseek-v4.1-flash-free",
+                    "name": "DeepSeek V4.1 Flash Free",
+                    "context": "1M",
+                    "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+                    "name": "DeepSeek V4 Flash 0731 FREE",
+                    "context": "1M",
+                    "key": "deepseek-v4-flash-0731",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "st/MiniMaxAI/MiniMax-M2.7:FREE",
+                    "name": "MiniMax M2.7 FREE",
+                    "context": "204.8K",
+                    "key": "minimax-m2.7",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 204800
+                },
+                {
+                    "id": "st/zai-org/GLM-5.3-Flash:FREE",
+                    "name": "GLM 5.3 Flash FREE",
+                    "context": null,
+                    "key": "glm-5.3-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "st/auto",
+                    "name": "Super Auto - Limited",
+                    "context": null,
+                    "key": "super-auto-limited",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
             "slug": "tencent-tokenhub",
             "name": "Tencent Cloud TokenHub",
             "type": "Trial Credits",
@@ -5892,6 +6010,38 @@
             "anonymous_key": null,
             "key_help_url": "https://free-llm.com/provider/tencent-tokenhub",
             "models": []
+        },
+        {
+            "slug": "tensornet-app",
+            "name": "TensorNet App",
+            "type": "API",
+            "url": "https://free-llm.com/provider/tensornet-app",
+            "website": "https://api.tensornet.app/",
+            "base_url": "https://api.tensornet.app/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "6 requests/minute, 2 concurrent per person",
+            "daily_limit": "200 requests/day per person (3,000/day shared by all users), resets at 00:00 UTC",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.tensornet.app/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/tensornet-app",
+            "models": [
+                {
+                    "id": "qwen/qwen3-14b",
+                    "name": "Qwen3 14B",
+                    "context": "Up to 24,000 input characters, 1,024 output tokens",
+                    "key": "qwen3-14b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
         },
         {
             "slug": "text-generation-webui",
