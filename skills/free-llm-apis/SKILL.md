@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 94 providers and 496+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 97 providers and 505+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-23**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-25**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -23,7 +23,7 @@ Data as of **2026-12-23**, generated every night from the [free-llm.com](https:/
 
 Fields per provider: `base_url`, `category` (permanent / renewable / trial_credit), `signup_requirement` (no / registration / phone_verification / credit_card), `rate_limit`, `daily_limit`, `credits`, `verified`, `models[]` (`id`, `kind`, `context`, `vision`).
 
-## Permanent free tiers (28)
+## Permanent free tiers (29)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -34,6 +34,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Groq](https://free-llm.com/provider/groq-cloud) | `https://api.groq.com/openai/v1` | free account, no card/phone | 10 RPM on chat models and Whisper; 8K TPM on most chat models · 100 requests/day and 200K tokens/day per gpt-… | `openai/gpt-oss-120b` (131K), `qwen/qwen3.8-27b` (131K), `openai/gpt-oss-20b` (131K) |
 | [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) | `https://gen.pollinations.ai/v1` | free account, no card/phone | API key required (anonymous access removed); no card · Free usage paid from Quest Pollen earned in the dashbo… | `openai/gpt-oss-20b` (131K), `mistralai/mistral-large-3` (256K), `moonshotai/kimi-k2.6` (262K), `z-ai/glm-5.3-flash` (1M) |
 | [Vaaya](https://free-llm.com/provider/vaaya) | `https://vaaya.ai/api/llm/v1` | free account, no card/phone | 30 requests per minute · 200,000 tokens per day, shared across free models | `vaaya/free` (131K), `openai/gpt-oss-120b:free` (131K), `google/gemma-4-26b-a4b-it:free` (262K), `openai/gpt-oss-20b:free` (131K) |
+| [FLOPMesh](https://free-llm.com/provider/flopmesh) | `https://api.flopmesh.com/v1` | free account, no card/phone | 30 requests/min and 4 concurrent requests per key (provider-stated) | `qwen/qwen3-14b` (40,960), `qwen/qwen3-32b-fp8` (16,384), `qwen/qwen2.5-14b-instruct` (32,768) |
 | [NLP Cloud](https://free-llm.com/provider/nlp-cloud) | `https://api.nlpcloud.io/v1` | free account, no card/phone | Variable, very limited throughput; 2 parallel requests · See provider | `gpt-oss-120b` (128K input / 4K output), `finetuned-llama-3-70b` (128K input / 4K output), `chatdolphin` (8K input / 2K output) |
 | [AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde) | `https://oai.aihorde.net/v1` | free account, no card/phone | Queue-based; anonymous requests have the lowest priority, registered users earn kudos for priority · No fixed… | `koboldcpp/Llama-3.2-1B-Instruct` (32K), `koboldcpp/L3-8B-Stheno-v3.2` (8K) |
 | [Plugsky](https://free-llm.com/provider/plugsky) | `https://api.plugsky.com/v1` | free account, no card/phone | 30 RPM · 500 requests/day (about 100/day for accounts created from 2 Nov 2026) | `plugsky-micro` (262,144), `plugsky-lite` (262,144) |
@@ -56,11 +57,12 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Aion Labs](https://free-llm.com/provider/aion-labs) | `https://api.aionlabs.ai/v1` | credit card | Not published (daily credit allowance) | `aion-labs/aion-2.0` (131K), `aion-labs/aion-3.0-mini` (131K), `aion-labs/aion-3.5-mini` (262K) |
 | [Nous Portal](https://free-llm.com/provider/nous-portal) | `https://inference-api.nousresearch.com/v1` | credit card | Standard rate limits (figures not published) · Free models only (no monthly credit) | `upstage/solar-mini-4-5:free` (524K) |
 
-## Renewable free credits (reset monthly or daily) (28)
+## Renewable free credits (reset monthly or daily) (30)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
 | [OpenRouter](https://free-llm.com/provider/openrouter) | `https://openrouter.ai/api/v1` | free account, no card/phone | 20 requests/minute | `google/gemma-4-31b-it:free` (262K), `nvidia/nemotron-3-ultra-550b-a55b:free` (1M), `nvidia/nemotron-3.5-super-vl:free` (1M), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256K) |
+| [SuperToken](https://free-llm.com/provider/supertoken) | `https://std.ai.id/v1` | free account, no card/phone | Not published for free models | `st/deepseek-v4.1-flash-free` (1M), `st/deepseek-ai/DeepSeek-V4-Flash-0731-free` (1M), `st/MiniMaxAI/MiniMax-M2.7:FREE` (204.8K), `st/zai-org/GLM-5.3-Flash:FREE` |
 | [Inferbase](https://free-llm.com/provider/inferbase) | `https://api.inferbase.ai/v1` | free account, no card/phone | 100 managed requests per day | `openai-gpt-oss-120b` (128K), `deepseek-v4-flash` (1M), `qwen3-6-27b`, `google-gemma-4-31b-it` (256K) |
 | [Requesty](https://free-llm.com/provider/requesty) | `https://router.requesty.ai/v1` | free account, no card/phone | 20 RPM on free models (60 RPM for paying orgs) | `google/gemma-4-31b-it` (262K), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` (131K), `nvidia/nemotron-3.5-lightning-30b-a3b` (1M), `nvidia/nemotron-3-ultra-550b-a55b` (1M) |
 | [OrcaRouter](https://free-llm.com/provider/orcarouter) | `https://api.orcarouter.ai/v1` | free account, no card/phone | 10 RPM without top-up | `z-ai/glm-5.3-flash-free` (1M), `deepseek/deepseek-v4.1-flash-1214-free` (1M) |
@@ -68,6 +70,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [dl.new](https://free-llm.com/provider/dl-new) | `https://api.dl.new/v1` | free account, no card/phone | No per-minute limit published; standard route (providers me… | `deepseek/deepseek-v4.1-flash-1214` (Not published) |
 | [Inferaft](https://free-llm.com/provider/inferaft) | `https://inferaft.com/v1` | free account, no card/phone | 2 requests at a time on the free daily tokens (up to 64 on … | `deepseek-v4.1-flash` (1M) |
 | [Inola](https://free-llm.com/provider/inola) | `https://api.inola.ai/v1/infer` | free account, no card/phone | Not specified | `decider-mini` (N/A) |
+| [TensorNet App](https://free-llm.com/provider/tensornet-app) | `https://api.tensornet.app/v1` | free account, no card/phone | 6 requests/minute, 2 concurrent per person | `qwen/qwen3-14b` (Up to 24,000 input characters, 1,024 output tokens) |
 | [MegaNova AI](https://free-llm.com/provider/meganova) | `https://api.meganova.ai/v1` | free account (email sign-up) | Tier 1 (free): 20-200 RPM | `meganova-ai/manta-pro-1.0` (65K), `meganova-ai/manta-flash-1.0` (16K), `meganova-ai/manta-mini-1.0` (8K), `mistralai/Mistral-Small-3.2-24B-Instruct-2506` (8K) |
 | [Vercel AI Gateway](https://free-llm.com/provider/vercel-ai-gateway) | `https://ai-gateway.vercel.sh/v1` | free account (email sign-up) | $5/month / Monthly (stops once you buy AI Gateway credits) · Lower per-model limits than the paid tier (429 on excess) | `nvidia/nemotron-3.5-lightning-free` (1M), `meta/llama-3.3-70b` (128K), `minimax/minimax-m3.1-flash` (1M), `zai/glm-4.7-flash` (200K) |
 | [LLMTR](https://free-llm.com/provider/llmtr) | `https://llmtr.com/v1` | free account (email sign-up) | Not published; lower allowance in an account's first 24h | `nvidia/nemotron-3-ultra-550b-a55b` (1M), `nvidia/nemotron-3.5-super-vl-free` (1M), `qwen/qwen3.8-27b-free` (131K), `evren/deepseek-v4.1-flash-tr` (1.05M) |
