@@ -11,8 +11,13 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-27
+
 ### Fixed
 - When the catalog lists MiniMax M4, `/v1/models` now reports its reasoning capability and `auto:reasoning` gives it the reasoning-model preference.
+
+### Changed
+- The copy of the catalog that ships with the router, used when free-llm.com cannot be reached, now has the providers and models of December 27, 2026.
 
 ## [1.6.2] - 2026-12-04
 
@@ -182,7 +187,10 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.0...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.3...HEAD
+[1.6.3]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.2...router-v1.6.3
+[1.6.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.1...router-v1.6.2
+[1.6.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.0...router-v1.6.1
 [1.6.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.5.0...router-v1.6.0
 [1.5.0]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.2...router-v1.5.0
 [1.4.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.4.1...router-v1.4.2
