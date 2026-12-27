@@ -8,6 +8,87 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 27, 2026
+
+- ⛔ **[Inferbase](https://free-llm.com/provider/inferbase)** — free tier ended  
+  <sub>Free use of its own models now lasts 10 days (50 requests and $0.50 a day), unless you buy $10 of credit once. Routing your own keys stays free (checked on December 27, 2026).</sub>
+- ⛔ **[Novita AI](https://free-llm.com/provider/novita-ai)** — free tier ended  
+  <sub>It has no $0 models, and its site only mentions trial credits for "eligible" accounts (checked on December 27, 2026).</sub>
+- ⛔ **[Cerebrium](https://free-llm.com/provider/cerebrium)** — free tier ended  
+  <sub>Its pricing page lists a plan with no monthly fee, but compute is billed from the first second (checked on December 27, 2026).</sub>
+- ⛔ **[CheapLLM](https://free-llm.com/provider/cheapllm)** — free tier ended  
+  <sub>The free beta is over: its terms now reserve the models for accounts with prepaid credit (checked on December 27, 2026).</sub>
+- ⛔ **[Upstage](https://free-llm.com/provider/upstage)** — free tier ended  
+  <sub>Its changelog says new accounts no longer receive the $10 welcome credit since November 12, 2026 (checked on December 27, 2026).</sub>
+- ⛔ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — free tier ended  
+  <sub>Its help pages ask for a $10 minimum top-up to begin and describe free credit only through promo codes (checked on December 27, 2026).</sub>
+- ⛔ **[NLP Cloud](https://free-llm.com/provider/nlp-cloud)** — free tier ended  
+  <sub>Its registration page says it is at maximum capacity and cannot accept new users for the moment (checked on December 27, 2026). Existing accounts keep working.</sub>
+- 🆕 **[Public AI](https://free-llm.com/provider/public-ai)** — new free provider
+- 🆕 **[Liquid AI](https://free-llm.com/provider/liquid-ai)** — new free provider
+- 🆕 **[EdgeOne Makers Models](https://free-llm.com/provider/edgeone-makers)** — new free provider
+- 🆕 **[KRAFTON Raon](https://free-llm.com/provider/krafton-raon)** — new free provider
+- 🆕 **[Infercom](https://free-llm.com/provider/infercom)** — new free provider
+- 🆕 **[CLoD](https://free-llm.com/provider/clod)** — new free provider
+- 🆕 **[Munito AI](https://free-llm.com/provider/munito-ai)** — new free provider
+- 🆕 **[Heli](https://free-llm.com/provider/heli)** — new free provider
+- ➖ **[Scaleway Generative APIs](https://free-llm.com/provider/scaleway)** — no longer free: Qwen3 Coder 30B A3B, Pixtral 12B, Holo2 30B A3B, Voxtral Small 24B, Devstral 2 123B, Gemma 3 27B IT  
+  <sub>Scaleway's model lifecycle page gives October 1, 2026 as the end of life of this model (checked on December 27, 2026).</sub>
+- ➖ **[Google Vertex AI express mode (Gemini Enterprise Agent Platform)](https://free-llm.com/provider/vertex-ai-express)** — no longer free: Gemini 2.5 Flash-Lite, Gemini 2.5 Flash, Gemini 2.5 Pro  
+  <sub>Google's model lifecycle page gives October 20, 2026 as the retirement date of this model on Vertex AI (checked on December 27, 2026).</sub>
+- ➖ **[LLMTR](https://free-llm.com/provider/llmtr)** — no longer free: Gemma 4 31B, GLM-5.3, Qwen3.8 27B (free)  
+  <sub>No longer in LLMTR's public model catalog (checked on December 27, 2026).</sub>
+- ➖ **[Qwen (Alibaba)](https://free-llm.com/provider/qwen-alibaba)** — no longer free: Qwen3.7 Plus, Qwen3.7 Max  
+  <sub>Alibaba Cloud's page of removed free quotas lists this model since December 23, 2026 (checked on December 27, 2026).</sub>
+- ➖ **[Voyage AI (embeddings & rerankers)](https://free-llm.com/provider/voyage-ai)** — no longer free: Rerank 2.5, Voyage Code 3  
+  <sub>Now in Voyage's "older models": no free tokens for it any more (checked on December 27, 2026).</sub>
+- ➖ **[Baseten](https://free-llm.com/provider/baseten)** — no longer free: Nemotron 3 Ultra, DeepSeek V4.1 Flash  
+  <sub>Baseten switched this model off on December 23, 2026 (model API deprecation notice).</sub>
+- ➖ **[NVIDIA NIM](https://free-llm.com/provider/nvidia-nim)** — no longer free: Qwen4 35B A3B, Gemma 3 12B IT  
+  <sub>NVIDIA's model page now says "Free Endpoint: Not available" (checked on December 27, 2026).</sub>
+- ➖ **[CheapLLM](https://free-llm.com/provider/cheapllm)** — no longer free: DeepSeek V4.1 Flash 1017  
+  <sub>CheapLLM now refuses requests from accounts without prepaid credit (checked on December 27, 2026).</sub>
+- ➖ **[Agnes AI](https://free-llm.com/provider/agnes-ai)** — no longer free: Agnes 2.5 Flash  
+  <sub>No longer on Agnes AI's price page (checked on December 27, 2026).</sub>
+- ➖ **[SiliconFlow](https://free-llm.com/provider/siliconflow)** — no longer free: Xing4.0 29B A4B  
+  <sub>SiliconFlow's release notes: this model went offline on December 4, 2026.</sub>
+- ➖ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — no longer free: GLM-5.1  
+  <sub>Retired by FriendliAI on November 20, 2026.</sub>
+- ➖ **[Fireworks AI](https://free-llm.com/provider/fireworks-ai)** — no longer free: GPT-OSS 120B  
+  <sub>No longer on Fireworks' serverless price list: its page says "Serverless: Not supported" (checked on December 27, 2026).</sub>
+- ➖ **[AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde)** — no longer free: Llama 3.2 1B Instruct  
+  <sub>No volunteer worker serves this model any more (checked against AI Horde's live model list on December 27, 2026).</sub>
+- ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: ScaleDown Toolcall Fast  
+  <sub>No longer in Kilo AI Gateway's free list: only the paid route is left (checked against its public model catalog on December 27, 2026).</sub>
+- ➖ **[OpenRouter](https://free-llm.com/provider/openrouter)** — no longer free: ScaleDown Toolcall Fast  
+  <sub>No longer in OpenRouter's free list: only the paid route is left (checked against its public model catalog on December 27, 2026).</sub>
+- ♻️ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — free again: GLM 5.2, GLM 5.3
+- ♻️ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — free again: Particle-1
+- ♻️ **[OpenRouter](https://free-llm.com/provider/openrouter)** — free again: Particle-1
+- ➕ **[Baseten](https://free-llm.com/provider/baseten)** — free models added: Muse Spark Open, Beam 1.0, Kimi K3.1 Pro, GLM 5.4, Nemotron 3.5 Super VL, DeepSeek V4.1 Flash 1214
+- ➕ **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — free models added: Xiaomi MiMo V2.6 Flash (free), Nemotron 3.5 Lightning (free), Nemotron 3.5 Super VL (free), Particle 1 (free), GLM 5.3 (free)
+- ➕ **[Regolo.ai](https://free-llm.com/provider/regolo-ai)** — free models added: GPT-OSS 20B, Qwen3.5 9B, Qwen3.5 122B, DeepSeek V4.1 Flash
+- ➕ **[AMD Token Lab](https://free-llm.com/provider/amd-token-lab)** — free models added: MiniCPM-V-4.7-1B, Muse-Glimmer-1.5-30B, GLM-5.3-Flash, Qwen4-35B-A3B
+- ➕ **[SenseNova (SenseTime)](https://free-llm.com/provider/sensenova)** — free models added: SenseNova U1.6 Lite (image), GLM-5.3, DeepSeek V4.1 Flash (1214), SenseNova 6.9 Flash
+- ➕ **[Qwen (Alibaba)](https://free-llm.com/provider/qwen-alibaba)** — free models added: DeepSeek V4 Pro 0813, Qwen3.8 27B, Qwen4 35B A3B, Qwen4 Max
+- ➕ **[Voyage AI (embeddings & rerankers)](https://free-llm.com/provider/voyage-ai)** — free models added: Rerank 3 Lite, Rerank 3, Voyage Context 4, Voyage Code 4
+- ➕ **[SuperToken](https://free-llm.com/provider/supertoken)** — free models added: MiniMax M2.7 (shared key), GLM 5.3 Flash (shared key), DeepSeek V4 Flash 0731 (shared key), DeepSeek V4.1 Flash (shared key)
+- ➕ **[ModelScope](https://free-llm.com/provider/modelscope)** — free models added: Kimi K3.1 Pro, DeepSeek V4.1 Flash (1214), Qwen4 35B A3B
+- ➕ **[Scaleway Generative APIs](https://free-llm.com/provider/scaleway)** — free models added: Qwen3 Embedding 8B, LightOnOCR 3 0.8B, DeepSeek V4.1 Flash (1214)
+- ➕ **[SiliconFlow](https://free-llm.com/provider/siliconflow)** — free models added: PaddleOCR VL 1.5, DeepSeek OCR, Hunyuan MT 7B
+- ➕ **[Jina AI (Embeddings / Reader API)](https://free-llm.com/provider/jina-ai)** — free models added: Jina Reranker v3.5, Jina Embeddings v5.1 Omni Nano, Jina Embeddings v5.1 Omni Small
+- ➕ **[Baichuan AI](https://free-llm.com/provider/baichuan)** — free models added: Baichuan-M2, Baichuan-M2-Plus
+- ➕ **[Agnes AI](https://free-llm.com/provider/agnes-ai)** — free models added: Agnes Video 2.5 Flash (video), Agnes Image 2.5 Flash (image)
+- ➕ **[Fireworks AI](https://free-llm.com/provider/fireworks-ai)** — free models added: Kimi K3.1 Pro, GLM 5.4
+- ➕ **[AI Horde (OpenAI-compatible front)](https://free-llm.com/provider/ai-horde)** — free models added: Llama 3.2 3B Instruct, Qwen3.8 Flash Next
+- ➕ **[OpenTyphoon (Typhoon API)](https://free-llm.com/provider/opentyphoon)** — free models added: Typhoon ASR Realtime (speech to text)
+- ➕ **[SEA-LION API](https://free-llm.com/provider/sea-lion)** — free models added: Qwen SEA-LION v5 27B
+- ➕ **[Friendli AI](https://free-llm.com/provider/friendli-ai)** — free models added: GLM 5.4
+- ➕ **[Cohere](https://free-llm.com/provider/cohere)** — free models added: North Small Translate
+- ➕ **[Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai)** — free models added: PhoneLLM Mini Alpha 2
+- ➕ **[Cerebras](https://free-llm.com/provider/cerebras)** — free models added: Inkling 2 Small
+- ➕ **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — free models added: Muse Glimmer 1.5 Abliterated (free)
+
 ### December 26, 2026
 
 - 🆕 **[DropRouter](https://free-llm.com/provider/droprouter)** — new free provider
