@@ -4,14 +4,14 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-27T13:54:34+01:00",
+    "generated_at": "2026-12-27T14:12:50+01:00",
     "updated_at": "2026-12-27T12:44:00+01:00",
     "provider_count": 102,
     "model_count": 583,
     "router": {
-        "latest": "1.6.2",
-        "released_at": "2026-12-04",
-        "notes_url": "https://github.com/nejib1/Free-LLM/releases/tag/router-v1.6.2"
+        "latest": "1.6.3",
+        "released_at": "2026-12-27",
+        "notes_url": "https://github.com/nejib1/Free-LLM/releases/tag/router-v1.6.3"
     },
     "providers": [
         {
