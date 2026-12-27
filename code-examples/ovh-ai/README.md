@@ -4,7 +4,7 @@
 
 ## About
 
-OVHcloud's AI Endpoints in Beta. Access open source models hosted in Europe including Qwen3Guard, Audio, and Image generation models.
+OVHcloud's AI Endpoints serve open models hosted in Europe through an OpenAI-compatible API: GPT-OSS, Qwen, Llama, Mistral, Gemma, speech and embedding models. Without a key you get 2 requests/minute per IP and per model; with a key, 400 requests/minute, billed per token except for a few models priced at zero (Olala, Stable Diffusion XL, voices).
 
 **Official Website:** [https://endpoints.ai.cloud.ovh.net/](https://endpoints.ai.cloud.ovh.net/)
 

@@ -4,7 +4,7 @@
 
 ## About
 
-The fastest production platform for Generative AI. Run open-source models with blazing speed and efficiency. Specialized in fire-function calling and JSON mode.
+Fireworks AI runs open models on a fast production platform, with good support for function calling and JSON mode. New accounts get a $1 starter credit; once it is used, a payment method is needed to continue.
 
 **Official Website:** [https://fireworks.ai/](https://fireworks.ai/)
 

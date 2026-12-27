@@ -4,7 +4,7 @@
 
 ## About
 
-HPC-AI.com, the company behind Colossal-AI, runs pay-per-token Model APIs for open models. Its launch post offers "$2 in free credits to all users", claimed as a voucher in the Models Console after registration. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+HPC-AI.com, the company behind Colossal-AI, runs pay-per-token Model APIs for open models. Its launch post offers "$2 in free credits to all users", claimed as a voucher in the Models Console after registration. The post has no date, and the current product pages only say "Start Free Trial", so check the console before counting on it.
 
 **Official Website:** [https://www.hpc-ai.com/model-apis](https://www.hpc-ai.com/model-apis)
 

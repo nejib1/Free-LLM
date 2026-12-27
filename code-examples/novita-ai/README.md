@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **Status unconfirmed** — we could not confirm that this provider still has a free offer. Check its pricing page before using it.
+
 ## About
 
-AI infrastructure for developers. Offers various open-source models including Llama and Mistral, with a focus on stability and ease of use.
+Novita AI is a pay-as-you-go API for open models (DeepSeek, GLM, Kimi, Hunyuan and others) with sandboxes for agents. It no longer has $0 models. The site says that "eligible" accounts may have trial credits, without saying who gets them, so do not count on free use before you see a credit in your account.
 
 **Official Website:** [https://novita.ai/](https://novita.ai/)
 

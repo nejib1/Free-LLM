@@ -8,7 +8,7 @@ curl https://api.routeway.ai/v1/chat/completions \
   -H "Authorization: Bearer YOUR_ROUTEWAY_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash:free",
+    "model": "gemma-4-26b-a4b-it-chimerax:free",
     "messages": [
       {"role": "user", "content": "Give me three tips for writing clean code."}
     ]

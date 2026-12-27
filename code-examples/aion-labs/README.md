@@ -4,7 +4,7 @@
 
 ## About
 
-Aion Labs offers its own Aion models through an OpenAI-compatible API and a browser chat. The $0 Free tier gives a daily credit allowance to try agent jobs, the API and chat, with no credit card. Aion Labs does not publish the exact daily amount (third-party sites report about 15 RPM and 20K tokens/day), so verify before relying on it.
+Aion Labs offers its own Aion models through an OpenAI-compatible API and a browser chat. The $0 plan gives 20,000 tokens a day on the API and the chat. A card is now needed to activate it: Stripe verifies the card without charging it, and each card can activate one free account.
 
 **Official Website:** [https://www.aionlabs.ai/pricing/](https://www.aionlabs.ai/pricing/)
 

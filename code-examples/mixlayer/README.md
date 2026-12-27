@@ -4,7 +4,7 @@
 
 ## About
 
-A serverless open-model API priced per token. The official docs say "Free models do not require prepaid credit", while paid models return 402 on an empty balance. One zero-priced Qwen3.5 4B route is currently listed. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+A serverless open-model API priced per token. The official docs say "Free models do not require prepaid credit", while paid models return 402 on an empty balance. One zero-priced Qwen3.5 4B route is currently listed.
 
 **Official Website:** [https://docs.mixlayer.com/credits-and-limits](https://docs.mixlayer.com/credits-and-limits)
 

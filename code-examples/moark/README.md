@@ -4,7 +4,7 @@
 
 ## About
 
-Gitee's model platform (formerly Gitee AI) serves 200+ open models through OpenAI- and Anthropic-compatible APIs. The official FAQ says that with the "免费体验访问令牌" (free experience access token) "每位用户每日拥有 100 次免费调用次数" (each user gets 100 free calls per day) on the featured models. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+Gitee's model platform (formerly Gitee AI) serves 200+ open models through OpenAI- and Anthropic-compatible APIs. The official FAQ says that with the "免费体验访问令牌" (free experience access token) "每位用户每日拥有 100 次免费调用次数" (each user gets 100 free calls per day) on the featured models.
 
 **Official Website:** [https://moark.com/docs/FAQ](https://moark.com/docs/FAQ)
 

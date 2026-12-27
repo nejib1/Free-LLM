@@ -4,7 +4,7 @@
 
 ## About
 
-Alibaba's open model-hub inference platform (distinct from Qwen/DashScope) — offers 2,000 free API requests per day (500/day per model), with early access to the newest Qwen releases. No credit card, but requires an Alibaba Cloud account with real-name/phone verification, which in practice is real friction for international users.
+Alibaba's open model-hub inference platform (distinct from Qwen/DashScope). API-Inference is free of charge for registered ModelScope users, with early access to the newest Qwen releases. Usage is counted in Magicubes: about 0.5 per call for lightweight models, 1 for standard models and 2 for flagship models, and concurrency is limited dynamically according to platform load. The account must be linked to an Alibaba Cloud account with real-name verification, which in practice is real friction for international users. ModelScope describes the service as non-commercial and without SLA.
 
 **Official Website:** [https://modelscope.cn](https://modelscope.cn)
 

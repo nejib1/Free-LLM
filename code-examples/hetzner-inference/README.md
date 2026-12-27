@@ -2,11 +2,13 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-Hetzner (a major EU cloud/hosting company) runs an experimental, OpenAI-compatible inference API launched in July 2026. It is free of charge while experimental and serves Qwen3.6 35B A3B and Qwen3.8 27B (262K context, text and image) on EU servers. You sign in with a regular Hetzner account, which needs full billing details; several users report that a credit card was requested at account creation (Hetzner may ask for a card or ID to verify new accounts), although inference itself is not billed. Limits: 10 requests and 4M input / 100K output tokens per minute per key. No SLA.
+Hetzner (a major EU cloud/hosting company) sells an OpenAI-compatible inference API launched in July 2026. It started as a free experiment, which ended on December 8, 2026: it is now a regular paid product billed per token, serving GLM 5.3 Flash, GLM 5.3, Qwen4 35B, Bienenelfe 1 and BGE M3 embeddings from servers in Europe. Hetzner's product page answers "Is there a free trial?" with "No" and suggests creating an inference token with a 1 € spending cap for first tests. You need a regular Hetzner account with full billing details.
 
-**Official Website:** [https://experiments.hetzner.com/inference](https://experiments.hetzner.com/inference)
+**Official Website:** [https://www.hetzner.com/ai/inference-api](https://www.hetzner.com/ai/inference-api)
 
 **Full Details:** [https://free-llm.com/api/hetzner-inference](https://free-llm.com/api/hetzner-inference)
 
@@ -20,7 +22,7 @@ This directory contains ready-to-use code examples in multiple languages:
 
 ## Usage
 
-1. Get your free API key from [https://experiments.hetzner.com/inference](https://experiments.hetzner.com/inference)
+1. Get your free API key from [https://www.hetzner.com/ai/inference-api](https://www.hetzner.com/ai/inference-api)
 2. Replace `YOUR_API_KEY` in the code examples
 3. Run the example in your preferred language
 

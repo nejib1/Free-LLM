@@ -10,7 +10,7 @@ $apiKey = 'YOUR_API_KEY';
 $endpoint = 'https://inference-api.nousresearch.com/v1';
 
 $data = [
-    'model' => 'model-name-here',
+    'model' => 'upstage/solar-mini-4-5:free',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello, how are you?']
     ]

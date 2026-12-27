@@ -4,7 +4,7 @@
 
 ## About
 
-An OpenAI-compatible model gateway that lists about 35 zero-priced "-free" routes next to its paid catalog. Each free route's description sets per-account limits, usually 5 RPM, 100 requests/day and 1M tokens/day. AIHubMix also has an Anthropic-format endpoint for coding clients.
+An OpenAI-compatible model gateway that lists about 40 zero-priced "-free" routes next to its paid catalog. Each free route's description sets per-account limits, usually 5 RPM, 100 requests/day and 1M tokens/day. AIHubMix also has an Anthropic-format endpoint for coding clients.
 
 **Official Website:** [https://aihubmix.com](https://aihubmix.com)
 

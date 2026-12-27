@@ -12,7 +12,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'koboldcpp/gemma-4-E4B-it',
+  model: 'koboldcpp/L3-8B-Stheno-v3.2',
   messages: [
     { role: 'user', content: 'Give me three tips for writing clean code.' }
   ]

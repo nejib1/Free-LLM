@@ -12,7 +12,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'qwen/qwen3.7-flash',
+  model: 'qwen/qwen3.7-flash:free',
   messages: [
     { role: 'user', content: 'Give me three tips for writing clean code.' }
   ]

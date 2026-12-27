@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-IteraCompute is an OpenAI-compatible inference API (tool calling, streaming) running a self-hosted Qwen3.8 27B. As a promotion it gives up to 30M tokens per month per account, 8,192 output tokens per request and 160K tokens per minute, with no credit card (email or Google sign-in). The promotion ends at 00:00 Pacific Time on November 24, 2026, and the company says future free access for users who have not recharged is not guaranteed, so treat it as a time-limited trial. Shared capacity may queue and has no SLA; the rest of its catalog is paid.
+IteraCompute is an OpenAI-compatible inference API (tool calling, streaming, 128K context). Its free promotion ended in late November 2026: the site now states "The Free promotion has ended", new accounts no longer receive the free monthly Auto allowance, and Qwen3.8-27B has been retired. Accounts that topped up before the end keep a monthly Auto allowance for their tier.
 
 **Official Website:** [https://iteracompute.com/free/](https://iteracompute.com/free/)
 

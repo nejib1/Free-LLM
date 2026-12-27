@@ -12,7 +12,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'glm-5.3-flash',
+  model: 'deepseek-v4-flash',
   messages: [
     { role: 'user', content: 'Give me three tips for writing clean code.' }
   ]

@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-Ollama's hosted API for running large open models without a GPU, using the same Ollama CLI and API. Since early November 2026 the plans are pay-as-you-go ($0 subscription, billed per token), Pro ($20/month) and Max ($100/month); the only cloud model labelled free is Reflection's Beam (beam:cloud, 1M context).
+Ollama's hosted API for running large open models without a GPU, using the same Ollama CLI and API. Since the August 2026 repricing the plans are pay-as-you-go ($0 subscription, every cloud model billed per token), Pro ($20/month) and Max ($100/month). No cloud model is labelled free any more: Reflection's Beam, free at launch for a limited time, is now billed at $0.125/M input and $0.40/M output.
 
 **Official Website:** [https://ollama.com/cloud](https://ollama.com/cloud)
 

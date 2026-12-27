@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **Status unconfirmed** — we could not confirm that this provider still has a free offer. Check its pricing page before using it.
+
 ## About
 
-Upstage builds the Solar LLM family and document AI (Document Parse, OCR). Its OpenAI-compatible console API serves Solar Pro 4 and Solar Mini 4 (512K context). New accounts have received a $10 sign-up credit; check console.upstage.ai for current terms. Solar Pro 2 and the original Solar Mini reach end of service on October 30, 2026.
+Upstage builds the Solar LLM family and document AI (Document Parse, OCR). Its OpenAI-compatible API serves Solar Pro 4 and Solar Mini 4.5, both with a 512K context. The $10 welcome credit ended on November 12, 2026: new accounts no longer receive it. The changelog says a $10 credit for answering a welcome survey stays, but its conditions are not public.
 
 **Official Website:** [https://console.upstage.ai/](https://console.upstage.ai/)
 

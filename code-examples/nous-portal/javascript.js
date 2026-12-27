@@ -13,7 +13,7 @@ const client = new OpenAI({
 
 async function main() {
     const response = await client.chat.completions.create({
-        model: 'model-name-here',
+        model: 'upstage/solar-mini-4-5:free',
         messages: [
             { role: 'user', content: 'Hello, how are you?' }
         ]

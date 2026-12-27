@@ -4,7 +4,7 @@
 
 ## About
 
-A Turkish OpenAI-compatible gateway whose terms say free chat models "can be called on a new account with zero balance before any top-up". Paid use is prepaid, with an 8% margin taken at top-up. The keyless /v1/models catalog shows these models at $0. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+A Turkish OpenAI-compatible gateway whose terms say free chat models "can be called on a new account with zero balance before any top-up". Paid use is prepaid, with an 8% margin taken at top-up. The keyless /v1/models catalog shows these models at $0.
 
 **Official Website:** [https://llmtr.com/en/terms](https://llmtr.com/en/terms)
 

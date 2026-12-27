@@ -4,7 +4,7 @@
 
 ## About
 
-Regolo.ai is an Italian, EU-hosted inference platform with zero data retention. New accounts get a 30-day free trial with no credit card: full access to all core models with up to 1M tokens per day, including GPT-OSS 120B, Qwen3.8 27B, Gemma 4 31B, GLM-5.2, Mistral Small 4 and Apertus 70B. After 30 days you choose a subscription or pay-as-you-go.
+Regolo.ai is an Italian, EU-hosted inference platform with zero data retention. New accounts get a 30-day free trial with no credit card: full access to all core models with up to 1M tokens per day, including GPT-OSS 120B, Qwen3.8 27B, Gemma 4 31B, GLM-5.3, Mistral Small 4 and Apertus 70B. After 30 days you choose a subscription or pay-as-you-go.
 
 **Official Website:** [https://regolo.ai](https://regolo.ai)
 

@@ -4,7 +4,7 @@
 
 ## About
 
-Models share a common monthly quota.
+Cohere's trial API key is free and needs no credit card: 20 requests per minute and 1,000 API calls per month, shared across all models (Command A, Command A Vision, Command A Reasoning, North Mini Code, North Small Translate, Aya Expanse and the Command R family). Trial keys are for testing and non-commercial use; production needs a paid key. An OpenAI-compatible endpoint is available at https://api.cohere.ai/compatibility/v1.
 
 **Official Website:** [https://cohere.com/](https://cohere.com/)
 

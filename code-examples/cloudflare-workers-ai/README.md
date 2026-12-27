@@ -4,7 +4,7 @@
 
 ## About
 
-Run open models on Cloudflare's global network. Workers AI includes 10,000 free neurons per day on every account (free and paid plans), no credit card required, shared across its catalog: DeepSeek V4.1 Flash, Qwen3.8 27B, GLM-5.3 Flash, Kimi K2.6, GPT-OSS, Gemma 4, Llama and more. Requests need your account ID in the URL.
+Run open models on Cloudflare's global network. Workers AI includes 10,000 free neurons per day on every account, no credit card required, shared across the free catalog: GPT-OSS 120B and 20B, Qwen3.8 27B, Gemma 4 26B, Llama 3.3 70B and 4 Scout, Mistral Small 3.1, plus Whisper and FLUX image generation. GLM-5.3, DeepSeek V4.1 Flash and Inkling 2 Small need the Workers Paid plan or prepaid credit. Requests need your account ID in the URL.
 
 **Official Website:** [https://dash.cloudflare.com/](https://dash.cloudflare.com/)
 

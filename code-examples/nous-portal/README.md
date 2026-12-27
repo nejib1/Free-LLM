@@ -4,7 +4,7 @@
 
 ## About
 
-Nous Research's official API portal for their open-weight Hermes model family. Standing $0/month free tier with no credit card required, giving access to a rotating free-model catalog. Exact rate limits are not fully published — verify current numbers on portal.nousresearch.com before relying on it at scale.
+Nous Research's official API portal for its open-weight Hermes family plus a large third-party model catalog. The free list rotates and in December 2026 its public catalog shows one free model (Upstage Solar Mini 4.5, 524K context), but the $0 free plan has to be activated through a Stripe checkout that requires a payment method, so getting an API key needs card details even though nothing is charged.
 
 **Official Website:** [https://portal.nousresearch.com](https://portal.nousresearch.com)
 

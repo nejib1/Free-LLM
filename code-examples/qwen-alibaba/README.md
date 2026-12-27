@@ -4,7 +4,7 @@
 
 ## About
 
-Alibaba Cloud Model Studio, home of the Qwen model family. New users in the Singapore region get a one-time free quota of typically 1M tokens per model, valid for 90 days. On October 29, 2026 Alibaba removed the free quota from older models (Qwen-Max, Qwen-Plus, Qwen3.6-Plus and others); newer models such as Qwen3.8 Flash, Qwen3.8 Max and Qwen3.7 Plus still get it. OpenAI-compatible endpoint: https://dashscope-intl.aliyuncs.com/compatible-mode/v1.
+Alibaba Cloud Model Studio, home of the Qwen model family. New users in the Singapore region get a one-time free quota of typically 1M tokens per model, valid for 90 days. Alibaba keeps shortening the list of models that have it (last cut on December 23, 2026: Qwen3.7 Plus). Qwen4 Max, Qwen4 35B, Qwen3.8 Max, Qwen3.8 Flash, Qwen3.8 27B and DeepSeek V4 Pro 0813 still have it. OpenAI-compatible endpoint: https://dashscope-intl.aliyuncs.com/compatible-mode/v1.
 
 **Official Website:** [https://bailian.console.alibabacloud.com/](https://bailian.console.alibabacloud.com/)
 

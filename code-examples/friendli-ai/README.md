@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **Status unconfirmed** — we could not confirm that this provider still has a free offer. Check its pricing page before using it.
+
 ## About
 
-FriendliAI serverless Model APIs: an OpenAI-compatible endpoint optimized for latency and throughput. New accounts get trial credits at onboarding (the amount is not published). Current lineup includes GLM-5.3, GLM-5.3 Flash, GLM-5.2, GLM-5.1, Gemma 4 31B and DeepSeek V3.2.
+FriendliAI serverless Model APIs: an OpenAI-compatible endpoint built for low latency. The lineup is GLM 5.4, GLM 5.3, GLM 5.3 Flash, GLM 5.2 and Gemma 4 31B. The help pages now ask for a $10 minimum top-up to begin; the only free credit they describe comes from promo codes, so check your balance after signing up.
 
 **Official Website:** [https://friendli.ai/](https://friendli.ai/)
 

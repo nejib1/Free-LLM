@@ -4,7 +4,7 @@
 
 ## About
 
-Sarvam AI's API platform covers Indic-language LLM chat, speech and translation. New accounts get INR 100 of free credits at signup. Sarvam 105B costs INR 15 per 1M input tokens and INR 60 per 1M output tokens, so the credit buys several million tokens.
+Sarvam AI's API platform covers Indic-language LLM chat, speech and translation. New accounts get INR 100 of free credits at signup, and credits never expire. Sarvam 105B costs INR 10 per 1M input tokens and INR 25 per 1M output tokens (introductory price until the end of 2026), so the credit buys several million tokens.
 
 **Official Website:** [https://www.sarvam.ai/api-pricing](https://www.sarvam.ai/api-pricing)
 

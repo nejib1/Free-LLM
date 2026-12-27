@@ -4,7 +4,7 @@
 
 ## About
 
-Agnes AI serves its own text, image and video models behind an OpenAI-compatible API, and the official site calls itself a "free multimodal AI platform". The team's HN launch post says "It is completely free. No need to submit any kind of payment information," and new accounts get a default balance for creating keys. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+Agnes AI serves its own text, image and video models behind an OpenAI-compatible API. Its price page marks some of them at $0 as an "Angel User Trial Price": Agnes 3.0 Flash for text, the Flash image models and Agnes Video 2.5 Flash. The other models, such as Agnes 3.0 Pro, are paid. No end date is given for the trial price.
 
 **Official Website:** [https://agnes-ai.com](https://agnes-ai.com)
 

@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-Zero-friction free LLM API — usable with no signup at all at a base rate, or get a free email-based token for a much higher limit. OpenAI-compatible endpoint with a wide model selection including DeepSeek-R1, Qwen, and Llama.
+OpenAI-compatible LLM API that used to offer anonymous and free-token access. Since its 19 November 2026 terms update, access goes through an API token from the dashboard and usage is billed against a prepaid account balance; the free limits page was removed.
 
 **Official Website:** [https://llm7.io](https://llm7.io)
 

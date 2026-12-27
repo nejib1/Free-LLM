@@ -4,7 +4,7 @@
 
 ## About
 
-Inferbase is an OpenAI-compatible inference gateway with managed models and bring-your-own-key routing. The Free plan has no time limit and needs no card: 5,000 requests per month, including 100 managed requests and $0.50 of model usage per day on managed models priced up to $2 per million output tokens (for example GPT-OSS, Qwen3.6, Gemma 4, DeepSeek V4 Flash, Kimi K2.7 Code).
+Inferbase is an OpenAI-compatible inference gateway with managed models and bring-your-own-key routing. New organizations get a 10-day trial of its own models with no card: 50 requests and $0.50 of model usage a day, on models priced up to $2 per million output tokens (GPT-OSS 120B, Qwen3.6, Gemma 4, DeepSeek V4 Flash). After 10 days, one credit purchase of at least $10 keeps that daily allowance with no time limit. Routing your own provider keys stays free, up to 5,000 requests a month.
 
 **Official Website:** [https://inferbase.ai](https://inferbase.ai)
 

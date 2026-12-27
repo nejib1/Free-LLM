@@ -4,7 +4,7 @@
 
 ## About
 
-An Indonesian OpenAI-compatible gateway with a daily free allowance on selected open models, separate from its prepaid models. Free inference runs on Cloudflare Workers AI. A verified email is required, and free requests never spend prepaid credit. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+An Indonesian OpenAI-compatible gateway with a daily free allowance on selected open models, separate from its prepaid models. Free inference runs on Cloudflare Workers AI. A verified email is required, and free requests never spend prepaid credit.
 
 **Official Website:** [https://kiosapi.id/pricing](https://kiosapi.id/pricing)
 

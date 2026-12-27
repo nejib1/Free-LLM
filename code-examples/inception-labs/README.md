@@ -2,6 +2,8 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **Discontinued** — this provider has shut down or is no longer operating. These examples are kept for reference only.
+
 ## About
 
 Inception Labs builds Mercury, diffusion-based language models that generate many tokens in parallel and are among the fastest available. Every new account or API key gets 100 million free tokens with no payment details required (raised from 10M on October 19, 2026, with 10x higher free-tier rate limits); you add billing only when they run low. It is a one-time sign-up grant, not a monthly allowance. OpenAI-compatible API.

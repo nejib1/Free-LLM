@@ -2,6 +2,8 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
 An OpenAI-compatible inference service for open models and their fine-tunes, on flat monthly plans. The $0 Free plan gives access only to Qwen3.5-27B-Derestricted, one request at a time, with at most 12K context tokens. (Details partly based on third-party sources; check the provider's own page before relying on it.)

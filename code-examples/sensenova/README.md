@@ -4,7 +4,7 @@
 
 ## About
 
-SenseTime's SenseNova Token Plan has a "Free · 公测" (public beta) plan at ¥0/month. The official page says "公测期完全免费开放，付费档位即将上线" (fully free during the public beta, paid tiers coming soon). It covers the native multimodal SenseNova 6.8 Flash Lite and U1 Fast models. (Details partly based on third-party sources; check the provider's own page before relying on it.)
+SenseTime's SenseNova Token Plan has a "Free" plan at 0 CNY a month during its public beta, and the official page says paid tiers are coming soon. It covers the multimodal SenseNova 6.9 Flash and the U1.6 Lite image model, plus GLM-5.3 and DeepSeek V4.1 Flash. The API is OpenAI-compatible and also accepts the Anthropic Messages format.
 
 **Official Website:** [https://www.sensenova.cn/token-plan](https://www.sensenova.cn/token-plan)
 

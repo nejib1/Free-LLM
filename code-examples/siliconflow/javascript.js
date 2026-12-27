@@ -1,7 +1,7 @@
 // ===============================================
 // SiliconFlow - Code Example
 // Free LLM API - https://free-llm.com
-// Provider URL: https://cloud.siliconflow.cn/models
+// Provider URL: https://www.siliconflow.cn/pricing
 // ===============================================
 
 import OpenAI from 'openai';

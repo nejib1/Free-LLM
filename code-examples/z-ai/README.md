@@ -4,7 +4,7 @@
 
 ## About
 
-Zhipu AI's global platform for the GLM model family. GLM-4.5-Flash and GLM-4.7-Flash are free, rate-limited models with strong coding performance, served through an OpenAI-compatible endpoint.
+Zhipu AI's global platform for the GLM model family. GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash (vision) are free, rate-limited models with strong coding performance, served through an OpenAI-compatible endpoint.
 
 **Official Website:** [https://z.ai/](https://z.ai/)
 

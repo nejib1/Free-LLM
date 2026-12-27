@@ -8,7 +8,7 @@ curl https://zro.moonmath.ai/v1/chat/completions \
   -H "Authorization: Bearer YOUR_ZRO_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "glm-5.3-flash",
+    "model": "deepseek-v4.1-flash",
     "messages": [
       {"role": "user", "content": "Give me three tips for writing clean code."}
     ]
