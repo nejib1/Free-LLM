@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-26T03:54:01+01:00",
-    "updated_at": "2026-12-25T17:01:35+01:00",
-    "provider_count": 97,
-    "model_count": 505,
+    "generated_at": "2026-12-27T03:58:21+01:00",
+    "updated_at": "2026-12-26T12:01:20+01:00",
+    "provider_count": 99,
+    "model_count": 512,
     "router": {
         "latest": "1.6.2",
         "released_at": "2026-12-04",
@@ -596,6 +596,38 @@
                     "kind": "chat",
                     "vision": true,
                     "context_tokens": 1000000
+                }
+            ]
+        },
+        {
+            "slug": "arka-builditomi",
+            "name": "Arka (BuildItOmi)",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/arka-builditomi",
+            "website": "https://arka.builditomi.com/",
+            "base_url": "https://api.builditomi.com/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "No per-minute or concurrency limit; requests queue when the service is busy",
+            "daily_limit": "No per-account daily quota",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.builditomi.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/arka-builditomi",
+            "models": [
+                {
+                    "id": "arka-1.2-max",
+                    "name": "Arka 1.2 Max",
+                    "context": "262K",
+                    "key": "arka-1.2-max",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 262000
                 }
             ]
         },
@@ -1517,6 +1549,83 @@
                     "name": "DeepSeek V4.1 Flash",
                     "context": "Not published",
                     "key": "deepseek-v4.1-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "droprouter",
+            "name": "DropRouter",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/droprouter",
+            "website": "https://droprouter.com/",
+            "base_url": "https://droprouter.com/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "registration",
+            "verified": true,
+            "rate_limit": "Not published (HTTP 429 when exceeded)",
+            "daily_limit": "Not published",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://droprouter.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/droprouter",
+            "models": [
+                {
+                    "id": "qwen3-coder",
+                    "name": "Qwen3 Coder",
+                    "context": "Not published",
+                    "key": "qwen3-coder",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "deepseek-v3-2",
+                    "name": "DeepSeek V3.2",
+                    "context": "Not published",
+                    "key": "deepseek-v3.2",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gemini-3-5-flash-lite",
+                    "name": "Gemini 3.5 Flash Lite",
+                    "context": "Not published",
+                    "key": "gemini-3.5-flash-lite",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gemini-3-1-flash-lite",
+                    "name": "Gemini 3.1 Flash Lite",
+                    "context": "Not published",
+                    "key": "gemini-3.1-flash-lite",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": null
+                },
+                {
+                    "id": "kimi-k2-5",
+                    "name": "Kimi K2.5",
+                    "context": "Not published",
+                    "key": "kimi-k2.5",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                },
+                {
+                    "id": "gpt-oss-20b",
+                    "name": "GPT-OSS 20B",
+                    "context": "Not published",
+                    "key": "gpt-oss-20b",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -6132,9 +6241,9 @@
             "url": "https://free-llm.com/provider/uncensoredlabs",
             "website": "https://uncensoredlabs.dev/",
             "base_url": "https://uncensoredlabs.dev/v1",
-            "free_tier": "trial_credits",
-            "category": "trial_credit",
-            "signup_requirement": "no",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "registration",
             "verified": true,
             "rate_limit": "Not published (HTTP 429 with Retry-After when limited)",
             "daily_limit": "No daily quota published",
@@ -6210,22 +6319,22 @@
                     "context_tokens": 1000000
                 },
                 {
-                    "id": "mistral-5-nano-abliterated",
-                    "name": "Mistral 5 Nano Abliterated",
-                    "context": "1M",
-                    "key": "mistral-5-nano-abliterated",
-                    "kind": "chat",
-                    "vision": true,
-                    "context_tokens": 1000000
-                },
-                {
-                    "id": "qwen4-35b-a3b-abliterated",
-                    "name": "Qwen4 35B A3B Abliterated",
-                    "context": "1M",
+                    "id": "qwen4-35b-a3b-abliterated:free",
+                    "name": "Qwen4 35B A3B Abliterated (free)",
+                    "context": "256K",
                     "key": "qwen4-35b-abliterated",
                     "kind": "chat",
-                    "vision": true,
-                    "context_tokens": 1000000
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "mistral-5-nano-abliterated:free",
+                    "name": "Mistral 5 Nano Abliterated (free)",
+                    "context": "256K",
+                    "key": "mistral-5-nano-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
                 }
             ]
         },

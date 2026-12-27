@@ -8,6 +8,13 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 26, 2026
+
+- 🆕 **[DropRouter](https://free-llm.com/provider/droprouter)** — new free provider
+- 🆕 **[Arka (BuildItOmi)](https://free-llm.com/provider/arka-builditomi)** — new free provider
+- ➖ **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — no longer free: Mistral 5 Nano Abliterated, Qwen4 35B A3B Abliterated
+- ➕ **[UncensoredLabs](https://free-llm.com/provider/uncensoredlabs)** — free models added: Mistral 5 Nano Abliterated (free), Qwen4 35B A3B Abliterated (free)
+
 ### December 25, 2026
 
 - 🆕 **[SuperToken](https://free-llm.com/provider/supertoken)** — new free provider
