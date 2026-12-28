@@ -94,7 +94,7 @@
 <!--TOPMODELS:START-->
 | 모델 | 무료 제공처 | 추천 제공처 | 컨텍스트 |
 |:---|:---|:---|:---|
-| **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 18곳 | [SuperToken](https://free-llm.com/provider/supertoken) 🟢 · [Inferaft](https://free-llm.com/provider/inferaft) 🟢 · [Vaaya](https://free-llm.com/provider/vaaya) 🟢<br><sub>[전체 18곳 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
+| **[DeepSeek V4.1 Flash](https://free-llm.com/free-models/deepseek-v4.1-flash)** | 18곳 | [Inferaft](https://free-llm.com/provider/inferaft) 🟢 · [Vaaya](https://free-llm.com/provider/vaaya) 🟢 · [dl.new](https://free-llm.com/provider/dl-new) 🟢<br><sub>[전체 18곳 →](https://free-llm.com/free-models/deepseek-v4.1-flash)</sub> | 1M |
 | **[GLM 5.3 Flash](https://free-llm.com/free-models/glm-5.3-flash)** | 16곳 | [OrcaRouter](https://free-llm.com/provider/orcarouter) 🟢 · [SuperToken](https://free-llm.com/provider/supertoken) 🟢 · [Pollinations.ai](https://free-llm.com/provider/pollinations-ai) 🟢<br><sub>[전체 16곳 →](https://free-llm.com/free-models/glm-5.3-flash)</sub> | 1M |
 | **[GPT-OSS 120B](https://free-llm.com/free-models/gpt-oss-120b)** | 16곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [Vaaya](https://free-llm.com/provider/vaaya) 🟢<br><sub>[전체 16곳 →](https://free-llm.com/free-models/gpt-oss-120b)</sub> | 131K |
 | **[Qwen3.8 27B](https://free-llm.com/free-models/qwen3.8-27b)** | 13곳 | [Groq](https://free-llm.com/provider/groq-cloud) 🟢 · [Cloudflare Workers AI](https://free-llm.com/provider/cloudflare-workers-ai) 🟢 · [OVH AI Endpoints](https://free-llm.com/provider/ovh-ai)<br><sub>[전체 13곳 →](https://free-llm.com/free-models/qwen3.8-27b)</sub> | 131K |
@@ -654,4 +654,4 @@ curl -fsSL https://raw.githubusercontent.com/nejib1/Free-LLM/main/skills/free-ll
 
 ---
 
-<p align="center"><sub>표는 실시간 디렉터리에서 자동으로 다시 생성됩니다 — 마지막 업데이트: <!--LASTSYNC:START-->2026-12-27<!--LASTSYNC:END--></sub></p>
+<p align="center"><sub>표는 실시간 디렉터리에서 자동으로 다시 생성됩니다 — 마지막 업데이트: <!--LASTSYNC:START-->2026-12-28<!--LASTSYNC:END--></sub></p>
