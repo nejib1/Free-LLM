@@ -1,11 +1,11 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 102 providers and 583+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 101 providers and 578+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
 
-Data as of **2026-12-27**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
+Data as of **2026-12-28**, generated every night from the [free-llm.com](https://free-llm.com) database (each provider checked against its own pricing page, docs or model list). Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.
 
 ## How to help the user
 
@@ -95,7 +95,7 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Sail Research](https://free-llm.com/provider/sail-research) | `https://api.sailresearch.com/v1` | credit card | $5 free credits every month (payment method attached) / Mon… · Not published for Free plan (most relaxed on flex window) | `moonshotai/Kimi-K3`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`, `deepseek-ai/DeepSeek-V4.1-Flash-1017` |
 | [IBM watsonx.ai (Lite plan)](https://free-llm.com/provider/ibm-watsonx) | `https://us-south.ml.cloud.ibm.com/ml/v1/text/chat?version=2025-02-11` (not OpenAI-compatible) | credit card | About 2 requests/second (Lite) | `ibm/granite-4-h-small` (131K), `meta-llama/llama-3-3-70b-instruct` (131K), `meta-llama/llama-4-maverick-17b-128e-instruct-fp8` (131K), `openai/gpt-oss-120b` (131K) |
 
-## One-time trial credits (29)
+## One-time trial credits (28)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
@@ -103,7 +103,6 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Jina AI (Embeddings / Reader API)](https://free-llm.com/provider/jina-ai) | `https://api.jina.ai/v1` | free account, no card/phone | 10M free tokens per new API key, non-commercial use / One-t… · Free key: 100 RPM and 100K TPM (embeddings, reranker); Read… | `jina-colbert-v2` (8K) |
 | [BF16](https://free-llm.com/provider/bf16) | `https://api.bf16.ai/v1` | free account, no card/phone | $0.20 at sign-up / 30 days · 180 requests/minute, 3 concurrent requests | `deepseek/deepseek-v4.1-flash-uncensored` (1M), `deepseek/deepseek-v4.1-flash-uncensored-fast` (1M), `zai-org/glm-5.3-flash-uncensored` (1M), `zai-org/glm-5.3-uncensored` (1M) |
 | [Infercom](https://free-llm.com/provider/infercom) | `https://api.infercom.ai/v1` | free account, no card/phone | 5 euros at sign-up / 90 days · 20 RPM on EU-hosted models, 5 RPM on MiniMax M3.1 Flash and… | `gpt-oss-120b` (131K), `gemma-4-31B-it` (131K), `MiniMax-M3.1-Flash` (1M), `GLM-5.3` (1M) |
-| [OakLM](https://free-llm.com/provider/oaklm) | `https://api.oaklm.com/v1` | free account, no card/phone | $0.25 at sign-up · Not published | `deepseek-flash-4.1-cyber` (Not published), `glm-5.3-flash-cyber` (Not published), `deepseek-v4.1-flash-1214` (Not published), `glm-5.3` (Not published) |
 | [Inferbase](https://free-llm.com/provider/inferbase) | `https://api.inferbase.ai/v1` | free account, no card/phone | 50 requests and $0.50 of usage a day / 10 days · 10 free requests per minute per organization | `openai-gpt-oss-120b` (128K), `deepseek-v4-flash` (1M), `qwen3-6-27b`, `google-gemma-4-31b-it` (256K) |
 | [Liquid AI](https://free-llm.com/provider/liquid-ai) | `https://api.liquid.ai/openai/v1` | free account, no card/phone | $2 at sign-up / 364 days · Shown in the Liquid console | `lfm3-1.7b` (262K), `lfm3-vl-2b` (128K), `lfm3-omni-2b` (32K), `lfm2.5-24b-a2b` (131K) |
 | [VLM Run Gateway](https://free-llm.com/provider/vlm-run) | `https://gateway.vlm.run/v1/openai` | free account, no card/phone | 100 free credits on sign-up (~$1, at $0.01/credit) / One-ti… · Anonymous: 10/min, 30/hr per IP; with free key: 240/min, 10… | `qwen/qwen3.8-27b` (168K), `google/gemma4-26b-a4b-it` (82K), `qwen/qwen3.5-0.8b` (82K), `google/diffusiongemma-26b-a4b-it` (82K) |

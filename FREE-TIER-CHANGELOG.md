@@ -8,6 +8,10 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 28, 2026
+
+- ⛔ **[OakLM](https://free-llm.com/provider/oaklm)** — free tier ended
+
 ### December 27, 2026
 
 - ⛔ **[Inferbase](https://free-llm.com/provider/inferbase)** — free tier ended  
