@@ -10,7 +10,7 @@ $apiKey = 'YOUR_API_KEY';
 $endpoint = 'https://api.oaklm.com/v1';
 
 $data = [
-    'model' => 'deepseek-flash-4.1-cyber',
+    'model' => 'deepseek-v4.1-flash-1214',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello, how are you?']
     ]
