@@ -15,35 +15,41 @@ const MIRROR = 'https://raw.githubusercontent.com/nejib1/Free-LLM/main/router/ca
 
 // ---------- quality heuristics (a prior; live measurements take over with use) ----------
 
-// Absolute capability tiers for well-known families (first match wins). Models not
-// listed fall back to a size-based estimate. Live success/latency data refine this.
+// Absolute capability tiers for well-known families (first match wins), set from public
+// leaderboards as of January 2027. Models not listed fall back to a size-based estimate.
+// Live success/latency data refine this. Matched on the spelling returned by canonical().
 const FAMILY_TIERS = [
-  [/distill/, 58],
-  [/gemini-[\d.]+-pro/, 90],
-  [/gpt-5(?![\d.]*-?(nano|mini))/, 88],
-  [/deepseek-?v[4-9](?!.*flash)/, 88],
-  [/kimi-?k2/, 86],
-  [/glm-?5(?!.*(flash|air))/, 85],
-  [/qwen-?3\.[5-9].*(397|max|plus)|qwen-?3-?coder-?480|qwen-?3\.[5-9]-?coder/, 85],
-  [/deepseek-?v[4-9]/, 80],
-  [/deepseek-?(v3|r1|r2)/, 82],
-  [/minimax-?m[2-9]/, 80],
-  [/qwen-?3.*235/, 80],
-  [/glm-?4\.[5-9](?!.*(flash|air))/, 78],
-  [/gemini-[\d.]+-flash(?!-lite)/, 78],
-  [/gpt-oss-120b/, 76],
-  [/mistral-(large|medium)|magistral-medium|devstral-?2/, 76],
-  [/glm-?(5|4\.[5-9]).*(flash|air)/, 72],
-  [/nemotron.*ultra/, 72],
-  [/llama-?4-?maverick/, 70],
-  [/codestral|devstral/, 68],
-  [/qwen-?3\.[5-9].*122|qwen-?3.*(80|72)b/, 68],
-  [/gemini-[\d.]+-flash-lite/, 66],
-  [/command-a|nemotron.*super/, 66],
-  [/llama-?3\.[13]-?(70|405)b|llama-?3\.3/, 62],
-  [/gpt-oss-20b/, 58],
+  [/distill|deepseek-r1.*qwen3-8b/, 58],
+  [/claude-(fable|opus|sonnet)|gpt-6(?!.*luna)|grok-[5-9]/, 95],
+  [/gemini-(helium|4-(neon|carbon))/, 94],
+  [/gemini-4-hydrogen/, 91],
+  [/kimi-?k3/, 86],
+  [/minimax-?m[4-9]/, 85],
+  [/gemini-(2\.5|[3-9][\d.]*)-pro/, 84],
+  [/gpt-5(?![\d.]*-(nano|mini))/, 84],
+  [/deepseek-?v(4\.[1-9]|[5-9])/, 83],
+  [/qwen[4-9][\d.]*-(pro-)?max|muse-wonder/, 83],
+  [/glm-?5\.[4-9](?!.*(flash|air))|(?<![a-z])step-[5-9](?!\d)/, 82],
+  [/glm-?5(?!.*(flash|air))|mistral-5-(flash|nano)|muse-ember/, 80],
+  [/qwen3\.[5-9].*(397b|max|plus)|claude-haiku/, 79],
+  [/gemini-3\.[5-9]-flash(?!-lite)/, 78],
+  [/(?<![a-z])hy4(?!.*flash)|muse-glimmer-1\.[5-9]/, 77],
+  [/minimax-?m3\.[1-9]/, 76],
+  [/deepseek-?v4(?!.*flash)|kimi-?k2|muse-spark|ernie-5/, 75],
+  [/glm-?5.*(flash|air)|mimo-v?2\.[6-9].*pro/, 74],
+  [/qwen4.*35b|gemini-3.*flash(?!-lite)/, 73],
+  [/mistral-large-[4-9]|qwen3-coder-480b|qwen3\.[5-9]-coder|gpt-6.*luna/, 72],
+  [/solar-mini-4\.[5-9]/, 71],
+  [/deepseek-?(v4|flash)|(?<![a-z])hy4.*flash/, 70],
+  [/minimax-?m[23]|deepseek-?(v3|r1|r2)|glm-?4\.[5-9](?!.*(flash|air))|inkling-2/, 68],
+  [/gpt-oss-120b|qwen3\.[5-9].*(27b|35b|122b|flash)|qwen3.*235b|nemotron.*ultra|(?<![a-z])beam-1|gemini-[\d.]+-flash(?!-lite)|mimo-v?2\.[5-9].*flash|gpt-5.*mini/, 66],
+  [/nemotron-3\.5-super/, 65],
+  [/gemini-[\d.]+-flash-lite|mistral-(large|medium)|magistral-medium|devstral-2/, 64],
+  [/gemma-?4.*(26|31)b|codestral|devstral|k-exaone|step-3/, 62],
+  [/command-a|nemotron.*super|qwen-?3.*(80|72)b|glm-?4\.[5-9].*(flash|air)/, 60],
+  [/llama-?4-?maverick|llama-?3\.[13]-?(70|405)b|llama-?3\.3|gpt-oss-20b/, 56],
 ];
-const CODING_BONUS = /coder|codestral|devstral|kimi-?k2|glm-?(5|4\.[5-9])|deepseek-?v|minimax-?m|gpt-oss-120b|gpt-5|gemini-[\d.]+-pro/;
+const CODING_BONUS = /coder|codestral|devstral|kimi-?k[23]|glm-?(5|4\.[5-9])|deepseek-?v|minimax-?m|qwen[4-9]|mimo|(?<![a-z])step-[5-9]|gpt-oss-120b|gpt-[56]|claude|gemini-([\d.]+-pro|helium|4-)/;
 const SMALL_PENALTY = /(^|[^a-z])(nano|lite|tiny|mini|small)([^a-z]|$)|(?<![\d.])[0-3](\.\d)?b(?![a-z])/;
 
 function paramsB(s) {
@@ -56,9 +62,21 @@ function paramsB(s) {
   return best;
 }
 
+/**
+ * One spelling for the names providers write differently, so a tier needs one pattern:
+ * "Qwen 3.8 27B", "qwen3.8:27b" and "qwen-3-8-27b" all give "qwen3.8-27b".
+ */
+function canonical(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[\s_:/@]+/g, '-')
+    .replace(/(?<=\d)p(?=\d)/g, '.') // qwen3p5
+    .replace(/(?<![\d.])(\d)-(\d)(?=-|$)/g, '$1.$2') // kimi-k2-5
+    .replace(/qwen-(?=\d)/g, 'qwen');
+}
+
 /** 0..100 — rough "how capable is this model" prior. */
 export function qualityPrior(id, name) {
-  const s = `${id} ${name}`.toLowerCase();
+  const s = `${canonical(id)} ${canonical(name)}`;
   if (/guard|safeguard|ocr/.test(s)) return 5;
   for (const [re, tier] of FAMILY_TIERS) if (re.test(s)) return tier;
   const p = paramsB(s);
@@ -68,7 +86,7 @@ export function qualityPrior(id, name) {
 }
 
 export function codingPrior(id, name) {
-  const s = `${id} ${name}`.toLowerCase();
+  const s = `${canonical(id)} ${canonical(name)}`;
   return qualityPrior(id, name) + (CODING_BONUS.test(s) ? 10 : 0);
 }
 

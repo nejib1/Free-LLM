@@ -11,6 +11,15 @@ and the monthly [`data-YYYY.MM` releases](https://github.com/nejib1/Free-LLM/rel
 
 ## [Unreleased]
 
+## [1.6.4] - 2027-01-01
+
+### Fixed
+- Recent models now get a rating that matches their level, so the router picks them first when they are available. Kimi K3 and K3.1, Qwen4 Max, MiMo V2.6 Pro, Step 5, Hunyuan Hy4, Solar Mini 4.5 and others were rated like unknown models. Older models, such as gpt-oss-120b or Llama 3.3 70B, move down. The ratings follow public leaderboards as of January 2027 (#101).
+- One model written in several ways, such as `qwen3.8:27b`, `qwen-3.8-27b` and `Qwen 3.8 27B`, or `kimi-k2-5` and `Kimi K2.5`, now gets a single rating, and asking for either Qwen spelling finds every provider that has it (#101).
+
+### Changed
+- The copy of the catalog that ships with the router, used when free-llm.com cannot be reached, now has the providers and models of January 1, 2027.
+
 ## [1.6.3] - 2026-12-27
 
 ### Fixed
@@ -187,7 +196,8 @@ First public release.
 - Installers for macOS/Linux (`install.sh`) and Windows (`install.ps1`), `npx`/`npm` install from GitHub, and a Dockerfile.
 - Zero runtime dependencies, Node.js 18+.
 
-[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.3...HEAD
+[Unreleased]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.4...HEAD
+[1.6.4]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.3...router-v1.6.4
 [1.6.3]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.2...router-v1.6.3
 [1.6.2]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.1...router-v1.6.2
 [1.6.1]: https://github.com/nejib1/Free-LLM/compare/router-v1.6.0...router-v1.6.1

@@ -1,7 +1,7 @@
 // Small shared helpers. No dependencies.
 import crypto from 'node:crypto';
 
-export const VERSION = '1.6.3';
+export const VERSION = '1.6.4';
 export const USER_AGENT = `free-llm-router/${VERSION} (+https://free-llm.com/router)`;
 
 /** -1, 0 or 1 for two "1.4.2"-style versions (anything that is not a number counts as 0). */
@@ -91,6 +91,7 @@ export function modelKey(name) {
   k = k.replace(/\([^)]*\)/g, ' ');
   k = k.replace(/\b(free|instruct|preview)\b/g, ' ');
   k = k.replace(/[^a-z0-9.]+/g, '-');
+  k = k.replace(/^(-?)qwen-(?=\d)/, '$1qwen'); // "Qwen 3.8 27B" = "Qwen3.8 27B"
   k = k.replace(/-(a\d+b|it)(?=-|$)/g, '');
   return k.replace(/^[-.]+|[-.]+$/g, '');
 }
