@@ -12,7 +12,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-flash-4.1-cyber",
+    model="deepseek-v4.1-flash-1214",
     messages=[
         {"role": "user", "content": "Hello, how are you?"}
     ]
