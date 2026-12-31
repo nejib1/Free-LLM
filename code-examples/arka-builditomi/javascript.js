@@ -13,7 +13,7 @@ const client = new OpenAI({
 
 async function main() {
     const response = await client.chat.completions.create({
-        model: 'arka-1.2-max',
+        model: 'arka-1.3-max',
         messages: [
             { role: 'user', content: 'Hello, how are you?' }
         ]

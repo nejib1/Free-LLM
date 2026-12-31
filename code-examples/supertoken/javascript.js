@@ -1,19 +1,19 @@
 // ===============================================
 // SuperToken - Code Example
 // Free LLM API - https://free-llm.com
-// Provider URL: https://std.ai.id/
+// Provider URL: https://supertoken.id/
 // ===============================================
 
 import OpenAI from 'openai';
 
 const client = new OpenAI({
     apiKey: 'YOUR_API_KEY',
-    baseURL: 'https://std.ai.id/v1'
+    baseURL: 'https://api.supertoken.id/v1'
 });
 
 async function main() {
     const response = await client.chat.completions.create({
-        model: 'st/deepseek-v4.1-flash-free',
+        model: 'supertoken/deepseek-v4.1-flash-1214',
         messages: [
             { role: 'user', content: 'Hello, how are you?' }
         ]

@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-Independent inference API serving DeepSeek, GLM and Nemotron models through OpenAI-compatible and Anthropic-compatible endpoints. New accounts can start with $0.25 of free credit, no card needed, subject to availability.
+OakLM is a small independent API serving DeepSeek and GLM models through OpenAI-compatible and Anthropic-compatible endpoints. The $0.25 signup credit is no longer offered to new accounts, which need prepaid credit or a paid plan to call a model.
 
 **Official Website:** [https://oaklm.com/](https://oaklm.com/)
 
@@ -21,7 +23,7 @@ This directory contains ready-to-use code examples in multiple languages:
 
 ## Usage
 
-1. Get your free API key from [https://oaklm.com/](https://oaklm.com/)
+1. Get your API key from [https://oaklm.com/](https://oaklm.com/)
 2. Replace `YOUR_API_KEY` in the code examples
 3. Run the example in your preferred language
 

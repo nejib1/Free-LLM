@@ -4,7 +4,7 @@
 
 ## About
 
-OpenAI-compatible API from BuildItOmi serving its Arka 1.2 Max model, with 1,000,000 free tokens granted once per account and no card required.
+OpenAI-compatible API from BuildItOmi serving its own Arka 1.3 Max model, which reads text, images and speech. Each account gets 10,000,000 free tokens once, with no card required.
 
 **Official Website:** [https://arka.builditomi.com/](https://arka.builditomi.com/)
 

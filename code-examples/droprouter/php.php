@@ -10,7 +10,7 @@ $apiKey = 'YOUR_API_KEY';
 $endpoint = 'https://droprouter.com/v1';
 
 $data = [
-    'model' => 'qwen3-coder',
+    'model' => 'deepseek-v4.1-flash',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello, how are you?']
     ]

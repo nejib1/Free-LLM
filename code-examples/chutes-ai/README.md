@@ -22,7 +22,7 @@ This directory contains ready-to-use code examples in multiple languages:
 
 ## Usage
 
-1. Get your free API key from [https://chutes.ai/](https://chutes.ai/)
+1. Get your API key from [https://chutes.ai/](https://chutes.ai/)
 2. Replace `YOUR_API_KEY` in the code examples
 3. Run the example in your preferred language
 

@@ -2,9 +2,11 @@
 
 > Part of **[Free-LLM](https://free-llm.com)** — Open Directory of Free AI & LLM APIs
 
+> ⚠️ **No longer free** — this provider used to offer a free tier but doesn't anymore. Check current pricing before using it.
+
 ## About
 
-API gateway built for coding agents (Claude Code, Codex, OpenCode, Cline, Cursor) over open models such as Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4.1 Flash, speaking OpenAI Chat Completions, OpenAI Responses and Anthropic Messages. Free tier: up to 10,000,000 tokens a day on DeepSeek V4.1 Flash (deepseek-v4.1-flash) through January 8, 2027, with at most 4,000,000 in any 5 hours, for the first 25,000 workspaces. A Google sign-in is enough, no card. From January 9 the standard limits come back; the pricing page does not give their amount. Other models need a plan (from $10 per 30 days) or prepaid credits. Source: https://inferaft.com/pricing
+API gateway built for coding agents (Claude Code, Codex, OpenCode, Cline, Cursor) over open models such as Kimi K3.1 Pro, GLM 5.3 and DeepSeek V4.1 Flash, speaking OpenAI Chat Completions, OpenAI Responses and Anthropic Messages. Its free daily tokens on DeepSeek V4.1 Flash ended on December 30, 2026. Requests now need prepaid credits, a plan or an eligible pass.
 
 **Official Website:** [https://inferaft.com/](https://inferaft.com/)
 
@@ -21,7 +23,7 @@ This directory contains ready-to-use code examples in multiple languages:
 
 ## Usage
 
-1. Get your free API key from [https://inferaft.com/](https://inferaft.com/)
+1. Get your API key from [https://inferaft.com/](https://inferaft.com/)
 2. Replace `YOUR_API_KEY` in the code examples
 3. Run the example in your preferred language
 

@@ -13,7 +13,7 @@ const client = new OpenAI({
 
 async function main() {
     const response = await client.chat.completions.create({
-        model: 'qwen3-coder',
+        model: 'deepseek-v4.1-flash',
         messages: [
             { role: 'user', content: 'Hello, how are you?' }
         ]
