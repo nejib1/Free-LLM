@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2026-12-30T03:50:18+01:00",
-    "updated_at": "2026-12-28T21:00:43+01:00",
-    "provider_count": 101,
-    "model_count": 578,
+    "generated_at": "2026-12-31T04:00:03+01:00",
+    "updated_at": "2026-12-30T08:51:06+01:00",
+    "provider_count": 103,
+    "model_count": 580,
     "router": {
         "latest": "1.6.3",
         "released_at": "2026-12-27",
@@ -624,6 +624,38 @@
                     "name": "LingDT 3.0 Flash",
                     "context": "Not published",
                     "key": "lingdt-3.0-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "anti-refusal",
+            "name": "Anti-Refusal",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/anti-refusal",
+            "website": "https://antirefusal.com/en/",
+            "base_url": "https://api.antirefusal.com/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "60 requests per 60 seconds, 6 concurrent requests",
+            "daily_limit": "No daily quota documented for the trial",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://api.antirefusal.com/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/anti-refusal",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash-uncensored",
+                    "name": "DeepSeek V4.1 Flash 1214 (Abliterated)",
+                    "context": "1,048,576",
+                    "key": "deepseek-v4.1-flash-1214",
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
@@ -6868,6 +6900,38 @@
                     "kind": "chat",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "trueopen",
+            "name": "TrueOpen",
+            "type": "Trial Credits",
+            "url": "https://free-llm.com/provider/trueopen",
+            "website": "https://platform.trueopen.ai/",
+            "base_url": "https://llm.trueopen.ai/v1",
+            "free_tier": "trial_credits",
+            "category": "trial_credit",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "Per-account requests per minute and concurrency limits (figures not published)",
+            "daily_limit": "See provider",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://llm.trueopen.ai/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/trueopen",
+            "models": [
+                {
+                    "id": "huihui-ai/huihui-qwen3.8-27b-abliterated",
+                    "name": "Huihui Qwen3.8 27B Abliterated",
+                    "context": "128K",
+                    "key": "huihui-qwen3.8-27b-abliterated",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
                 }
             ]
         },

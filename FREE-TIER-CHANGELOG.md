@@ -8,6 +8,11 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 ## December 2026
 
+### December 30, 2026
+
+- 🆕 **[TrueOpen](https://free-llm.com/provider/trueopen)** — new free provider
+- 🆕 **[Anti-Refusal](https://free-llm.com/provider/anti-refusal)** — new free provider
+
 ### December 28, 2026
 
 - ⛔ **[OakLM](https://free-llm.com/provider/oaklm)** — free tier ended
