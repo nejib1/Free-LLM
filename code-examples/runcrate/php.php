@@ -1,7 +1,7 @@
 // ===============================================
-// Runcrate (free inference) - Code Example
+// Runcrate - Code Example
 // Free LLM API - https://free-llm.com
-// Provider URL: https://www.runcrate.ai/inference/free
+// Provider URL: https://www.runcrate.ai/inference/pricing
 // ===============================================
 
 <?php
@@ -10,7 +10,7 @@ $apiKey = 'YOUR_API_KEY';
 $endpoint = 'https://api.runcrate.ai/v1';
 
 $data = [
-    'model' => 'openai/gpt-oss-120b',
+    'model' => 'Qwen/Qwen3.8-Flash',
     'messages' => [
         ['role' => 'user', 'content' => 'Hello, how are you?']
     ]

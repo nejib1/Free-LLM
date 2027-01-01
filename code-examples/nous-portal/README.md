@@ -4,7 +4,7 @@
 
 ## About
 
-Nous Research's official API portal for its open-weight Hermes family plus a large third-party model catalog. The free list rotates and in December 2026 its public catalog shows one free model (Upstage Solar Mini 4.5, 524K context), but the $0 free plan has to be activated through a Stripe checkout that requires a payment method, so getting an API key needs card details even though nothing is charged.
+Nous Research's official API portal for its open-weight Hermes family plus a large third-party model catalog. The free list rotates, and in December 2026 its public catalog shows one free model (Upstage Solar Mini 4.5, 524K context). Nous says an API key can be created only after adding credits or starting a plan, paid by card. The $0 plan itself covers the free models inside Hermes Agent, its own agent.
 
 **Official Website:** [https://portal.nousresearch.com](https://portal.nousresearch.com)
 

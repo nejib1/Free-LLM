@@ -1,7 +1,7 @@
 // ===============================================
-// Runcrate (free inference) - Code Example
+// Runcrate - Code Example
 // Free LLM API - https://free-llm.com
-// Provider URL: https://www.runcrate.ai/inference/free
+// Provider URL: https://www.runcrate.ai/inference/pricing
 // ===============================================
 
 import OpenAI from 'openai';
@@ -13,7 +13,7 @@ const client = new OpenAI({
 
 async function main() {
     const response = await client.chat.completions.create({
-        model: 'openai/gpt-oss-120b',
+        model: 'Qwen/Qwen3.8-Flash',
         messages: [
             { role: 'user', content: 'Hello, how are you?' }
         ]
