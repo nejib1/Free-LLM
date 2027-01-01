@@ -6,7 +6,46 @@ Which LLM APIs and models became free, and which stopped being free. This file i
 
 > Spotted a change we missed? [Open an issue](https://github.com/nejib1/Free-LLM/issues/new/choose) or report it on the provider page of the site.
 
+## January 2027
+
+### January 1, 2027
+
+- ⛔ **[DropRouter](https://free-llm.com/provider/droprouter)** — free tier ended  
+  <sub>The $1 trial credit is over: its own page says nothing is free and that credit starts at $5 (checked on December 31, 2026).</sub>
+- ⛔ **[Runcrate](https://free-llm.com/provider/runcrate)** — free tier ended  
+  <sub>Runcrate closed its free weekly allowance: all usage is now prepaid (confirmed by the provider on December 30, 2026).</sub>
+- 🆕 **[UncensoredAI](https://free-llm.com/provider/uncensoredai)** — new free provider
+- 🆕 **[OpenCSG](https://free-llm.com/provider/opencsg)** — new free provider
+- 🆕 **[Adaption](https://free-llm.com/provider/adaption-labs)** — new free provider
+- 🆕 **[TokenRouter](https://free-llm.com/provider/tokenrouter)** — new free provider
+
 ## December 2026
+
+### December 31, 2026
+
+- ⛔ **[SuperToken](https://free-llm.com/provider/supertoken)** — free tier ended  
+  <sub>The service moved to supertoken.id. Its free page lists no free model and the shared key is gone (checked on December 31, 2026).</sub>
+- ⛔ **[Inferaft](https://free-llm.com/provider/inferaft)** — free tier ended  
+  <sub>Its pricing page says the free daily tokens ended on December 30, 2026, nine days earlier than announced. Requests now need credits, a plan or an eligible pass.</sub>
+- 🆕 **[Reflection AI](https://free-llm.com/provider/reflection-ai)** — new free provider
+- 🆕 **[LG EXAONE](https://free-llm.com/provider/lg-exaone)** — new free provider
+- 🆕 **[NexRoute](https://free-llm.com/provider/nexroute)** — new free provider
+- ➖ **[SuperToken](https://free-llm.com/provider/supertoken)** — no longer free: MiniMax M2.7 (shared key), GLM 5.3 Flash (shared key), DeepSeek V4 Flash 0731 (shared key), DeepSeek V4.1 Flash (shared key), Super Auto - Limited, GLM 5.3 Flash FREE, MiniMax M2.7 FREE, DeepSeek V4 Flash 0731 FREE +1 more  
+  <sub>SuperToken's free page says it has no free model for now (checked on December 31, 2026).</sub>
+- ➖ **[Inferaft](https://free-llm.com/provider/inferaft)** — no longer free: DeepSeek V4.1 Flash  
+  <sub>Inferaft's pricing page says its free daily tokens ended on December 30, 2026.</sub>
+- ➖ **[Poixe AI](https://free-llm.com/provider/poixe-aipoixe-ai)** — no longer free: Claude 3.5 Haiku  
+  <sub>Not on Poixe AI's list of free models (checked on December 31, 2026).</sub>
+- ➖ **[Moark (Gitee AI)](https://free-llm.com/provider/moark)** — no longer free: Qwen3.8 27B  
+  <sub>No longer in Moark's public model list (checked on December 31, 2026).</sub>
+- ➖ **[Kilo AI Gateway](https://free-llm.com/provider/kilo-gateway)** — no longer free: Nemotron 3 Ultra 550B A55B  
+  <sub>No longer in Kilo's public model list (checked on December 31, 2026). It is still free at other providers.</sub>
+- ➖ **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — no longer free: Coding GLM 5.4 (free)  
+  <sub>No longer in AIHubMix's public model list (checked on December 31, 2026).</sub>
+- ➖ **[Arka (BuildItOmi)](https://free-llm.com/provider/arka-builditomi)** — no longer free: Arka 1.2 Max
+- ➕ **[AIHubMix (free models)](https://free-llm.com/provider/aihubmix)** — free models added: Coding GLM 5.2 (free), North Mini Code (free), Gemma 4 26B A4B IT (free), Nemotron 3 Nano Omni 30B A3B (free), Intern S2 (free), Agents A1 (free), Recursive Flint v1.1 (free)
+- ➕ **[Inola](https://free-llm.com/provider/inola)** — free models added: Inola Resolver
+- ➕ **[Arka (BuildItOmi)](https://free-llm.com/provider/arka-builditomi)** — free models added: Arka 1.3 Max
 
 ### December 30, 2026
 
