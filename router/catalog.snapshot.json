@@ -4,10 +4,10 @@
     "source": "https://free-llm.com",
     "license": "MIT",
     "schema_version": 2,
-    "generated_at": "2027-01-01T03:55:26+01:00",
-    "updated_at": "2027-01-01T01:09:36+01:00",
-    "provider_count": 106,
-    "model_count": 597,
+    "generated_at": "2027-01-02T03:56:17+01:00",
+    "updated_at": "2027-01-01T23:46:10+01:00",
+    "provider_count": 107,
+    "model_count": 610,
     "router": {
         "latest": "1.6.4",
         "released_at": "2027-01-01",
@@ -242,6 +242,146 @@
                     "kind": "video",
                     "vision": false,
                     "context_tokens": null
+                }
+            ]
+        },
+        {
+            "slug": "ai-api",
+            "name": "AI API",
+            "type": "API",
+            "url": "https://free-llm.com/provider/ai-api",
+            "website": "https://aiapi.network/",
+            "base_url": "https://aiapi.network/v1",
+            "free_tier": "truly_free",
+            "category": "renewable",
+            "signup_requirement": "no",
+            "verified": true,
+            "rate_limit": "20 requests per minute, 4 concurrent requests per account",
+            "daily_limit": "Daily budget shared by all accounts; when used up, free requests are refused until 00:00 UTC",
+            "credits": null,
+            "credits_duration": null,
+            "openai_compatible": true,
+            "openai_base_url": "https://aiapi.network/v1",
+            "needs": [],
+            "anonymous_key": null,
+            "key_help_url": "https://free-llm.com/provider/ai-api",
+            "models": [
+                {
+                    "id": "deepseek-v4.1-flash-1214:free",
+                    "name": "DeepSeek V4.1 Flash 1214",
+                    "context": "1.05M",
+                    "key": "deepseek-v4.1-flash-1214",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 1050000
+                },
+                {
+                    "id": "deepseek-v3.2:free",
+                    "name": "DeepSeek V3.2",
+                    "context": "160K",
+                    "key": "deepseek-v3.2",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 160000
+                },
+                {
+                    "id": "deepseek-v3.1:free",
+                    "name": "DeepSeek V3.1",
+                    "context": "128K",
+                    "key": "deepseek-v3.1",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "gemini-3-5-flash-lite:free",
+                    "name": "Gemini 3.5 Flash Lite",
+                    "context": "1M",
+                    "key": "gemini-3.5-flash-lite",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 1000000
+                },
+                {
+                    "id": "gemma-4-31b-it:free",
+                    "name": "Gemma 4 31B IT",
+                    "context": "262K",
+                    "key": "gemma-4-31b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 262000
+                },
+                {
+                    "id": "openai-gpt-oss-120b:free",
+                    "name": "gpt-oss-120b",
+                    "context": "128K",
+                    "key": "gpt-oss-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "gpt-4o-mini:free",
+                    "name": "GPT-4o-mini",
+                    "context": "128K",
+                    "key": "gpt-4o-mini",
+                    "kind": "chat",
+                    "vision": true,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "qwen3-235b-a22b-2507:free",
+                    "name": "Qwen3 235B A22B Instruct 2507",
+                    "context": "128K",
+                    "key": "qwen3-235b-2507",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 128000
+                },
+                {
+                    "id": "qwen3-coder:free",
+                    "name": "Qwen 3 Coder 480B",
+                    "context": "256K",
+                    "key": "qwen3-coder-480b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "qwen3-coder-next:free",
+                    "name": "Qwen3 Coder Next",
+                    "context": "256K",
+                    "key": "qwen3-coder-next",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
+                },
+                {
+                    "id": "glm-4.7-flash:free",
+                    "name": "GLM 4.7 Flash",
+                    "context": "198K",
+                    "key": "glm-4.7-flash",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 198000
+                },
+                {
+                    "id": "minimax-m2.5:free",
+                    "name": "MiniMax M2.5",
+                    "context": "198K",
+                    "key": "minimax-m2.5",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 198000
+                },
+                {
+                    "id": "nvidia-nemotron-3-super-120b:free",
+                    "name": "NVIDIA Nemotron 3 Super 120B",
+                    "context": "256K",
+                    "key": "nvidia-nemotron-3-super-120b",
+                    "kind": "chat",
+                    "vision": false,
+                    "context_tokens": 256000
                 }
             ]
         },

@@ -14,6 +14,7 @@ Which LLM APIs and models became free, and which stopped being free. This file i
   <sub>The $1 trial credit is over: its own page says nothing is free and that credit starts at $5 (checked on December 31, 2026).</sub>
 - ⛔ **[Runcrate](https://free-llm.com/provider/runcrate)** — free tier ended  
   <sub>Runcrate closed its free weekly allowance: all usage is now prepaid (confirmed by the provider on December 30, 2026).</sub>
+- 🆕 **[AI API](https://free-llm.com/provider/ai-api)** — new free provider
 - 🆕 **[UncensoredAI](https://free-llm.com/provider/uncensoredai)** — new free provider
 - 🆕 **[OpenCSG](https://free-llm.com/provider/opencsg)** — new free provider
 - 🆕 **[Adaption](https://free-llm.com/provider/adaption-labs)** — new free provider

@@ -1,6 +1,6 @@
 ---
 name: free-llm-apis
-description: Find and use free LLM APIs (no credit card) — 106 providers and 597+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
+description: Find and use free LLM APIs (no credit card) — 107 providers and 610+ free models with base URLs, rate limits, sign-up requirements and model IDs, refreshed daily from free-llm.com. Use when the user wants a free LLM API key, a free OpenAI-compatible endpoint, free models for coding agents (Claude Code, Codex, Cursor, Aider), or to avoid paying for API calls; also explains the Free-LLM Router that pools every free key behind one endpoint with failover.
 ---
 
 # Free LLM APIs
@@ -58,10 +58,11 @@ Fields per provider: `base_url`, `category` (permanent / renewable / trial_credi
 | [Aion Labs](https://free-llm.com/provider/aion-labs) | `https://api.aionlabs.ai/v1` | credit card | Not published · 20,000 tokens a day | `aion-labs/aion-2.0` (131K), `aion-labs/aion-3.0-mini` (131K), `aion-labs/aion-3.5-mini` (262K) |
 | [Nous Portal](https://free-llm.com/provider/nous-portal) | `https://inference-api.nousresearch.com/v1` | credit card | Standard rate limits (figures not published) · Free models only (no monthly credit) | `upstage/solar-mini-4-5:free` (524K) |
 
-## Renewable free credits (reset monthly or daily) (33)
+## Renewable free credits (reset monthly or daily) (34)
 
 | Provider | Base URL | Needs | Limits / credits | Example free models |
 |:---|:---|:---|:---|:---|
+| [AI API](https://free-llm.com/provider/ai-api) | `https://aiapi.network/v1` | free account, no card/phone | 20 requests per minute, 4 concurrent requests per account | `deepseek-v4.1-flash-1214:free` (1.05M), `deepseek-v3.2:free` (160K), `deepseek-v3.1:free` (128K), `gemini-3-5-flash-lite:free` (1M) |
 | [OpenRouter](https://free-llm.com/provider/openrouter) | `https://openrouter.ai/api/v1` | free account, no card/phone | 20 requests/minute | `google/gemma-4-31b-it:free` (262K), `nvidia/nemotron-3-ultra-550b-a55b:free` (1M), `nvidia/nemotron-3.5-super-vl:free` (1M), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` (256K) |
 | [EdgeOne Makers Models](https://free-llm.com/provider/edgeone-makers) | `https://ai-gateway.edgeone.link/v1` | free account, no card/phone | Not published | `@makers/hy4`, `@makers/hy4-flash`, `@makers/hy3`, `@makers/deepseek-flash` |
 | [Requesty](https://free-llm.com/provider/requesty) | `https://router.requesty.ai/v1` | free account, no card/phone | 20 RPM on free models (60 RPM for paying orgs) | `google/gemma-4-31b-it` (262K), `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` (131K), `nvidia/nemotron-3.5-lightning-30b-a3b` (1M), `nvidia/nemotron-3-ultra-550b-a55b` (1M) |
